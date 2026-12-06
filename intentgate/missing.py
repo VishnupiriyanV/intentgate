@@ -1,0 +1,73 @@
+"""Fix 2: ask for a missing detail instead of guessing it.
+
+Small models fill required fields they were never told ("open a website" -> url: google.com).
+For fields the integrator marks as must-be-stated, check that the value is grounded in the
+user's words; if not, ask the field's question.
+
+Grounding:
+  number fields: the utterance contains a digit, a number word or an ordinal ("third").
+  text fields:   a content word of the value appears in the utterance, ignoring filler words
+                 and words that only name the tool itself ("find a file" -> query "file").
+"""
+import re
+
+NUMBER_WORDS = set(("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                    "fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty ninety "
+                    "hundred half quarter couple few first second third fourth fifth sixth seventh eighth "
+                    "ninth tenth last next").split())
+FILLER = set(("a an the my me i it this that some something anything stuff thing things for to of in on "
+              "and or please can you could would just one any another new app application file files "
+              "song songs track website site page link url web internet search find look up open start "
+              "send show tell launch run play google").split())
+
+
+def _words(text):
+    return [w for w in re.split(r"[^a-z0-9]+", str(text).lower()) if w]
+
+
+def _match(a, b):
+    """same word, allowing simple inflections (resume/resumes, calculator/calc)"""
+    return a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)))
+
+
+def grounded(value, utterance, tool_words=()):
+    utt = _words(utterance)
+    if isinstance(value, bool):
+        return True
+    if isinstance(value, (int, float)) or (isinstance(value, str) and re.fullmatch(r"\s*-?\d+(\.\d+)?\s*", value)):
+        return any(w.isdigit() or w in NUMBER_WORDS or re.fullmatch(r"\d+(st|nd|rd|th)", w) for w in utt)
+    if isinstance(value, list):
+        return any(grounded(v, utterance, tool_words) for v in value)
+    content = [w for w in _words(value) if w not in FILLER and w not in tool_words
+               and w not in ("https", "http", "www", "com", "org", "net")]
+    utt = [w for w in utt if w not in FILLER and w not in tool_words]
+    return any(_match(c, u) for c in content for u in utt)
+
+
+def tool_words(tool_schema):
+    f = tool_schema["function"]
+    return set(_words(f["name"].replace("_", " ") + " " + f.get("description", "")))
+
+
+def missing_question(tool_schema, args, utterance, ask_for):
+    """ask_for: {tool: {arg: question}}. Returns the question for the first ungrounded field, else None."""
+    name = tool_schema["function"]["name"]
+    tw = tool_words(tool_schema)
+    for arg, question in ask_for.get(name, {}).items():
+        if arg not in args or args[arg] in ("", None, []) or not grounded(args[arg], utterance, tw):
+            return question
+    return None
+
+
+PRONOUNS = {"it", "that", "this", "them", "those", "these"}
+# words that can follow a pronoun without naming a thing ("shut it off", "move this to 3")
+PARTICLES = {"off", "on", "up", "down", "out", "away", "back", "over", "to", "for", "please", "now", "again", "in"}
+
+
+def vague_referent(utterance, ctx):
+    """True if the request points at 'it/that/this' with no noun after it and nothing in context it could mean."""
+    words = _words(utterance)
+    bare = any(w in PRONOUNS and (i + 1 == len(words) or words[i + 1] in PARTICLES)
+               for i, w in enumerate(words))
+    active = any(v not in (None, False, "", "stopped") for v in (ctx or {}).values())
+    return bare and not active

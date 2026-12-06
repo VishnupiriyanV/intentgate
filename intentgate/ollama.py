@@ -1,0 +1,40 @@
+"""Minimal stdlib client for the Ollama HTTP API."""
+import json
+import os
+import urllib.request
+
+HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+
+
+def _post(path, body, timeout=600):
+    req = urllib.request.Request(HOST + path, json.dumps(body).encode(),
+                                 {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def chat(model, messages, tools=None, num_ctx=8192, **options):
+    body = {"model": model, "messages": messages, "stream": False,
+            "options": {"temperature": 0, "seed": 1, "num_ctx": num_ctx, **options}}
+    if tools:
+        body["tools"] = tools
+    return _post("/api/chat", body)
+
+
+def embed(texts, model="nomic-embed-text"):
+    return _post("/api/embed", {"model": model, "input": texts})["embeddings"]
+
+
+def first_tool_call(resp):
+    """Return (name, args) of the first tool call in a chat response, or (None, {})."""
+    calls = resp.get("message", {}).get("tool_calls") or []
+    if not calls:
+        return None, {}
+    fn = calls[0]["function"]
+    args = fn.get("arguments") or {}
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except ValueError:
+            args = {}
+    return fn["name"], args
