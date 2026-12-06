@@ -37,22 +37,32 @@ def handler(src, chosen, group, scopes):
     return covering[0] if covering else None
 
 
-def resolve(chosen, ctx, group, scopes):
-    """Return ("keep", chosen) | ("switch", tool) | ("ask", question)."""
+def handlers(chosen, ctx, group, scopes):
+    """{tool: [active sources it would handle]} for the look-alike group."""
+    out = {}
     if not group or not any(scopes.get(t) for t in group):
-        return "keep", chosen
-    active = active_sources(ctx)
-    handlers = {}
-    for src in active:
+        return out
+    for src in active_sources(ctx):
         h = handler(src, chosen, group, scopes)
         if h:
-            handlers.setdefault(h, []).append(src)
-    if not handlers:
+            out.setdefault(h, []).append(src)
+    return out
+
+
+def options(chosen, ctx, group, scopes):
+    """For an ask: {source: tool}, so a follow-up answer ("the music") can pick the tool."""
+    return {s: t for t, srcs in handlers(chosen, ctx, group, scopes).items() for s in srcs}
+
+
+def resolve(chosen, ctx, group, scopes):
+    """Return ("keep", chosen) | ("switch", tool) | ("ask", question)."""
+    found = handlers(chosen, ctx, group, scopes)
+    if not found:
         return "keep", chosen
-    if len(handlers) == 1:
-        tool = next(iter(handlers))
+    if len(found) == 1:
+        tool = next(iter(found))
         return ("keep" if tool == chosen else "switch"), tool
-    labels = [SOURCES[s] for srcs in handlers.values() for s in srcs]
+    labels = [SOURCES[s] for srcs in found.values() for s in srcs]
     return "ask", "Do you mean " + " or ".join(labels) + "?"
 
 

@@ -73,7 +73,8 @@ class Layer:
             candidates = [name] + self.neighbors[name]  # the pick first, then look-alikes by similarity
             verdict, value = resolve.resolve(name, ctx, candidates, self.scopes)
             if verdict == "ask":
-                return {"kind": "ask", "text": value}
+                return {"kind": "ask", "text": value,
+                        "options": resolve.options(name, ctx, candidates, self.scopes)}
             if verdict == "switch":
                 args = resolve.refill_args(model, utterance, self.by_name[value], ACT_SYSTEM)
                 return {"kind": "act", "tool": value, "args": args, "via": f"switched from {name}"}
