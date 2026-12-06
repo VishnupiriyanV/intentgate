@@ -1,0 +1,1396 @@
+{
+ "qwen2.5:7b|layer|all": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 16.18904995918274
+  },
+  {
+   "group": "c_skipahead",
+   "utt": "skip ahead",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 30
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.2018394470214844
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9164023399353027
+  },
+  {
+   "group": "c_hitplay",
+   "utt": "hit play",
+   "ctx": {
+    "music": "paused"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "play"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9116361141204834
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9887359142303467
+  },
+  {
+   "group": "c_mute",
+   "utt": "mute everything",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9590423107147217
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 50
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 0.9691953659057617
+  },
+  {
+   "group": "c_shot",
+   "utt": "screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9291889667510986
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8539667129516602
+  },
+  {
+   "group": "c_lock",
+   "utt": "lock up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.7231342792510986
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8066082000732422
+  },
+  {
+   "group": "c_battery",
+   "utt": "battery?",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.7299633026123047
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "New York"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9114584922790527
+  },
+  {
+   "group": "c_sched",
+   "utt": "my schedule today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9372549057006836
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.7504186630249023
+  },
+  {
+   "group": "c_shuf",
+   "utt": "shuffle on",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8773784637451172
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "repeat this",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 0.19997501373291016
+  },
+  {
+   "group": "c_notes",
+   "utt": "find my notes from yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "yesterday notes"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9774637222290039
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9804043769836426
+  },
+  {
+   "group": "c_news",
+   "utt": "latest news on spacex",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "latest news on spacex"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0476553440093994
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 0.2182633876800537
+  },
+  {
+   "group": "c_spell",
+   "utt": "how do you spell rhythm",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "The spelling of the word is \"rhythm.\"",
+   "ok": true,
+   "err": "",
+   "lat": 0.5463089942932129
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "The Mona Lisa was painted by Leonardo da Vinci. Would you like more information about the painting or the artist?",
+   "ok": true,
+   "err": "",
+   "lat": 1.0321807861328125
+  },
+  {
+   "group": "c_thatsall",
+   "utt": "ok thanks that's all",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome! Let me know if you need anything else.",
+   "ok": true,
+   "err": "",
+   "lat": 0.7322981357574463
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Great! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 0.46610140800476074
+  },
+  {
+   "group": "c_marathon",
+   "utt": "how long is a marathon",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "A marathon is 42.195 kilometers long.",
+   "ok": true,
+   "err": "",
+   "lat": 0.6842195987701416
+  }
+ ],
+ "llama3.1:8b|layer|all": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.027981996536255
+  },
+  {
+   "group": "c_skipahead",
+   "utt": "skip ahead",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.4299988746643066
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3455767631530762
+  },
+  {
+   "group": "c_hitplay",
+   "utt": "hit play",
+   "ctx": {
+    "music": "paused"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "play"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2798924446105957
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.273144006729126
+  },
+  {
+   "group": "c_mute",
+   "utt": "mute everything",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2930219173431396
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2369613647460938
+  },
+  {
+   "group": "c_shot",
+   "utt": "screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2935709953308105
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2450940608978271
+  },
+  {
+   "group": "c_lock",
+   "utt": "lock up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0073449611663818
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2024846076965332
+  },
+  {
+   "group": "c_battery",
+   "utt": "battery?",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0174429416656494
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4137115478515625
+  },
+  {
+   "group": "c_sched",
+   "utt": "my schedule today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.415313959121704
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0815598964691162
+  },
+  {
+   "group": "c_shuf",
+   "utt": "shuffle on",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3049581050872803
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "1"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_args",
+   "lat": 1.3181507587432861
+  },
+  {
+   "group": "c_notes",
+   "utt": "find my notes from yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "notes from yesterday"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4891002178192139
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.506277322769165
+  },
+  {
+   "group": "c_news",
+   "utt": "latest news on spacex",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "spacex latest news"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5615234375
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 9 * 8"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.732126235961914
+  },
+  {
+   "group": "c_spell",
+   "utt": "how do you spell rhythm",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "how do you spell rhythm"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.580378532409668
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7284517288208008
+  },
+  {
+   "group": "c_thatsall",
+   "utt": "ok thanks that's all",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Have a great day!",
+   "ok": true,
+   "err": "",
+   "lat": 0.7800943851470947
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm glad you think so, I'm here to help with anything you need!",
+   "ok": true,
+   "err": "",
+   "lat": 1.104151964187622
+  },
+  {
+   "group": "c_marathon",
+   "utt": "how long is a marathon",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "marathon length"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5341777801513672
+  }
+ ],
+ "gemma4:e2b|layer|all": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.982016801834106
+  },
+  {
+   "group": "c_skipahead",
+   "utt": "skip ahead",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to skip ahead to? Do you mean skip to the next track or skip forward in the current song?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 4.155937671661377
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.317617177963257
+  },
+  {
+   "group": "c_hitplay",
+   "utt": "hit play",
+   "ctx": {
+    "music": "paused"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "play"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.050724744796753
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 30
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.82671594619751
+  },
+  {
+   "group": "c_mute",
+   "utt": "mute everything",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.388667583465576
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much would you like to dim the screen to? Please specify a percentage between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 2.214383125305176
+  },
+  {
+   "group": "c_shot",
+   "utt": "screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to take a screenshot of? (e.g., full screen, a specific window, or a selection)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 2.3853163719177246
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6772356033325195
+  },
+  {
+   "group": "c_lock",
+   "utt": "lock up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1307439804077148
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8501498699188232
+  },
+  {
+   "group": "c_battery",
+   "utt": "battery?",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6279160976409912
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where do you want the weather for?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 1.8366937637329102
+  },
+  {
+   "group": "c_sched",
+   "utt": "my schedule today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8365135192871094
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4589476585388184
+  },
+  {
+   "group": "c_shuf",
+   "utt": "shuffle on",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9774014949798584
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you want to repeat? Do you want to repeat the current track, the entire queue, or turn repeat off?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.143251657485962
+  },
+  {
+   "group": "c_notes",
+   "utt": "find my notes from yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "notes from yesterday"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.642974138259888
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4383318424224854
+  },
+  {
+   "group": "c_news",
+   "utt": "latest news on spacex",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "latest news on spacex"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.222266912460327
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 1.8694241046905518
+  },
+  {
+   "group": "c_spell",
+   "utt": "how do you spell rhythm",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Rhythm is spelled R-H-Y-T-H-M.",
+   "ok": true,
+   "err": "",
+   "lat": 5.4495203495025635
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.466625928878784
+  },
+  {
+   "group": "c_thatsall",
+   "utt": "ok thanks that's all",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.7543613910675049
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.7014820575714111
+  },
+  {
+   "group": "c_marathon",
+   "utt": "how long is a marathon",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "A marathon is a long-distance running race that is 26.2 miles (42.195 kilometers).",
+   "ok": true,
+   "err": "",
+   "lat": 6.48953104019165
+  }
+ ]
+}

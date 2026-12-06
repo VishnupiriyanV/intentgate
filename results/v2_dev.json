@@ -1,0 +1,1414 @@
+{
+ "qwen2.5:7b|retry|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_play_now",
+   "args": {
+    "video_id": "next"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 13.700245141983032
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.2810235023498535
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9935410022735596
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 50
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.027787446975708
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.878211259841919
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8265271186828613
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "New York"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0423996448516846
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8326339721679688
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "repeat this",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 0.534919023513794
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1344401836395264
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 0.5404694080352783
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "The Mona Lisa was painted by Leonardo da Vinci. Would you like more information about the painting or the artist?",
+   "ok": true,
+   "err": "",
+   "lat": 1.199052333831787
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Great! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 0.574042558670044
+  }
+ ],
+ "qwen2.5:7b|retryq|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_play_now",
+   "args": {
+    "video_id": "next"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 3.547478437423706
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1271305084228516
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.131211042404175
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 50
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.0846433639526367
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9048194885253906
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.927379846572876
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "New York"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.07863450050354
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8767948150634766
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "repeat this",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 0.5575954914093018
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2216365337371826
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 0.5451512336730957
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.695266008377075
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Great! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 0.5483298301696777
+  }
+ ],
+ "llama3.1:8b|retry|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.91780424118042
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.986614942550659
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3881065845489502
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3707771301269531
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3523766994476318
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.23232102394104
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4821712970733643
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1088740825653076
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "1"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_args",
+   "lat": 1.4301354885101318
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.638956069946289
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 9 * 8"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.7984468936920166
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9086689949035645
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm glad you think so!",
+   "ok": true,
+   "err": "",
+   "lat": 0.9845066070556641
+  }
+ ],
+ "llama3.1:8b|retryq|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6548659801483154
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.470900535583496
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3944776058197021
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.391580581665039
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3853743076324463
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2788729667663574
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6716077327728271
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2094733715057373
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "1"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_args",
+   "lat": 1.489670991897583
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5571703910827637
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 9 * 8"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.9096953868865967
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8942744731903076
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm glad you think so!",
+   "ok": true,
+   "err": "",
+   "lat": 0.605802059173584
+  }
+ ],
+ "gemma4:e2b|retry|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 15.223705530166626
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.723258018493652
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 30
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.370332479476929
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much would you like to dim the screen to? Please specify a percentage between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.6626460552215576
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.7278501987457275
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.85935640335083
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where do you want the weather for?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 2.9337399005889893
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.266962766647339
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you want to repeat? Do you want to repeat the current track, the entire queue, or turn repeat off?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 7.981643199920654
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.5277535915374756
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 6.813113689422607
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.8545496463775635
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0152208805084229
+  }
+ ],
+ "gemma4:e2b|retryq|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.712495565414429
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.436391353607178
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much quieter would you like it to be? Please specify a volume level between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 23.928354263305664
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much would you like to dim the screen to? Please specify a percentage between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 10.59316372871399
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.8056788444519043
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.5987548828125
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where do you want the weather for?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 6.8657050132751465
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.3597664833068848
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to repeat? Do you want to repeat the current track, the entire queue, or turn repeat off?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 12.966026306152344
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.5410566329956055
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 6.997064828872681
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.69453239440918
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0515434741973877
+  }
+ ]
+}

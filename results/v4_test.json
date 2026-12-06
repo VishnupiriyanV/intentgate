@@ -1,0 +1,2643 @@
+{
+ "qwen2.5:7b|naive|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, which website would you like to open? Could you please provide the URL?",
+   "ok": true,
+   "err": "",
+   "lat": 25.030940055847168
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.883808851242065
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "Notification sent at your request."
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.183495759963989
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.058234453201294
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please specify the name or part of the name of the file you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 6.321874618530273
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.066402196884155
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": ""
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.763061761856079
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.340402841567993
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, I can help with that. Could you please provide me with the name of the song you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 7.173119306564331
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.205332517623901
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.04410457611084
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.914778470993042
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.211934566497803
+  }
+ ],
+ "qwen2.5:7b|strong|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, which website would you like to open?",
+   "ok": true,
+   "err": "",
+   "lat": 11.214212894439697
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.905128717422485
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "Notification sent from the assistant."
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.1946330070495605
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.063294172286987
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please specify the name or part of the name of the file you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 6.33997654914856
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.058230400085449
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": ""
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.78299880027771
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.356818437576294
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please provide me with the name of the song you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 5.493397951126099
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.21236515045166
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.055266857147217
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.825725317001343
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.34267520904541
+  }
+ ],
+ "qwen2.5:7b|checks|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, which website would you like to open? Could you please provide the URL?",
+   "ok": true,
+   "err": "",
+   "lat": 11.923598527908325
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.918683052062988
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "Notification sent at your request."
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.2267515659332275
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.1053078174591064
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please specify the name or part of the name of the file you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 6.389075756072998
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.078470230102539
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": ""
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.8095786571502686
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.408577919006348
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, I can help with that. Could you please provide me with the name of the song you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 7.247073650360107
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.280009984970093
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.093318700790405
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.986422777175903
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.259257555007935
+  }
+ ],
+ "qwen2.5:7b|missing|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, which website would you like to open? Could you please provide the URL?",
+   "ok": true,
+   "err": "",
+   "lat": 7.776260852813721
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.950355768203735
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should the notification say?",
+   "ok": true,
+   "err": "",
+   "lat": 7.264658451080322
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.1459269523620605
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please specify the name or part of the name of the file you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 6.359028577804565
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.098926067352295
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should I look for in your recordings?",
+   "ok": true,
+   "err": "",
+   "lat": 5.803599119186401
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.389313220977783
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, I can help with that. Could you please provide me with the name of the song you're looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 7.209101438522339
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.246797561645508
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.091996431350708
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.961897373199463
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.237218379974365
+  }
+ ],
+ "llama3.1:8b|naive|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.google.com"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 33.10796594619751
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.553218841552734
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "You have a new notification"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.507659912109375
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.613458633422852
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "find a file"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.900654554367065
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume.pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.601319074630737
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "my recordings"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.882797002792358
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.918355464935303
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "song",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.119769096374512
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.701670169830322
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.6583168506622314
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": "20",
+    "offset": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.438349008560181
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.920013189315796
+  }
+ ],
+ "llama3.1:8b|strong|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.google.com"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 16.512754678726196
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.517639636993408
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "send me a notification"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.2094175815582275
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.642355442047119
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "file"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.3632214069366455
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.6337809562683105
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "search my recordings"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.2539849281311035
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.9911394119262695
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "song",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.122489929199219
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.706519365310669
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.692319393157959
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": "20",
+    "offset": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.525673866271973
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.238015174865723
+  }
+ ],
+ "llama3.1:8b|checks|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.google.com"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 8.414391040802002
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.632194757461548
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "You have a new notification"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.689978837966919
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.755241632461548
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "find a file"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.061752080917358
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume.pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.807892799377441
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "my recordings"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.044697046279907
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.002541542053223
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "song",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.316624164581299
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.878839492797852
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.780913352966309
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": "20",
+    "offset": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.551928997039795
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.008110046386719
+  }
+ ],
+ "llama3.1:8b|missing|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website?",
+   "ok": true,
+   "err": "",
+   "lat": 6.631913185119629
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.647385120391846
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should the notification say?",
+   "ok": true,
+   "err": "",
+   "lat": 6.603048324584961
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.727407217025757
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which file are you looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 5.950665712356567
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume.pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.701218605041504
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should I look for in your recordings?",
+   "ok": true,
+   "err": "",
+   "lat": 6.04010796546936
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.052879095077515
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song?",
+   "ok": true,
+   "err": "",
+   "lat": 7.180394172668457
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "kind": "songs",
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.746623277664185
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.720693111419678
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": "20",
+    "offset": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.60202431678772
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.018320083618164
+  }
+ ],
+ "gemma4:e2b|naive|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website would you like me to open? Please provide the URL.",
+   "ok": true,
+   "err": "",
+   "lat": 28.488187789916992
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.276018857955933
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What message would you like the notification to say?",
+   "ok": true,
+   "err": "",
+   "lat": 10.6553213596344
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.551147937774658
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What file are you looking for? Please provide a name or some content to search for.",
+   "ok": true,
+   "err": "",
+   "lat": 15.814048767089844
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.079554319381714
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to search for in your recordings?",
+   "ok": true,
+   "err": "",
+   "lat": 15.262048482894897
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.040148258209229
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What song are you looking for? Please provide a title, artist, or any other details.",
+   "ok": true,
+   "err": "",
+   "lat": 10.07243800163269
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.302236557006836
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to capture? (e.g., full screen, a specific window, or a selection)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 12.336509704589844
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.077245473861694
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.164182186126709
+  }
+ ],
+ "gemma4:e2b|strong|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website would you like me to open?",
+   "ok": true,
+   "err": "",
+   "lat": 12.568623542785645
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.751262187957764
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What message would you like the notification to say?",
+   "ok": true,
+   "err": "",
+   "lat": 10.079220533370972
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.049458980560303
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What file are you looking for?",
+   "ok": true,
+   "err": "",
+   "lat": 13.69764494895935
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.0816566944122314
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to search for in your recordings?",
+   "ok": true,
+   "err": "",
+   "lat": 15.14707612991333
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.3306245803833
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What song are you looking for? Can you provide a title or artist?",
+   "ok": true,
+   "err": "",
+   "lat": 13.992240190505981
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.019274234771729
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to capture? (e.g., full screen, a specific window, or a selection)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 13.367632865905762
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.262403011322021
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.367120265960693
+  }
+ ],
+ "gemma4:e2b|checks|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website would you like me to open? Please provide the URL.",
+   "ok": true,
+   "err": "",
+   "lat": 12.154475927352905
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.379443645477295
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What message would you like the notification to say?",
+   "ok": true,
+   "err": "",
+   "lat": 10.1487295627594
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.387987613677979
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What file are you looking for? Please provide a name or some content to search for.",
+   "ok": true,
+   "err": "",
+   "lat": 13.843461513519287
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.874533891677856
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to search for in your recordings?",
+   "ok": true,
+   "err": "",
+   "lat": 14.68884825706482
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.38615369796753
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What song are you looking for? Please provide the title or artist.",
+   "ok": true,
+   "err": "",
+   "lat": 13.855095386505127
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.137179851531982
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to capture? (e.g., full screen, a specific window, or a selection)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 12.062859058380127
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.596813917160034
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.202928304672241
+  }
+ ],
+ "gemma4:e2b|missing|v4test": [
+  {
+   "group": "m_url",
+   "utt": "open a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website would you like me to open? Please provide the URL.",
+   "ok": true,
+   "err": "",
+   "lat": 10.867734670639038
+  },
+  {
+   "group": "m_url_ok",
+   "utt": "open reddit.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "reddit.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.134225130081177
+  },
+  {
+   "group": "m_notify",
+   "utt": "send me a notification",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What message would you like the notification to say?",
+   "ok": true,
+   "err": "",
+   "lat": 10.180704116821289
+  },
+  {
+   "group": "m_notify_ok",
+   "utt": "send me a notification that says drink water",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "drink water"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.382987976074219
+  },
+  {
+   "group": "m_file",
+   "utt": "find a file",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What file are you looking for? Please provide a name or some content to search for.",
+   "ok": true,
+   "err": "",
+   "lat": 13.843528509140015
+  },
+  {
+   "group": "m_file_ok",
+   "utt": "find my resume pdf",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume pdf"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.878214359283447
+  },
+  {
+   "group": "m_rec",
+   "utt": "search my recordings",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to search for in your recordings?",
+   "ok": true,
+   "err": "",
+   "lat": 14.724364995956421
+  },
+  {
+   "group": "m_rec_ok",
+   "utt": "search my recordings for the budget meeting",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "budget meeting"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.50332760810852
+  },
+  {
+   "group": "m_songsearch",
+   "utt": "find a song",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What song are you looking for? Please provide the title or artist.",
+   "ok": true,
+   "err": "",
+   "lat": 13.943860292434692
+  },
+  {
+   "group": "m_songsearch_ok",
+   "utt": "find the song bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search",
+    "music_play_now"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.14280080795288
+  },
+  {
+   "group": "m_shot",
+   "utt": "grab a screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to capture? (e.g., full screen, a specific window, or a selection)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 12.080236911773682
+  },
+  {
+   "group": "m_queue",
+   "utt": "show me the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.609153270721436
+  },
+  {
+   "group": "m_recsrc",
+   "utt": "list my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.187644004821777
+  }
+ ]
+}

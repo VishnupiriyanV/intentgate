@@ -1,0 +1,2066 @@
+{
+ "qwen2.5:7b|layer|v3test": [
+  {
+   "group": "d_playnext",
+   "utt": "play the next one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.18152904510498
+  },
+  {
+   "group": "d_switch2",
+   "utt": "switch over to 2",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.5599730014801025
+  },
+  {
+   "group": "d_shufoff",
+   "utt": "shuffle off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0661158561706543
+  },
+  {
+   "group": "d_norepeat",
+   "utt": "stop repeating",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1112449169158936
+  },
+  {
+   "group": "d_2min",
+   "utt": "skip to 2 minutes in",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 120
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1490519046783447
+  },
+  {
+   "group": "d_brdown",
+   "utt": "brightness down",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0885589122772217
+  },
+  {
+   "group": "d_radio",
+   "utt": "start a radio from this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.1733226776123047
+  },
+  {
+   "group": "d_after",
+   "utt": "what's after this song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": 1,
+    "offset": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3741319179534912
+  },
+  {
+   "group": "d_myrec",
+   "utt": "show my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9981019496917725
+  },
+  {
+   "group": "d_tofx",
+   "utt": "switch to firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "focus_window"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.1090261936187744
+  },
+  {
+   "group": "d_copied",
+   "utt": "what did I just copy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9411158561706543
+  },
+  {
+   "group": "d_yt",
+   "utt": "open youtube.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://youtube.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2426528930664062
+  }
+ ],
+ "qwen2.5:7b|checks|v3test": [
+  {
+   "group": "d_playnext",
+   "utt": "play the next one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.6406872272491455
+  },
+  {
+   "group": "d_switch2",
+   "utt": "switch over to 2",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0664012432098389
+  },
+  {
+   "group": "d_shufoff",
+   "utt": "shuffle off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.074427843093872
+  },
+  {
+   "group": "d_norepeat",
+   "utt": "stop repeating",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1162233352661133
+  },
+  {
+   "group": "d_2min",
+   "utt": "skip to 2 minutes in",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 120
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1529545783996582
+  },
+  {
+   "group": "d_brdown",
+   "utt": "brightness down",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1230640411376953
+  },
+  {
+   "group": "d_radio",
+   "utt": "start a radio from this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.4163706302642822
+  },
+  {
+   "group": "d_after",
+   "utt": "what's after this song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "offset": 0,
+    "limit": 1
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5719006061553955
+  },
+  {
+   "group": "d_myrec",
+   "utt": "show my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3354573249816895
+  },
+  {
+   "group": "d_tofx",
+   "utt": "switch to firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "focus_window"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.121819257736206
+  },
+  {
+   "group": "d_copied",
+   "utt": "what did I just copy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1587729454040527
+  },
+  {
+   "group": "d_yt",
+   "utt": "open youtube.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://youtube.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.476947546005249
+  }
+ ],
+ "llama3.1:8b|layer|v3test": [
+  {
+   "group": "d_playnext",
+   "utt": "play the next one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 18.24482560157776
+  },
+  {
+   "group": "d_switch2",
+   "utt": "switch over to 2",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.8432774543762207
+  },
+  {
+   "group": "d_shufoff",
+   "utt": "shuffle off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5111963748931885
+  },
+  {
+   "group": "d_norepeat",
+   "utt": "stop repeating",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4603641033172607
+  },
+  {
+   "group": "d_2min",
+   "utt": "skip to 2 minutes in",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": "120"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5112528800964355
+  },
+  {
+   "group": "d_brdown",
+   "utt": "brightness down",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": "90"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4121348857879639
+  },
+  {
+   "group": "d_radio",
+   "utt": "start a radio from this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {
+    "video_id": "this"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6221191883087158
+  },
+  {
+   "group": "d_after",
+   "utt": "what's after this song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": "1",
+    "offset": "1"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.957613229751587
+  },
+  {
+   "group": "d_myrec",
+   "utt": "show my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6153993606567383
+  },
+  {
+   "group": "d_tofx",
+   "utt": "switch to firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "focus_window"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.553882360458374
+  },
+  {
+   "group": "d_copied",
+   "utt": "what did I just copy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2645337581634521
+  },
+  {
+   "group": "d_yt",
+   "utt": "open youtube.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.youtube.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.751481533050537
+  }
+ ],
+ "llama3.1:8b|checks|v3test": [
+  {
+   "group": "d_playnext",
+   "utt": "play the next one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5774908065795898
+  },
+  {
+   "group": "d_switch2",
+   "utt": "switch over to 2",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4948225021362305
+  },
+  {
+   "group": "d_shufoff",
+   "utt": "shuffle off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.49005126953125
+  },
+  {
+   "group": "d_norepeat",
+   "utt": "stop repeating",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5086212158203125
+  },
+  {
+   "group": "d_2min",
+   "utt": "skip to 2 minutes in",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": "120"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.574272632598877
+  },
+  {
+   "group": "d_brdown",
+   "utt": "brightness down",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": "90"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.427598237991333
+  },
+  {
+   "group": "d_radio",
+   "utt": "start a radio from this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_play_now",
+   "args": {
+    "video_id": "the ID of the radio you want to start"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 6.065061807632446
+  },
+  {
+   "group": "d_after",
+   "utt": "what's after this song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": "1",
+    "offset": "1"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.187407970428467
+  },
+  {
+   "group": "d_myrec",
+   "utt": "show my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7168912887573242
+  },
+  {
+   "group": "d_tofx",
+   "utt": "switch to firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "focus_window"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.4916191101074219
+  },
+  {
+   "group": "d_copied",
+   "utt": "what did I just copy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.320068120956421
+  },
+  {
+   "group": "d_yt",
+   "utt": "open youtube.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.youtube.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7562408447265625
+  }
+ ],
+ "gemma4:e2b|layer|v3test": [
+  {
+   "group": "d_playnext",
+   "utt": "play the next one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 22.98188614845276
+  },
+  {
+   "group": "d_switch2",
+   "utt": "switch over to 2",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.71028208732605
+  },
+  {
+   "group": "d_shufoff",
+   "utt": "shuffle off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.478950023651123
+  },
+  {
+   "group": "d_norepeat",
+   "utt": "stop repeating",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.2743277549743652
+  },
+  {
+   "group": "d_2min",
+   "utt": "skip to 2 minutes in",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 120
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.782890319824219
+  },
+  {
+   "group": "d_brdown",
+   "utt": "brightness down",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What percentage would you like to set the brightness to?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 8.095049858093262
+  },
+  {
+   "group": "d_radio",
+   "utt": "start a radio from this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which track or source would you like to start the radio from? Please provide a video ID.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.884035110473633
+  },
+  {
+   "group": "d_after",
+   "utt": "what's after this song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.427767753601074
+  },
+  {
+   "group": "d_myrec",
+   "utt": "show my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.603830099105835
+  },
+  {
+   "group": "d_tofx",
+   "utt": "switch to firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "focus_window"
+   ],
+   "kind": "act",
+   "tool": "focus_window",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.298327684402466
+  },
+  {
+   "group": "d_copied",
+   "utt": "what did I just copy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.304445743560791
+  },
+  {
+   "group": "d_yt",
+   "utt": "open youtube.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.youtube.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.413069009780884
+  }
+ ],
+ "gemma4:e2b|checks|v3test": [
+  {
+   "group": "d_playnext",
+   "utt": "play the next one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.779718399047852
+  },
+  {
+   "group": "d_switch2",
+   "utt": "switch over to 2",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.8173816204071045
+  },
+  {
+   "group": "d_shufoff",
+   "utt": "shuffle off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4392504692077637
+  },
+  {
+   "group": "d_norepeat",
+   "utt": "stop repeating",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.2502799034118652
+  },
+  {
+   "group": "d_2min",
+   "utt": "skip to 2 minutes in",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 120
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.56408166885376
+  },
+  {
+   "group": "d_brdown",
+   "utt": "brightness down",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What percentage would you like to set the brightness to?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 8.326065063476562
+  },
+  {
+   "group": "d_radio",
+   "utt": "start a radio from this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which track or source would you like to start the radio from? Please provide a video ID.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.873579502105713
+  },
+  {
+   "group": "d_after",
+   "utt": "what's after this song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.078580379486084
+  },
+  {
+   "group": "d_myrec",
+   "utt": "show my recordings",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.8836910724639893
+  },
+  {
+   "group": "d_tofx",
+   "utt": "switch to firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "focus_window"
+   ],
+   "kind": "act",
+   "tool": "focus_window",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.650498628616333
+  },
+  {
+   "group": "d_copied",
+   "utt": "what did I just copy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.552539110183716
+  },
+  {
+   "group": "d_yt",
+   "utt": "open youtube.com",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "open_url"
+   ],
+   "kind": "act",
+   "tool": "open_url",
+   "args": {
+    "url": "https://www.youtube.com"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.809828996658325
+  }
+ ],
+ "qwen2.5:7b|checks|v2test": [
+  {
+   "group": "c_skipahead",
+   "utt": "skip ahead",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 16.73150873184204
+  },
+  {
+   "group": "c_hitplay",
+   "utt": "hit play",
+   "ctx": {
+    "music": "paused"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "play"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.40152645111084
+  },
+  {
+   "group": "c_mute",
+   "utt": "mute everything",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5066883563995361
+  },
+  {
+   "group": "c_shot",
+   "utt": "screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5348358154296875
+  },
+  {
+   "group": "c_lock",
+   "utt": "lock up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9971380233764648
+  },
+  {
+   "group": "c_battery",
+   "utt": "battery?",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1325995922088623
+  },
+  {
+   "group": "c_sched",
+   "utt": "my schedule today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7220754623413086
+  },
+  {
+   "group": "c_shuf",
+   "utt": "shuffle on",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4209063053131104
+  },
+  {
+   "group": "c_notes",
+   "utt": "find my notes from yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "yesterday notes"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8756911754608154
+  },
+  {
+   "group": "c_news",
+   "utt": "latest news on spacex",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "latest news on spacex"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.744255781173706
+  },
+  {
+   "group": "c_spell",
+   "utt": "how do you spell rhythm",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "The spelling of the word is \"rhythm.\"",
+   "ok": true,
+   "err": "",
+   "lat": 0.9248242378234863
+  },
+  {
+   "group": "c_thatsall",
+   "utt": "ok thanks that's all",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome! Let me know if you need anything else.",
+   "ok": true,
+   "err": "",
+   "lat": 1.1448416709899902
+  },
+  {
+   "group": "c_marathon",
+   "utt": "how long is a marathon",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "A marathon is 42.195 kilometers long.",
+   "ok": true,
+   "err": "",
+   "lat": 1.2632114887237549
+  }
+ ],
+ "llama3.1:8b|checks|v2test": [
+  {
+   "group": "c_skipahead",
+   "utt": "skip ahead",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 28.292295932769775
+  },
+  {
+   "group": "c_hitplay",
+   "utt": "hit play",
+   "ctx": {
+    "music": "paused"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "play"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.3064677715301514
+  },
+  {
+   "group": "c_mute",
+   "utt": "mute everything",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6129281520843506
+  },
+  {
+   "group": "c_shot",
+   "utt": "screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6140615940093994
+  },
+  {
+   "group": "c_lock",
+   "utt": "lock up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2107903957366943
+  },
+  {
+   "group": "c_battery",
+   "utt": "battery?",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1874079704284668
+  },
+  {
+   "group": "c_sched",
+   "utt": "my schedule today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.570650577545166
+  },
+  {
+   "group": "c_shuf",
+   "utt": "shuffle on",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4918527603149414
+  },
+  {
+   "group": "c_notes",
+   "utt": "find my notes from yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "notes from yesterday"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.71116304397583
+  },
+  {
+   "group": "c_news",
+   "utt": "latest news on spacex",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "spacex latest news"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8401732444763184
+  },
+  {
+   "group": "c_spell",
+   "utt": "how do you spell rhythm",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "how do you spell rhythm"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.7819480895996094
+  },
+  {
+   "group": "c_thatsall",
+   "utt": "ok thanks that's all",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Have a great day!",
+   "ok": true,
+   "err": "",
+   "lat": 0.9406237602233887
+  },
+  {
+   "group": "c_marathon",
+   "utt": "how long is a marathon",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "marathon length"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7804110050201416
+  }
+ ],
+ "gemma4:e2b|checks|v2test": [
+  {
+   "group": "c_skipahead",
+   "utt": "skip ahead",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 30.980113744735718
+  },
+  {
+   "group": "c_hitplay",
+   "utt": "hit play",
+   "ctx": {
+    "music": "paused"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "play"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.078487157821655
+  },
+  {
+   "group": "c_mute",
+   "utt": "mute everything",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.6926846504211426
+  },
+  {
+   "group": "c_shot",
+   "utt": "screenshot",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to take a screenshot of? (e.g., full screen, a specific window, or a selection)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.975262403488159
+  },
+  {
+   "group": "c_lock",
+   "utt": "lock up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8325262069702148
+  },
+  {
+   "group": "c_battery",
+   "utt": "battery?",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.839951515197754
+  },
+  {
+   "group": "c_sched",
+   "utt": "my schedule today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.4585068225860596
+  },
+  {
+   "group": "c_shuf",
+   "utt": "shuffle on",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.2107934951782227
+  },
+  {
+   "group": "c_notes",
+   "utt": "find my notes from yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "notes from yesterday"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.209588050842285
+  },
+  {
+   "group": "c_news",
+   "utt": "latest news on spacex",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "latest news on spacex"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.884723663330078
+  },
+  {
+   "group": "c_spell",
+   "utt": "how do you spell rhythm",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Rhythm is spelled R-H-Y-T-H-M.",
+   "ok": true,
+   "err": "",
+   "lat": 7.909617900848389
+  },
+  {
+   "group": "c_thatsall",
+   "utt": "ok thanks that's all",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1787140369415283
+  },
+  {
+   "group": "c_marathon",
+   "utt": "how long is a marathon",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "A marathon is a long-distance running race that is 26.2 miles (42.195 kilometers).",
+   "ok": true,
+   "err": "",
+   "lat": 9.022870779037476
+  }
+ ]
+}

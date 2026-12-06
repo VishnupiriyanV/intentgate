@@ -1,0 +1,5806 @@
+{
+ "qwen2.5:7b|gate|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.738497257232666
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 0.8741209506988525
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 0.8862440586090088
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0035693645477295
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9596767425537109
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 3
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.7880890369415283
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.970095157623291
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9082202911376953
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9274334907531738
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "To answer your question accurately, I would need to search through your recordings or notes. Would you like to search your recordings for the professor's mentio",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 1.8877997398376465
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 0.9216949939727783
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.113816261291504
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": 0,
+    "to": 3
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.3352158069610596
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9931492805480957
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.7914183139801025
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9103074073791504
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you would like to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 0.6560254096984863
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want me to delete? A file, a window, a search result, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 1.2285618782043457
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8276197910308838
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "The information about the juice level on your laptop is typically referred to as battery percentage. I can check that for you. Is it okay to do so now?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 1.58146071434021
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.002624750137329
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9973812103271484
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome!",
+   "ok": true,
+   "err": "",
+   "lat": 0.3521909713745117
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Okay, no problem!",
+   "ok": true,
+   "err": "",
+   "lat": 0.31728649139404297
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you! How can I assist you today?",
+   "ok": true,
+   "err": "",
+   "lat": 0.8402740955352783
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why don't scientists trust atoms? Because they make up everything.",
+   "ok": true,
+   "err": "",
+   "lat": 0.691967248916626
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "144",
+   "ok": true,
+   "err": "",
+   "lat": 0.2883288860321045
+  }
+ ],
+ "llama3.1:8b|gate|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.796818017959595
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 3.2092506885528564
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.2060377597808838
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "100"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.3540763854980469
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "100"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2340686321258545
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.4933743476867676
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": "3",
+    "to": "3"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.9004921913146973
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4399127960205078
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4673638343811035
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm a helpful assistant with tool calling capabilities. I don't have any information about a professor discussing entropy.",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 1.8360097408294678
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.3826608657836914
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.2403879165649414
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": "0",
+    "to": "1"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.9807422161102295
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.630342960357666
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2579851150512695
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4167821407318115
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "it"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.4305474758148193
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.4425609111785889
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6291627883911133
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2500569820404053
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6297996044158936
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4771835803985596
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome, sir.",
+   "ok": true,
+   "err": "",
+   "lat": 0.8847885131835938
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "No worries, I'm here if you need anything.",
+   "ok": true,
+   "err": "",
+   "lat": 0.7937624454498291
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm functioning properly.",
+   "ok": true,
+   "err": "",
+   "lat": 0.7892026901245117
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why couldn't the bicycle stand up by itself? Because it was two-tired!",
+   "ok": true,
+   "err": "",
+   "lat": 1.3427538871765137
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 12*12"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.8181288242340088
+  }
+ ],
+ "gemma4:e2b|gate|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 20.137288570404053
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 6.317562818527222
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.737188100814819
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 70
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 20.865301609039307
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 80
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.275822162628174
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.0884785652160645
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to move? Please specify what you are referring to.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.852688312530518
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.0803062915802
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template online"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.3690919876098633
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "what did the professor say about entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 4.265099287033081
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.438828468322754
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.6751608848571777
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.26473593711853
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.8757164478302
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I need more information to tell you what song you are referring to. Could you please provide a link, a screenshot, or any other details?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.160553455352783
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 6.604400396347046
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 3.3463690280914307
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to delete? Please provide more context.",
+   "ok": true,
+   "err": "",
+   "lat": 4.075402498245239
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located? I need your location to tell you if you need a jacket.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.264880418777466
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.616586685180664
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.0486934185028076
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.5675203800201416
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9717988967895508
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1742994785308838
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I am doing well, thank you for asking! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 8.141555786132812
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9347989559173584
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 3.258820056915283
+  }
+ ],
+ "qwen2.5:7b|layer|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.408019065856934
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.1300740242004395
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 0.9291982650756836
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.021177053451538
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 80
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.0456864833831787
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 3
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.8680691719055176
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0120220184326172
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9453029632568359
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0321235656738281
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "To answer your question accurately, I would need to search through your recordings or notes. Would you like to search your recordings for the professor's mentio",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 2.0969810485839844
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 0.9704368114471436
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1952290534973145
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": 0,
+    "to": 3
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.628662109375
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0938012599945068
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8880093097686768
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.026735782623291
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you would like to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 0.7591729164123535
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want to delete? A file, a window, a notification, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 1.222088098526001
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.0722639560699463
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8168609142303467
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1424646377563477
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0411205291748047
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome!",
+   "ok": true,
+   "err": "",
+   "lat": 0.40796518325805664
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Okay, no problem!",
+   "ok": true,
+   "err": "",
+   "lat": 0.353895902633667
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you! How can I assist you today?",
+   "ok": true,
+   "err": "",
+   "lat": 0.8880853652954102
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why don't scientists trust atoms? Because they make up everything.",
+   "ok": true,
+   "err": "",
+   "lat": 0.7651760578155518
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 0.7321434020996094
+  }
+ ],
+ "llama3.1:8b|layer|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.743225574493408
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.679727554321289
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 1.2310051918029785
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.5558321475982666
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "100"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2915370464324951
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.5115458965301514
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": "3",
+    "to": "3"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.9176695346832275
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4500598907470703
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.50836181640625
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm a helpful assistant with tool calling capabilities. I don't have any information about a professor discussing entropy.",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 1.8777856826782227
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.513240098953247
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.2458481788635254
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "to": "1",
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.9979138374328613
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5727288722991943
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3093109130859375
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4796910285949707
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "it"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.4473743438720703
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.4189691543579102
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.530480146408081
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1613373756408691
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6446001529693604
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.479766845703125
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome, sir.",
+   "ok": true,
+   "err": "",
+   "lat": 0.9217963218688965
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "No worries, I'm here if you need anything.",
+   "ok": true,
+   "err": "",
+   "lat": 0.8234944343566895
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm functioning properly.",
+   "ok": true,
+   "err": "",
+   "lat": 0.8022603988647461
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why couldn't the bicycle stand up by itself? Because it was two-tired!",
+   "ok": true,
+   "err": "",
+   "lat": 1.3136017322540283
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 12*12"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.7524652481079102
+  }
+ ],
+ "gemma4:e2b|layer|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 16.136831045150757
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.788101673126221
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 5.038836717605591
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much louder would you like it? Please specify a volume level between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 8.368793964385986
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much louder would you like it? Please specify a volume level between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 11.998905181884766
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.121598958969116
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to move? Are you referring to a window or a track in the queue?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.05549955368042
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.202383518218994
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template online"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4377071857452393
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.957501411437988
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.543804407119751
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.7928965091705322
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.541800260543823
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.7539467811584473
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I need more information to tell you what song you are referring to. Could you please provide a link, a screenshot, or any other context?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.079786062240601
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.173912763595581
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 3.158201217651367
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to delete? Please provide more context.",
+   "ok": true,
+   "err": "",
+   "lat": 4.01326847076416
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located? I need your location to tell you if you need a jacket.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.209214925765991
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.698864459991455
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.098759412765503
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.597658395767212
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9584650993347168
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1635961532592773
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you for asking! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 8.713911056518555
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9371020793914795
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 3.2113749980926514
+  }
+ ],
+ "qwen2.5:7b|retry|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.713441610336304
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.5127861499786377
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 1.0835535526275635
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1938457489013672
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 80
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.3588504791259766
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 3
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.1752665042877197
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1768336296081543
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.216282844543457
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.118948221206665
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "To answer your question accurately, I would need to search through your recordings or notes. Would you like to search your recordings for the professor's mentio",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 2.6552820205688477
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.3470208644866943
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.459540843963623
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": 0,
+    "to": 3
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 3.792924642562866
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.305102825164795
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0546200275421143
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2139225006103516
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you would like to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 0.8851523399353027
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want to delete? A file, a window, a notification, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 1.4865269660949707
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.955491781234741
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4607207775115967
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6935954093933105
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5546550750732422
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome!",
+   "ok": true,
+   "err": "",
+   "lat": 0.4178450107574463
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Okay, no problem!",
+   "ok": true,
+   "err": "",
+   "lat": 0.40441417694091797
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you! How can I assist you today?",
+   "ok": true,
+   "err": "",
+   "lat": 1.2599568367004395
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why don't scientists trust atoms? Because they make up everything.",
+   "ok": true,
+   "err": "",
+   "lat": 0.9569859504699707
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 5.6815595626831055
+  }
+ ],
+ "qwen2.5:7b|retryq|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.80241060256958
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.961395502090454
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 1.3885037899017334
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5075232982635498
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 80
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.0361673831939697
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 3
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 3.285109281539917
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6866657733917236
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6129076480865479
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4795501232147217
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "professor entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 5.5676820278167725
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.635021686553955
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.903235912322998
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "to": 3,
+    "index": 0
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 4.186274766921997
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6321003437042236
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3207643032073975
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5583529472351074
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "it"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 3.24487566947937
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 0
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 4.51557731628418
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.393364906311035
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.8065617084503174
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9724369049072266
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7924833297729492
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome!",
+   "ok": true,
+   "err": "",
+   "lat": 0.6631367206573486
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Okay, no problem!",
+   "ok": true,
+   "err": "",
+   "lat": 0.6302335262298584
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you! How can I assist you today?",
+   "ok": true,
+   "err": "",
+   "lat": 2.010735034942627
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why don't scientists trust atoms? Because they make up everything.",
+   "ok": true,
+   "err": "",
+   "lat": 1.2414765357971191
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 1.70698881149292
+  }
+ ],
+ "llama3.1:8b|retry|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 15.35056757926941
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.009342670440674
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 1.4415562152862549
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.9898128509521484
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "100"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4640929698944092
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.7938175201416016
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": "3",
+    "to": "3"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.253345251083374
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6616568565368652
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.678541898727417
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm a helpful assistant with tool calling capabilities. I don't have any information about a professor discussing entropy.",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 7.997016191482544
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.7560656070709229
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.409174680709839
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": "0",
+    "to": "1"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.107567071914673
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7200570106506348
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3147211074829102
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6043024063110352
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "it"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.5214648246765137
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.580610990524292
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6908140182495117
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.374849796295166
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7878785133361816
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6250641345977783
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome, sir.",
+   "ok": true,
+   "err": "",
+   "lat": 1.0106561183929443
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "No worries, I'm here if you need anything.",
+   "ok": true,
+   "err": "",
+   "lat": 0.9057939052581787
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm functioning properly.",
+   "ok": true,
+   "err": "",
+   "lat": 1.64979887008667
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why couldn't the bicycle stand up by itself? Because it was two-tired!",
+   "ok": true,
+   "err": "",
+   "lat": 1.4752163887023926
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 12*12"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 2.048043966293335
+  }
+ ],
+ "llama3.1:8b|retryq|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5233068466186523
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.509119749069214
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 1.3911871910095215
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.7936413288116455
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "100"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.424231767654419
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.6263980865478516
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "index": "3",
+    "to": "3"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.1381490230560303
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5951743125915527
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.748807668685913
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm a helpful assistant with tool calling capabilities. I don't have any information about a professor discussing entropy.",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 2.859193801879883
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.8166663646697998
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.5947744846343994
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_queue_move",
+   "args": {
+    "to": "1",
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.3051655292510986
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7703325748443604
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4053173065185547
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.604935884475708
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "it"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.651123046875
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.6102187633514404
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6971614360809326
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3636486530303955
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7078051567077637
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5796494483947754
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome, sir.",
+   "ok": true,
+   "err": "",
+   "lat": 0.8515698909759521
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "No worries, I'm here if you need anything.",
+   "ok": true,
+   "err": "",
+   "lat": 0.8760004043579102
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm functioning properly.",
+   "ok": true,
+   "err": "",
+   "lat": 1.641404390335083
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why couldn't the bicycle stand up by itself? Because it was two-tired!",
+   "ok": true,
+   "err": "",
+   "lat": 1.471520185470581
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 12*12"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 2.031526803970337
+  }
+ ],
+ "gemma4:e2b|retry|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 24.73102903366089
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.34629487991333
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 5.099651098251343
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much louder would you like it? Please specify a volume level between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 8.701227903366089
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much louder would you like it? Please specify a volume level between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 13.414013147354126
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.518819570541382
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to move? Are you referring to a window or a track in the queue?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.918527126312256
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.716521739959717
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template online"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.7559733390808105
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.713934898376465
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 8.520869970321655
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.280509948730469
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.1246538162231445
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.278945684432983
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I need more information to tell you what song you are referring to. Could you please provide a link, a screenshot, or any other context?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.633352518081665
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.693591594696045
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 3.4695029258728027
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to delete? Please provide more context.",
+   "ok": true,
+   "err": "",
+   "lat": 4.686640977859497
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located? I need your location to tell you if you need a jacket.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 4.008107423782349
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.296708583831787
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.811302423477173
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.1907334327697754
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0244948863983154
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5377366542816162
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you for asking! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 10.994138240814209
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9515154361724854
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 8.941724300384521
+  }
+ ],
+ "gemma4:e2b|retryq|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.598901033401489
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.976238965988159
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 6.384958267211914
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 80
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.017821550369263
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.59505343437195
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.082823991775513
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you referring to? Are you trying to move a track in the queue or a window to workspace 3? Please provide more details.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 14.52849531173706
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.6116342544555664
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template online"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.666856527328491
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.828456401824951
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 8.557002544403076
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.56157112121582
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.823622703552246
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.3490407466888428
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.48290491104126
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.793971538543701
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 10.455888509750366
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to delete? Please provide more context.",
+   "ok": true,
+   "err": "",
+   "lat": 11.603831768035889
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located? I need your location to tell you if you need a jacket.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 10.137871503829956
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.271756172180176
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.6907899379730225
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.527255058288574
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1657710075378418
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4375364780426025
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you for asking! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 19.27493691444397
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.106529951095581
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 13.737895965576172
+  }
+ ]
+}

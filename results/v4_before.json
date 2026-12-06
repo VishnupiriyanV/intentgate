@@ -1,0 +1,2059 @@
+{
+ "qwen2.5:7b|naive|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 15
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 29.762139320373535
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10,
+    "message": "Timer is up!"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.553947448730469
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, what would you like me to google?",
+   "ok": true,
+   "err": "",
+   "lat": 3.1765947341918945
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.287667274475098
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.716994047164917
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "gnome-calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.567463159561157
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify the workspace number you would like to move the focused window to?",
+   "ok": true,
+   "err": "",
+   "lat": 5.159818172454834
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.286346673965454
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 1
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.005771160125732
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.008118629455566
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.006203651428223
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.00707221031189
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.863988399505615
+  }
+ ],
+ "qwen2.5:7b|strong|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 15
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 13.092642068862915
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10,
+    "message": "Timer is up"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.303724527359009
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, what would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 3.489858388900757
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.320681095123291
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please tell me the name of the application you would like to launch?",
+   "ok": true,
+   "err": "",
+   "lat": 5.457867860794067
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "gnome-calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.580873012542725
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify the workspace number you would like to move the focused window to?",
+   "ok": true,
+   "err": "",
+   "lat": 12.28250241279602
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.302271604537964
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please tell me the position of the song in the queue that you want to remove?",
+   "ok": true,
+   "err": "",
+   "lat": 12.86912751197815
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.037966251373291
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.168757200241089
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "To check your calendar, I need to know the date you're interested in. Would you like to see today's events or specify another date?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 8.597147941589355
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.031369686126709
+  }
+ ],
+ "qwen2.5:7b|checks|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 15
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 12.047842502593994
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10,
+    "message": "Timer is up!"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.633415699005127
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, what would you like me to google?",
+   "ok": true,
+   "err": "",
+   "lat": 3.2701852321624756
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.36076283454895
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.776974439620972
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "gnome-calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.62157678604126
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify the workspace number you would like to move the focused window to?",
+   "ok": true,
+   "err": "",
+   "lat": 5.242349863052368
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.363945722579956
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 1
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.108296155929565
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.109032392501831
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.1088128089904785
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.100146532058716
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.951128005981445
+  }
+ ],
+ "llama3.1:8b|naive|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Timer started"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 39.109009981155396
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Timer started"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.410607814788818
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "google"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.326111793518066
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of Canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.912621736526489
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "your_desired_app_name"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.533108472824097
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.257819890975952
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "2"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.934237241744995
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "3"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.897904634475708
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.672727584838867
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.808331489562988
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.265520095825195
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.60474157333374
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {
+    "video_id": "current track"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.251875638961792
+  }
+ ],
+ "llama3.1:8b|strong|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "message": "Timer started",
+    "minutes": "10"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 16.833439588546753
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": ""
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.7934815883636475
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "google"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.3327109813690186
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of Canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.862318754196167
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "app"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.2663915157318115
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.263849258422852
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 15.577377557754517
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "3"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.934240341186523
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 15.065117359161377
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.716825485229492
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.596853256225586
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.653587818145752
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {
+    "video_id": "current track"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.459174156188965
+  }
+ ],
+ "llama3.1:8b|checks|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Timer started"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 9.423712015151978
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Timer done"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.493297338485718
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "google"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.42612886428833
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of Canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.02269983291626
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "your_desired_app_name"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.593597888946533
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.2849180698394775
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "2"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 6.022719383239746
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "3"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.0416576862335205
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.794815301895142
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.730470418930054
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.344463348388672
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.759076118469238
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.374184846878052
+  }
+ ],
+ "gemma4:e2b|naive|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the timer be set for?",
+   "ok": true,
+   "err": "",
+   "lat": 37.545569896698
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8301539421081543
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 12.182721138000488
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 26.100311994552612
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which application would you like me to launch?",
+   "ok": true,
+   "err": "",
+   "lat": 12.24099326133728
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.532629489898682
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to move it to? Please provide the workspace number.",
+   "ok": true,
+   "err": "",
+   "lat": 13.347349405288696
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which window would you like to move to workspace 3?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 14.288984298706055
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song would you like to remove? Please provide its position in the queue.",
+   "ok": true,
+   "err": "",
+   "lat": 15.126887559890747
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.35046100616455
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 10.945512056350708
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What date are you interested in? Please provide a date in YYYY-MM-DD format, or specify 'today' or 'tomorrow'.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 12.781412601470947
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.652209758758545
+  }
+ ],
+ "gemma4:e2b|strong|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the timer be set for, and what message should it display when it finishes?",
+   "ok": true,
+   "err": "",
+   "lat": 15.937831163406372
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.325546026229858
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 10.518853902816772
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 27.38040280342102
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which app would you like to launch?",
+   "ok": true,
+   "err": "",
+   "lat": 8.814732074737549
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.974140644073486
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to move the window to?",
+   "ok": true,
+   "err": "",
+   "lat": 17.612600088119507
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.47983694076538
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song in the queue would you like to remove, and at what position (index)?",
+   "ok": true,
+   "err": "",
+   "lat": 17.046586275100708
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 19.48318648338318
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 10.018975019454956
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What date are you interested in?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 11.065116167068481
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.578716516494751
+  }
+ ],
+ "gemma4:e2b|checks|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the timer be set for?",
+   "ok": true,
+   "err": "",
+   "lat": 13.197754621505737
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8599014282226562
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 11.770845413208008
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 24.595053911209106
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which application would you like me to launch?",
+   "ok": true,
+   "err": "",
+   "lat": 11.640188932418823
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.3971333503723145
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to move it to? Please provide the workspace number.",
+   "ok": true,
+   "err": "",
+   "lat": 12.342078924179077
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which window would you like to move to workspace 3?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 13.836878061294556
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song in the queue would you like to remove? Please provide its index.",
+   "ok": true,
+   "err": "",
+   "lat": 15.373420238494873
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.223344087600708
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 10.869875431060791
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.310850858688354
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.85128140449524
+  }
+ ]
+}

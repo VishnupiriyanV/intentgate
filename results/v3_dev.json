@@ -1,0 +1,703 @@
+{
+ "qwen2.5:7b|layer|v3dev": [
+  {
+   "group": "d_nextsong",
+   "utt": "next song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 16.12126636505127
+  },
+  {
+   "group": "d_movefx",
+   "utt": "move firefox to 4",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 4
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.979661464691162
+  },
+  {
+   "group": "d_random",
+   "utt": "randomize the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8906872272491455
+  },
+  {
+   "group": "d_loopall",
+   "utt": "loop the whole playlist",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 1
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9346024990081787
+  },
+  {
+   "group": "d_restart",
+   "utt": "go back to the start of the song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9030649662017822
+  },
+  {
+   "group": "d_clearq",
+   "utt": "clear my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_clear"
+   ],
+   "kind": "act",
+   "tool": "music_queue_clear",
+   "args": {
+    "confirm": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9003727436065674
+  },
+  {
+   "group": "d_vol30",
+   "utt": "volume to 30",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 30
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9809801578521729
+  },
+  {
+   "group": "d_thumbs",
+   "utt": "thumbs down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "dislike"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.958716869354248
+  },
+  {
+   "group": "d_indexed",
+   "utt": "is the indexing finished",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8326194286346436
+  },
+  {
+   "group": "d_max",
+   "utt": "maximize this",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "focus_window",
+   "args": {
+    "app": "dde-code"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.008972406387329
+  },
+  {
+   "group": "d_startfx",
+   "utt": "start firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8920519351959229
+  },
+  {
+   "group": "d_notify",
+   "utt": "pop up a note saying stretch",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "Stretch"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9078102111816406
+  }
+ ],
+ "llama3.1:8b|layer|v3dev": [
+  {
+   "group": "d_nextsong",
+   "utt": "next song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.564250230789185
+  },
+  {
+   "group": "d_movefx",
+   "utt": "move firefox to 4",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "4"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.724820375442505
+  },
+  {
+   "group": "d_random",
+   "utt": "randomize the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.381523609161377
+  },
+  {
+   "group": "d_loopall",
+   "utt": "loop the whole playlist",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "1"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4340574741363525
+  },
+  {
+   "group": "d_restart",
+   "utt": "go back to the start of the song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.464465856552124
+  },
+  {
+   "group": "d_clearq",
+   "utt": "clear my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_clear"
+   ],
+   "kind": "act",
+   "tool": "music_queue_clear",
+   "args": {
+    "confirm": "true"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3922491073608398
+  },
+  {
+   "group": "d_vol30",
+   "utt": "volume to 30",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "30"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3909986019134521
+  },
+  {
+   "group": "d_thumbs",
+   "utt": "thumbs down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "dislike",
+    "video_id": ""
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6624815464019775
+  },
+  {
+   "group": "d_indexed",
+   "utt": "is the indexing finished",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.2632520198822021
+  },
+  {
+   "group": "d_max",
+   "utt": "maximize this",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0868546962738037
+  },
+  {
+   "group": "d_startfx",
+   "utt": "start firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3379318714141846
+  },
+  {
+   "group": "d_notify",
+   "utt": "pop up a note saying stretch",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "stretch"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3708109855651855
+  }
+ ],
+ "gemma4:e2b|layer|v3dev": [
+  {
+   "group": "d_nextsong",
+   "utt": "next song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.328540086746216
+  },
+  {
+   "group": "d_movefx",
+   "utt": "move firefox to 4",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 4
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.7456138134002686
+  },
+  {
+   "group": "d_random",
+   "utt": "randomize the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.580054998397827
+  },
+  {
+   "group": "d_loopall",
+   "utt": "loop the whole playlist",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 1
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.9229557514190674
+  },
+  {
+   "group": "d_restart",
+   "utt": "go back to the start of the song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4354565143585205
+  },
+  {
+   "group": "d_clearq",
+   "utt": "clear my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_clear"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Please confirm that you want to clear your queue.",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 2.3126020431518555
+  },
+  {
+   "group": "d_vol30",
+   "utt": "volume to 30",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 30
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.405851364135742
+  },
+  {
+   "group": "d_thumbs",
+   "utt": "thumbs down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which track would you like to give a thumbs down to?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.987938404083252
+  },
+  {
+   "group": "d_indexed",
+   "utt": "is the indexing finished",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.541335105895996
+  },
+  {
+   "group": "d_max",
+   "utt": "maximize this",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.0605309009552
+  },
+  {
+   "group": "d_startfx",
+   "utt": "start firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7719836235046387
+  },
+  {
+   "group": "d_notify",
+   "utt": "pop up a note saying stretch",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "stretch"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8195137977600098
+  }
+ ]
+}

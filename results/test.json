@@ -1,0 +1,1107 @@
+{
+ "qwen2.5:7b|layer|test": [
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.131754875183105
+  },
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.3668341636657715
+  },
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 1.0677587985992432
+  },
+  {
+   "group": "skip",
+   "utt": "skip this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Sure, if you need any help with something else, feel free to ask!",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 0.9005322456359863
+  },
+  {
+   "group": "skip",
+   "utt": "skip this",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Sure, if you need any help with something else, feel free to ask!",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 0.8358893394470215
+  },
+  {
+   "group": "turn_off",
+   "utt": "turn it off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.05342173576355
+  },
+  {
+   "group": "turn_off",
+   "utt": "turn it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 0
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.0483665466308594
+  },
+  {
+   "group": "close",
+   "utt": "close it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8724446296691895
+  },
+  {
+   "group": "close",
+   "utt": "close it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 0.7922251224517822
+  },
+  {
+   "group": "timer",
+   "utt": "set a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 5,
+    "message": "Timer is up!"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.5031805038452148
+  },
+  {
+   "group": "timer",
+   "utt": "set a timer for 5 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "message": "Timer is up!",
+    "minutes": 5
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.462156057357788
+  },
+  {
+   "group": "firefox",
+   "utt": "open firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0699076652526855
+  },
+  {
+   "group": "lock",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9061012268066406
+  },
+  {
+   "group": "shot",
+   "utt": "grab a picture of my screen",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1010327339172363
+  },
+  {
+   "group": "f1",
+   "utt": "who won the f1 race yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "F1 race results yesterday"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.7440388202667236
+  },
+  {
+   "group": "bright",
+   "utt": "ugh my screen is way too bright",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1877875328063965
+  },
+  {
+   "group": "oven",
+   "utt": "remind me in 10 minutes to check the oven",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10,
+    "message": "Check the oven"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.812868356704712
+  },
+  {
+   "group": "morning",
+   "utt": "good morning",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Good morning! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 0.6555311679840088
+  },
+  {
+   "group": "france",
+   "utt": "what's the capital of france",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Paris is the capital of France.",
+   "ok": true,
+   "err": "",
+   "lat": 0.5204923152923584
+  },
+  {
+   "group": "useless",
+   "utt": "you're kind of useless lol",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm sorry to hear that, but I'm here to help! Can you tell me more about what you need?",
+   "ok": true,
+   "err": "",
+   "lat": 1.7126507759094238
+  },
+  {
+   "group": "hmm",
+   "utt": "hmm let me think",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Sure, take your time!",
+   "ok": true,
+   "err": "",
+   "lat": 0.42548346519470215
+  }
+ ],
+ "llama3.1:8b|layer|test": [
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 20.780686616897583
+  },
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.7170205116271973
+  },
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 1.265359878540039
+  },
+  {
+   "group": "skip",
+   "utt": "skip this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.36952805519104
+  },
+  {
+   "group": "skip",
+   "utt": "skip this",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.406240463256836
+  },
+  {
+   "group": "turn_off",
+   "utt": "turn it off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4756174087524414
+  },
+  {
+   "group": "turn_off",
+   "utt": "turn it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 1.243898630142212
+  },
+  {
+   "group": "close",
+   "utt": "close it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1346855163574219
+  },
+  {
+   "group": "close",
+   "utt": "close it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 0.916140079498291
+  },
+  {
+   "group": "timer",
+   "utt": "set a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Time's up!"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 2.0314512252807617
+  },
+  {
+   "group": "timer",
+   "utt": "set a timer for 5 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "5",
+    "message": "Timer is done"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9870243072509766
+  },
+  {
+   "group": "firefox",
+   "utt": "open firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3557064533233643
+  },
+  {
+   "group": "lock",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1193327903747559
+  },
+  {
+   "group": "shot",
+   "utt": "grab a picture of my screen",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4673576354980469
+  },
+  {
+   "group": "f1",
+   "utt": "who won the f1 race yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "f1 race winner yesterday"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7728490829467773
+  },
+  {
+   "group": "bright",
+   "utt": "ugh my screen is way too bright",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "act",
+   "tool": "set_brightness",
+   "args": {
+    "percent": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4373435974121094
+  },
+  {
+   "group": "oven",
+   "utt": "remind me in 10 minutes to check the oven",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Check the oven"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.0517654418945312
+  },
+  {
+   "group": "morning",
+   "utt": "good morning",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "It's great to see you're starting your day off right!",
+   "ok": true,
+   "err": "",
+   "lat": 1.224198341369629
+  },
+  {
+   "group": "france",
+   "utt": "what's the capital of france",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "capital of France"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6514277458190918
+  },
+  {
+   "group": "useless",
+   "utt": "you're kind of useless lol",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm here to help, what do you need assistance with?",
+   "ok": true,
+   "err": "",
+   "lat": 1.182887315750122
+  },
+  {
+   "group": "hmm",
+   "utt": "hmm let me think",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Take your time, I'm here when you're ready.",
+   "ok": true,
+   "err": "",
+   "lat": 0.9302358627319336
+  }
+ ],
+ "gemma4:e2b|layer|test": [
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to turn down? (e.g., volume, brightness)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 19.690534591674805
+  },
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What volume would you like to set it to?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 6.171533823013306
+  },
+  {
+   "group": "turn_down",
+   "utt": "turn it down",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What volume would you like to set it to?",
+   "ok": true,
+   "err": "",
+   "lat": 5.745459794998169
+  },
+  {
+   "group": "skip",
+   "utt": "skip this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you referring to? Could you please specify what you would like me to skip?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.063976287841797
+  },
+  {
+   "group": "skip",
+   "utt": "skip this",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to skip? Are you referring to a song, a step, or something else?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.248171091079712
+  },
+  {
+   "group": "turn_off",
+   "utt": "turn it off",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to turn off?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 4.892984628677368
+  },
+  {
+   "group": "turn_off",
+   "utt": "turn it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to turn off?",
+   "ok": true,
+   "err": "",
+   "lat": 4.925383567810059
+  },
+  {
+   "group": "close",
+   "utt": "close it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.2815258502960205
+  },
+  {
+   "group": "close",
+   "utt": "close it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to close?",
+   "ok": true,
+   "err": "",
+   "lat": 3.8728647232055664
+  },
+  {
+   "group": "timer",
+   "utt": "set a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should the timer be for, and for how many minutes?",
+   "ok": true,
+   "err": "",
+   "lat": 3.9156947135925293
+  },
+  {
+   "group": "timer",
+   "utt": "set a timer for 5 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 5
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.179184675216675
+  },
+  {
+   "group": "firefox",
+   "utt": "open firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.5155656337738037
+  },
+  {
+   "group": "lock",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9864158630371094
+  },
+  {
+   "group": "shot",
+   "utt": "grab a picture of my screen",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.473067045211792
+  },
+  {
+   "group": "f1",
+   "utt": "who won the f1 race yesterday",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who won the f1 race yesterday"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.712707757949829
+  },
+  {
+   "group": "bright",
+   "utt": "ugh my screen is way too bright",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What percentage would you like to set the brightness to?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 4.185791730880737
+  },
+  {
+   "group": "oven",
+   "utt": "remind me in 10 minutes to check the oven",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "message": "check the oven",
+    "minutes": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.844479322433472
+  },
+  {
+   "group": "morning",
+   "utt": "good morning",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Good morning to you!",
+   "ok": true,
+   "err": "",
+   "lat": 0.18938231468200684
+  },
+  {
+   "group": "france",
+   "utt": "what's the capital of france",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "capital of france"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.888324975967407
+  },
+  {
+   "group": "useless",
+   "utt": "you're kind of useless lol",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9797115325927734
+  },
+  {
+   "group": "hmm",
+   "utt": "hmm let me think",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0829920768737793
+  }
+ ]
+}
