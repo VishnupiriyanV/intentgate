@@ -18,7 +18,7 @@ NUMBER_WORDS = set(("zero one two three four five six seven eight nine ten eleve
 FILLER = set(("a an the my me i it this that some something anything stuff thing things for to of in on "
               "and or please can you could would just one any another new app application file files "
               "song songs track website site page link url web internet search find look up open start "
-              "send show tell launch run play google").split())
+              "send show tell launch run play google online").split())
 
 
 def _words(text):
@@ -65,9 +65,12 @@ PARTICLES = {"off", "on", "up", "down", "out", "away", "back", "over", "to", "fo
 
 
 def vague_referent(utterance, ctx):
-    """True if the request points at 'it/that/this' with no noun after it and nothing in context it could mean."""
+    """The bare pronoun ('it', 'that') if the request points at one with no noun after it
+    and nothing in context it could mean; else None."""
     words = _words(utterance)
-    bare = any(w in PRONOUNS and (i + 1 == len(words) or words[i + 1] in PARTICLES)
-               for i, w in enumerate(words))
-    active = any(v not in (None, False, "", "stopped") for v in (ctx or {}).values())
-    return bare and not active
+    if any(v not in (None, False, "", "stopped") for v in (ctx or {}).values()):
+        return None
+    for i, w in enumerate(words):
+        if w in PRONOUNS and (i + 1 == len(words) or words[i + 1] in PARTICLES):
+            return w
+    return None

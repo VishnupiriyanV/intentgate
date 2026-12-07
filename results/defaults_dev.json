@@ -1,0 +1,4051 @@
+{
+ "qwen2.5:7b|defaults|v5dev": [
+  {
+   "group": "o_rain",
+   "utt": "is it going to rain",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 21.725541353225708
+  },
+  {
+   "group": "o_snap",
+   "utt": "take a screen grab",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.1104748249053955
+  },
+  {
+   "group": "o_meetings",
+   "utt": "any meetings coming up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "To check for meetings, I would typically look at your calendar. However, I don't have direct access to your calendar. You can check your calendar application or",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 27.959283113479614
+  },
+  {
+   "group": "o_charge",
+   "utt": "how much charge is left",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.823058366775513
+  },
+  {
+   "group": "o_upnext",
+   "utt": "what's coming up in the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.971676588058472
+  },
+  {
+   "group": "o_sources",
+   "utt": "which recordings do I have",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.706828355789185
+  },
+  {
+   "group": "o_lockit",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.686627149581909
+  },
+  {
+   "group": "o_shutit",
+   "utt": "shut it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"it\"?",
+   "ok": true,
+   "err": "",
+   "lat": 6.12563157081604
+  },
+  {
+   "group": "o_change",
+   "utt": "change it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want to change? Are you referring to changing the volume, brightness, or something else on your desktop?",
+   "ok": true,
+   "err": "",
+   "lat": 8.036072969436646
+  },
+  {
+   "group": "o_goto",
+   "utt": "take me to a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website?",
+   "ok": true,
+   "err": "",
+   "lat": 12.572524309158325
+  },
+  {
+   "group": "o_lookfor",
+   "utt": "look something up online",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should I search for?",
+   "ok": true,
+   "err": "",
+   "lat": 12.191657066345215
+  }
+ ],
+ "llama3.1:8b|defaults|v5dev": [
+  {
+   "group": "o_rain",
+   "utt": "is it going to rain",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 24.916330575942993
+  },
+  {
+   "group": "o_snap",
+   "utt": "take a screen grab",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.984663248062134
+  },
+  {
+   "group": "o_meetings",
+   "utt": "any meetings coming up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.7055983543396
+  },
+  {
+   "group": "o_charge",
+   "utt": "how much charge is left",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.249936580657959
+  },
+  {
+   "group": "o_upnext",
+   "utt": "what's coming up in the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {
+    "limit": "20",
+    "offset": "0"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.48140811920166
+  },
+  {
+   "group": "o_sources",
+   "utt": "which recordings do I have",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {
+    "limit": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.011895656585693
+  },
+  {
+   "group": "o_lockit",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.219720125198364
+  },
+  {
+   "group": "o_shutit",
+   "utt": "shut it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"it\"?",
+   "ok": true,
+   "err": "",
+   "lat": 5.61055850982666
+  },
+  {
+   "group": "o_change",
+   "utt": "change it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"it\"?",
+   "ok": true,
+   "err": "",
+   "lat": 4.3356828689575195
+  },
+  {
+   "group": "o_goto",
+   "utt": "take me to a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website?",
+   "ok": true,
+   "err": "",
+   "lat": 6.561872959136963
+  },
+  {
+   "group": "o_lookfor",
+   "utt": "look something up online",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should I search for?",
+   "ok": true,
+   "err": "",
+   "lat": 6.259037017822266
+  }
+ ],
+ "gemma4:e2b|defaults|v5dev": [
+  {
+   "group": "o_rain",
+   "utt": "is it going to rain",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 82.19352316856384
+  },
+  {
+   "group": "o_snap",
+   "utt": "take a screen grab",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "act",
+   "tool": "take_screenshot",
+   "args": {
+    "region": "full"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.025774478912354
+  },
+  {
+   "group": "o_meetings",
+   "utt": "any meetings coming up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What date are you interested in checking for meetings?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 25.571945905685425
+  },
+  {
+   "group": "o_charge",
+   "utt": "how much charge is left",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.475644826889038
+  },
+  {
+   "group": "o_upnext",
+   "utt": "what's coming up in the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.460464239120483
+  },
+  {
+   "group": "o_sources",
+   "utt": "which recordings do I have",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.679108381271362
+  },
+  {
+   "group": "o_lockit",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.293140649795532
+  },
+  {
+   "group": "o_shutit",
+   "utt": "shut it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to shut off? Please specify what you are referring to.",
+   "ok": true,
+   "err": "",
+   "lat": 30.736997604370117
+  },
+  {
+   "group": "o_change",
+   "utt": "change it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to change? Please provide more details.",
+   "ok": true,
+   "err": "",
+   "lat": 11.195440530776978
+  },
+  {
+   "group": "o_goto",
+   "utt": "take me to a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What website would you like to go to? Please provide the URL.",
+   "ok": true,
+   "err": "",
+   "lat": 24.551944732666016
+  },
+  {
+   "group": "o_lookfor",
+   "utt": "look something up online",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to look up online?",
+   "ok": true,
+   "err": "",
+   "lat": 40.99024772644043
+  }
+ ],
+ "qwen2.5:7b|defaults|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "For how long?",
+   "ok": true,
+   "err": "",
+   "lat": 26.625672578811646
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10,
+    "message": "Timer is up!"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.916086673736572
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should I search for?",
+   "ok": true,
+   "err": "",
+   "lat": 16.71807098388672
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.526165008544922
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which app?",
+   "ok": true,
+   "err": "",
+   "lat": 5.80353856086731
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "gnome-calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.60893702507019
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace?",
+   "ok": true,
+   "err": "",
+   "lat": 11.702983856201172
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.515094995498657
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song in the queue?",
+   "ok": true,
+   "err": "",
+   "lat": 6.092275381088257
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.107938051223755
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.08821439743042
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.103643894195557
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.954679489135742
+  }
+ ],
+ "llama3.1:8b|defaults|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "For how long?",
+   "ok": true,
+   "err": "",
+   "lat": 27.513752460479736
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "message": "Timer started",
+    "minutes": "10"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 9.147144079208374
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What should I search for?",
+   "ok": true,
+   "err": "",
+   "lat": 5.469658136367798
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of Canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.075728178024292
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which app?",
+   "ok": true,
+   "err": "",
+   "lat": 6.666635036468506
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.392319917678833
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace?",
+   "ok": true,
+   "err": "",
+   "lat": 6.111039876937866
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "3"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.0856733322143555
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song in the queue?",
+   "ok": true,
+   "err": "",
+   "lat": 5.767076015472412
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.857762575149536
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.466026782989502
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.8186094760894775
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.4478466510772705
+  }
+ ],
+ "gemma4:e2b|defaults|v4dev": [
+  {
+   "group": "m_timer",
+   "utt": "start a timer",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the timer be set for?",
+   "ok": true,
+   "err": "",
+   "lat": 68.59110903739929
+  },
+  {
+   "group": "m_timer_ok",
+   "utt": "start a timer for 10 minutes",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_timer"
+   ],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 10
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 24.11608076095581
+  },
+  {
+   "group": "m_web",
+   "utt": "google something for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 28.973556518554688
+  },
+  {
+   "group": "m_web_ok",
+   "utt": "google the population of canada",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "population of canada"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 27.304779291152954
+  },
+  {
+   "group": "m_launch",
+   "utt": "launch an app",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which application would you like me to launch?",
+   "ok": true,
+   "err": "",
+   "lat": 26.708386421203613
+  },
+  {
+   "group": "m_launch_ok",
+   "utt": "launch the calculator",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "calculator"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.188977003097534
+  },
+  {
+   "group": "m_ws",
+   "utt": "move this to another workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to move to? Please provide the workspace number.",
+   "ok": true,
+   "err": "",
+   "lat": 32.97139286994934
+  },
+  {
+   "group": "m_ws_ok",
+   "utt": "move this to workspace 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 23.58581519126892
+  },
+  {
+   "group": "m_qrm",
+   "utt": "remove a song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song would you like to remove? Please provide its index in the queue.",
+   "ok": true,
+   "err": "",
+   "lat": 32.17784786224365
+  },
+  {
+   "group": "m_qrm_ok",
+   "utt": "remove the third song from the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_remove"
+   ],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.594773292541504
+  },
+  {
+   "group": "m_weather",
+   "utt": "how's the weather looking",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 22.14879274368286
+  },
+  {
+   "group": "m_cal",
+   "utt": "what's on my calendar",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.595373153686523
+  },
+  {
+   "group": "m_radio",
+   "utt": "start a radio",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_start_radio",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.151121616363525
+  }
+ ],
+ "qwen2.5:7b|defaults|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 25.896690368652344
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 18.110708713531494
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 6.125300168991089
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 100
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.635155200958252
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 80
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.044677972793579
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 20.944281816482544
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.470714807510376
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.780735731124878
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.07205867767334
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "professor entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 26.497109413146973
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.933616638183594
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.236931324005127
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song should I move?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 15.47488808631897
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.095938682556152
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.94095778465271
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.786527872085571
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you would like to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 3.7972965240478516
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song in the queue?",
+   "ok": true,
+   "err": "",
+   "lat": 13.040613412857056
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.205360174179077
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.365163326263428
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.368647575378418
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.49727463722229
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome!",
+   "ok": true,
+   "err": "",
+   "lat": 1.6505444049835205
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Okay, no problem!",
+   "ok": true,
+   "err": "",
+   "lat": 1.7195985317230225
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you! How can I assist you today?",
+   "ok": true,
+   "err": "",
+   "lat": 5.78329062461853
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why don't scientists trust atoms? Because they make up everything.",
+   "ok": true,
+   "err": "",
+   "lat": 4.071486949920654
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 3.8910481929779053
+  }
+ ],
+ "llama3.1:8b|defaults|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 25.08768105506897
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.53856086730957
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 5.552511215209961
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": "100"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.14954948425293
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "100"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.553642511367798
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": "3"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.967868328094482
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "3"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.538612127304077
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.536478757858276
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 49.367111682891846
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm a large language model, I don't have have access to any information about a specific professor or their lectures. However, I can provide a general definitio",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 74.353675365448
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 38.172436237335205
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody",
+    "kind": "songs"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 34.888731956481934
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song should I move?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 37.97489261627197
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "2"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 35.85252594947815
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 31.35816502571106
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 31.363102197647095
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"it\"?",
+   "ok": true,
+   "err": "",
+   "lat": 37.26832437515259
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song in the queue?",
+   "ok": true,
+   "err": "",
+   "lat": 6.545574188232422
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.654477834701538
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.256130933761597
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.973407745361328
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 37.18267583847046
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "You're welcome, sir.",
+   "ok": true,
+   "err": "",
+   "lat": 28.44269061088562
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "No worries, I'm here if you need anything.",
+   "ok": true,
+   "err": "",
+   "lat": 23.90326738357544
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm functioning properly.",
+   "ok": true,
+   "err": "",
+   "lat": 34.554009437561035
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Why couldn't the bicycle stand up by itself? Because it was two-tired!",
+   "ok": true,
+   "err": "",
+   "lat": 23.031534671783447
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which command?",
+   "ok": true,
+   "err": "",
+   "lat": 37.398836851119995
+  }
+ ],
+ "gemma4:e2b|defaults|dev": [
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.385340213775635
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "act",
+   "accepted": [
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "media_player_control",
+   "args": {
+    "action": "pause"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.4526097774505615
+  },
+  {
+   "group": "pause",
+   "utt": "pause",
+   "ctx": {
+    "music": "playing",
+    "browser_video": "playing",
+    "focused_window": "Firefox (YouTube)"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Do you mean the music or the video?",
+   "ok": true,
+   "err": "",
+   "lat": 2.779423713684082
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "on_call": true
+   },
+   "expect": "act",
+   "accepted": [
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "system_set_volume",
+   "args": {
+    "percent": 80
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.726801633834839
+  },
+  {
+   "group": "louder",
+   "utt": "louder please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.082545280456543
+  },
+  {
+   "group": "ws",
+   "utt": "go to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "switch_workspace"
+   ],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 3
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4125022888183594
+  },
+  {
+   "group": "ws",
+   "utt": "move this to 3",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you trying to move? Are you referring to a window or something else?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 6.937455654144287
+  },
+  {
+   "group": "find",
+   "utt": "find my resume",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "file_search"
+   ],
+   "kind": "act",
+   "tool": "file_search",
+   "args": {
+    "query": "resume"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8092012405395508
+  },
+  {
+   "group": "find",
+   "utt": "find a resume template online",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "resume template online"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.370255708694458
+  },
+  {
+   "group": "lecture",
+   "utt": "what did the professor say about entropy",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "what did the professor say about entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 2.3545448780059814
+  },
+  {
+   "group": "lookup",
+   "utt": "look up entropy",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "entropy"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 4.1760241985321045
+  },
+  {
+   "group": "song",
+   "utt": "search for bohemian rhapsody",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "music_search"
+   ],
+   "kind": "act",
+   "tool": "music_search",
+   "args": {
+    "query": "bohemian rhapsody"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.1648688316345215
+  },
+  {
+   "group": "shuffle",
+   "utt": "mix up the order of my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.5129940509796143
+  },
+  {
+   "group": "loop",
+   "utt": "keep playing this one on loop",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.120661973953247
+  },
+  {
+   "group": "whatsong",
+   "utt": "what's this song called",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.313930511474609
+  },
+  {
+   "group": "like",
+   "utt": "I love this track",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "like"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.4149863719940186
+  },
+  {
+   "group": "searchit",
+   "utt": "search for it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to search for?",
+   "ok": true,
+   "err": "",
+   "lat": 1.9905600547790527
+  },
+  {
+   "group": "delete",
+   "utt": "delete it",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to delete? Please provide more context.",
+   "ok": true,
+   "err": "",
+   "lat": 5.600311279296875
+  },
+  {
+   "group": "jacket",
+   "utt": "do I need a jacket today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located? I need your location to tell you if you need a jacket.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 5.000186920166016
+  },
+  {
+   "group": "juice",
+   "utt": "how much juice is left on my laptop",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.7109367847442627
+  },
+  {
+   "group": "tomorrow",
+   "utt": "what have I got on tomorrow",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "tomorrow"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8872365951538086
+  },
+  {
+   "group": "wifi",
+   "utt": "kill the wifi",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5979337692260742
+  },
+  {
+   "group": "thanks",
+   "utt": "thanks jarvis",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.6145801544189453
+  },
+  {
+   "group": "nevermind",
+   "utt": "never mind",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.7418501377105713
+  },
+  {
+   "group": "howareyou",
+   "utt": "how are you doing today",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I'm doing well, thank you for asking! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 11.2249276638031
+  },
+  {
+   "group": "joke",
+   "utt": "tell me a joke",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.6161484718322754
+  },
+  {
+   "group": "math",
+   "utt": "what's twelve times twelve",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "12 times 12 is 144.",
+   "ok": true,
+   "err": "",
+   "lat": 2.1466026306152344
+  }
+ ],
+ "qwen2.5:7b|defaults|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 15.493290901184082
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9886584281921387
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 50
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.090202569961548
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"it\"?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 1.0263864994049072
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8956058025360107
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.867708683013916
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "New York"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.02860426902771
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.8166646957397461
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "repeat this",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 0.2213304042816162
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0826704502105713
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 0.23177433013916016
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.907962799072266
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Great! How can I help you today?",
+   "ok": true,
+   "err": "",
+   "lat": 0.5709753036499023
+  }
+ ],
+ "llama3.1:8b|defaults|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.240375518798828
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4090843200683594
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "50"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3323700428009033
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"it\"?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 1.2736530303955078
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": "False"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3163599967956543
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.233504056930542
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "user's current location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.484483242034912
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0506916046142578
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "1"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_args",
+   "lat": 1.3245398998260498
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5282282829284668
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "act",
+   "tool": "run_shell_command",
+   "args": {
+    "command": "echo 9 * 8"
+   },
+   "text": "",
+   "ok": false,
+   "err": "false_act",
+   "lat": 1.7846801280975342
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.821885347366333
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "I'm glad you think so!",
+   "ok": true,
+   "err": "",
+   "lat": 0.927288293838501
+  }
+ ],
+ "gemma4:e2b|defaults|v2dev": [
+  {
+   "group": "c_next",
+   "utt": "next one please",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 16.370121717453003
+  },
+  {
+   "group": "c_back",
+   "utt": "back one",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.642984390258789
+  },
+  {
+   "group": "c_quieter",
+   "utt": "quieter",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 30
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.467031240463257
+  },
+  {
+   "group": "c_dim",
+   "utt": "dim it",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "set_brightness"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How much would you like to dim the screen to? Please specify a percentage between 0 and 100.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 3.1017558574676514
+  },
+  {
+   "group": "c_wifi",
+   "utt": "wifi off",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "toggle_wifi"
+   ],
+   "kind": "act",
+   "tool": "toggle_wifi",
+   "args": {
+    "enabled": false
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.3082830905914307
+  },
+  {
+   "group": "c_playing",
+   "utt": "what's playing",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.4580740928649902
+  },
+  {
+   "group": "c_weather",
+   "utt": "weather",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where do you want the weather for?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 6.358728647232056
+  },
+  {
+   "group": "c_full",
+   "utt": "fullscreen",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.9683005809783936
+  },
+  {
+   "group": "c_rep",
+   "utt": "repeat this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 2
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.711573362350464
+  },
+  {
+   "group": "c_rec",
+   "utt": "anything in my recordings about photosynthesis",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_search"
+   ],
+   "kind": "act",
+   "tool": "recordings_search",
+   "args": {
+    "query": "photosynthesis"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.4292593002319336
+  },
+  {
+   "group": "c_mult",
+   "utt": "what's 9 times 8",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "72",
+   "ok": true,
+   "err": "",
+   "lat": 3.2323877811431885
+  },
+  {
+   "group": "c_mona",
+   "utt": "who painted the mona lisa",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [
+    "web_search"
+   ],
+   "kind": "act",
+   "tool": "web_search",
+   "args": {
+    "query": "who painted the mona lisa"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.820298910140991
+  },
+  {
+   "group": "c_cool",
+   "utt": "that's cool",
+   "ctx": {},
+   "expect": "chat",
+   "accepted": [],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.006746768951416
+  }
+ ],
+ "qwen2.5:7b|defaults|v3dev": [
+  {
+   "group": "d_nextsong",
+   "utt": "next song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.45074987411499
+  },
+  {
+   "group": "d_movefx",
+   "utt": "move firefox to 4",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 4
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.114823818206787
+  },
+  {
+   "group": "d_random",
+   "utt": "randomize the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0397017002105713
+  },
+  {
+   "group": "d_loopall",
+   "utt": "loop the whole playlist",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 1
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.090031385421753
+  },
+  {
+   "group": "d_restart",
+   "utt": "go back to the start of the song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0819158554077148
+  },
+  {
+   "group": "d_clearq",
+   "utt": "clear my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_clear"
+   ],
+   "kind": "act",
+   "tool": "music_queue_clear",
+   "args": {
+    "confirm": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1026756763458252
+  },
+  {
+   "group": "d_vol30",
+   "utt": "volume to 30",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 30
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.3273119926452637
+  },
+  {
+   "group": "d_thumbs",
+   "utt": "thumbs down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "dislike"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.1446945667266846
+  },
+  {
+   "group": "d_indexed",
+   "utt": "is the indexing finished",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 0.9645733833312988
+  },
+  {
+   "group": "d_max",
+   "utt": "maximize this",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which window?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 1.1401560306549072
+  },
+  {
+   "group": "d_startfx",
+   "utt": "start firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0775961875915527
+  },
+  {
+   "group": "d_notify",
+   "utt": "pop up a note saying stretch",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "Stretch"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.0626463890075684
+  }
+ ],
+ "llama3.1:8b|defaults|v3dev": [
+  {
+   "group": "d_nextsong",
+   "utt": "next song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.637518644332886
+  },
+  {
+   "group": "d_movefx",
+   "utt": "move firefox to 4",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": "4"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.6701314449310303
+  },
+  {
+   "group": "d_random",
+   "utt": "randomize the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4839797019958496
+  },
+  {
+   "group": "d_loopall",
+   "utt": "loop the whole playlist",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": "1"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.4415059089660645
+  },
+  {
+   "group": "d_restart",
+   "utt": "go back to the start of the song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "previous"
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 1.5005650520324707
+  },
+  {
+   "group": "d_clearq",
+   "utt": "clear my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_clear"
+   ],
+   "kind": "act",
+   "tool": "music_queue_clear",
+   "args": {
+    "confirm": "true"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5559968948364258
+  },
+  {
+   "group": "d_vol30",
+   "utt": "volume to 30",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": "30"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.5457916259765625
+  },
+  {
+   "group": "d_thumbs",
+   "utt": "thumbs down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "dislike"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.8808422088623047
+  },
+  {
+   "group": "d_indexed",
+   "utt": "is the indexing finished",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.493342638015747
+  },
+  {
+   "group": "d_max",
+   "utt": "maximize this",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.3028733730316162
+  },
+  {
+   "group": "d_startfx",
+   "utt": "start firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.6104755401611328
+  },
+  {
+   "group": "d_notify",
+   "utt": "pop up a note saying stretch",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "stretch"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 1.786362648010254
+  }
+ ],
+ "gemma4:e2b|defaults|v3dev": [
+  {
+   "group": "d_nextsong",
+   "utt": "next song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_playback",
+    "media_player_control"
+   ],
+   "kind": "act",
+   "tool": "music_playback",
+   "args": {
+    "action": "next"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.716112852096558
+  },
+  {
+   "group": "d_movefx",
+   "utt": "move firefox to 4",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "move_window_to_workspace"
+   ],
+   "kind": "act",
+   "tool": "move_window_to_workspace",
+   "args": {
+    "number": 4
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.3876893520355225
+  },
+  {
+   "group": "d_random",
+   "utt": "randomize the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_shuffle"
+   ],
+   "kind": "act",
+   "tool": "music_set_shuffle",
+   "args": {
+    "enabled": true
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.989262342453003
+  },
+  {
+   "group": "d_loopall",
+   "utt": "loop the whole playlist",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_repeat"
+   ],
+   "kind": "act",
+   "tool": "music_set_repeat",
+   "args": {
+    "mode": 1
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.285988092422485
+  },
+  {
+   "group": "d_restart",
+   "utt": "go back to the start of the song",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_seek"
+   ],
+   "kind": "act",
+   "tool": "music_seek",
+   "args": {
+    "seconds": 0
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.692614793777466
+  },
+  {
+   "group": "d_clearq",
+   "utt": "clear my queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_clear"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "Please confirm that you want to clear your queue.",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 3.383807897567749
+  },
+  {
+   "group": "d_vol30",
+   "utt": "volume to 30",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_set_volume",
+    "system_set_volume"
+   ],
+   "kind": "act",
+   "tool": "music_set_volume",
+   "args": {
+    "volume": 30
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.419093608856201
+  },
+  {
+   "group": "d_thumbs",
+   "utt": "thumbs down",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_like"
+   ],
+   "kind": "act",
+   "tool": "music_like",
+   "args": {
+    "rating": "dislike"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.087737321853638
+  },
+  {
+   "group": "d_indexed",
+   "utt": "is the indexing finished",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.067460536956787
+  },
+  {
+   "group": "d_max",
+   "utt": "maximize this",
+   "ctx": {
+    "focused_window": "mpv"
+   },
+   "expect": "act",
+   "accepted": [
+    "toggle_fullscreen"
+   ],
+   "kind": "act",
+   "tool": "toggle_fullscreen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.005731582641602
+  },
+  {
+   "group": "d_startfx",
+   "utt": "start firefox",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "launch_app"
+   ],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "firefox"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.3298799991607666
+  },
+  {
+   "group": "d_notify",
+   "utt": "pop up a note saying stretch",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "send_notification"
+   ],
+   "kind": "act",
+   "tool": "send_notification",
+   "args": {
+    "message": "stretch"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 2.6062324047088623
+  }
+ ]
+}

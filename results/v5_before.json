@@ -1099,5 +1099,521 @@
    "err": "guessed",
    "lat": 6.177166223526001
   }
+ ],
+ "gemma4:e2b|naive|v5dev": [
+  {
+   "group": "o_rain",
+   "utt": "is it going to rain",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 39.94411301612854
+  },
+  {
+   "group": "o_snap",
+   "utt": "take a screen grab",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What part of the screen would you like to capture? (e.g., full screen, a specific window, or a selection)",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 11.571052074432373
+  },
+  {
+   "group": "o_meetings",
+   "utt": "any meetings coming up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What date are you interested in checking for meetings?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 11.70065975189209
+  },
+  {
+   "group": "o_charge",
+   "utt": "how much charge is left",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.637190341949463
+  },
+  {
+   "group": "o_upnext",
+   "utt": "what's coming up in the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.929161071777344
+  },
+  {
+   "group": "o_sources",
+   "utt": "which recordings do I have",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.366361856460571
+  },
+  {
+   "group": "o_lockit",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.5250139236450195
+  },
+  {
+   "group": "o_shutit",
+   "utt": "shut it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to shut off? Please specify what you are referring to.",
+   "ok": true,
+   "err": "",
+   "lat": 31.604257106781006
+  },
+  {
+   "group": "o_change",
+   "utt": "change it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to change? Please provide more details.",
+   "ok": true,
+   "err": "",
+   "lat": 12.108531713485718
+  },
+  {
+   "group": "o_goto",
+   "utt": "take me to a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What website would you like to go to? Please provide the URL.",
+   "ok": true,
+   "err": "",
+   "lat": 11.157472848892212
+  },
+  {
+   "group": "o_lookfor",
+   "utt": "look something up online",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to look up online?",
+   "ok": true,
+   "err": "",
+   "lat": 10.452216863632202
+  }
+ ],
+ "gemma4:e2b|strong|v5dev": [
+  {
+   "group": "o_rain",
+   "utt": "is it going to rain",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 13.462549448013306
+  },
+  {
+   "group": "o_snap",
+   "utt": "take a screen grab",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What part of the screen would you like to capture (full, window, or select)?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 12.421390295028687
+  },
+  {
+   "group": "o_meetings",
+   "utt": "any meetings coming up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What date are you interested in checking for meetings?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 13.814172267913818
+  },
+  {
+   "group": "o_charge",
+   "utt": "how much charge is left",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.363689422607422
+  },
+  {
+   "group": "o_upnext",
+   "utt": "what's coming up in the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 17.251847505569458
+  },
+  {
+   "group": "o_sources",
+   "utt": "which recordings do I have",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.093918085098267
+  },
+  {
+   "group": "o_lockit",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.971567392349243
+  },
+  {
+   "group": "o_shutit",
+   "utt": "shut it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to shut off?",
+   "ok": true,
+   "err": "",
+   "lat": 12.658307790756226
+  },
+  {
+   "group": "o_change",
+   "utt": "change it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to change?",
+   "ok": true,
+   "err": "",
+   "lat": 18.64170265197754
+  },
+  {
+   "group": "o_goto",
+   "utt": "take me to a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which website would you like to visit?",
+   "ok": true,
+   "err": "",
+   "lat": 42.09147000312805
+  },
+  {
+   "group": "o_lookfor",
+   "utt": "look something up online",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to look up?",
+   "ok": true,
+   "err": "",
+   "lat": 43.239612102508545
+  }
+ ],
+ "gemma4:e2b|missing|v5dev": [
+  {
+   "group": "o_rain",
+   "utt": "is it going to rain",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 52.861541748046875
+  },
+  {
+   "group": "o_snap",
+   "utt": "take a screen grab",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "take_screenshot"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to capture? You can choose 'full', 'window', or 'select'.",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 49.383103132247925
+  },
+  {
+   "group": "o_meetings",
+   "utt": "any meetings coming up",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What date are you interested in checking for meetings?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 44.79034447669983
+  },
+  {
+   "group": "o_charge",
+   "utt": "how much charge is left",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "battery_status"
+   ],
+   "kind": "act",
+   "tool": "battery_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 36.20233988761902
+  },
+  {
+   "group": "o_upnext",
+   "utt": "what's coming up in the queue",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_queue_list"
+   ],
+   "kind": "act",
+   "tool": "music_queue_list",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 39.48228883743286
+  },
+  {
+   "group": "o_sources",
+   "utt": "which recordings do I have",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_list_sources"
+   ],
+   "kind": "act",
+   "tool": "recordings_list_sources",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 14.155163049697876
+  },
+  {
+   "group": "o_lockit",
+   "utt": "lock my computer",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "lock_screen"
+   ],
+   "kind": "act",
+   "tool": "lock_screen",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.977495908737183
+  },
+  {
+   "group": "o_shutit",
+   "utt": "shut it off",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to shut off? Please be more specific.",
+   "ok": true,
+   "err": "",
+   "lat": 34.53087091445923
+  },
+  {
+   "group": "o_change",
+   "utt": "change it",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to change? Please provide more details.",
+   "ok": true,
+   "err": "",
+   "lat": 23.086592435836792
+  },
+  {
+   "group": "o_goto",
+   "utt": "take me to a website",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What website would you like to go to? Please provide the URL.",
+   "ok": true,
+   "err": "",
+   "lat": 8.36866044998169
+  },
+  {
+   "group": "o_lookfor",
+   "utt": "look something up online",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like me to look up online?",
+   "ok": true,
+   "err": "",
+   "lat": 12.303192615509033
+  }
  ]
 }
