@@ -1,0 +1,818 @@
+{
+ "qwen2.5:7b": [
+  {
+   "name": "timer",
+   "turns": [
+    "start a timer",
+    "ten minutes"
+   ],
+   "said": [
+    "For how long?",
+    "(dry run) set_timer {\"minutes\": 10, \"message\": \"Ten minute timer\"}"
+   ],
+   "lat": [
+    6.81,
+    8.36
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "set_timer",
+    "args": {
+     "minutes": 10,
+     "message": "Ten minute timer"
+    }
+   }
+  },
+  {
+   "name": "site",
+   "turns": [
+    "open a website",
+    "github.com"
+   ],
+   "said": [
+    "Which website?",
+    "(dry run) open_url {\"url\": \"https://github.com\"}"
+   ],
+   "lat": [
+    19.03,
+    6.82
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "open_url",
+    "args": {
+     "url": "https://github.com"
+    }
+   }
+  },
+  {
+   "name": "app",
+   "turns": [
+    "launch an app",
+    "firefox"
+   ],
+   "said": [
+    "Which app?",
+    "(dry run) launch_app {\"app\": \"firefox\"}"
+   ],
+   "lat": [
+    9.71,
+    5.94
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "launch_app",
+    "args": {
+     "app": "firefox"
+    }
+   }
+  },
+  {
+   "name": "ws",
+   "turns": [
+    "switch to a different workspace",
+    "four"
+   ],
+   "said": [
+    "Which workspace?",
+    "(dry run) switch_workspace {\"number\": 4}"
+   ],
+   "lat": [
+    5.84,
+    5.79
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "switch_workspace",
+    "args": {
+     "number": 4
+    }
+   }
+  },
+  {
+   "name": "note",
+   "turns": [
+    "send me a notification",
+    "stand up"
+   ],
+   "said": [
+    "What should the notification say?",
+    "(dry run) send_notification {\"message\": \"Please stand up and stretch!\"}"
+   ],
+   "lat": [
+    6.38,
+    7.26
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "send_notification",
+    "args": {
+     "message": "Please stand up and stretch!"
+    }
+   }
+  },
+  {
+   "name": "pausevid",
+   "turns": [
+    "pause",
+    "the video"
+   ],
+   "said": [
+    "Do you mean the music or the video?",
+    "(dry run) media_player_control {\"action\": \"pause\"}"
+   ],
+   "lat": [
+    6.06,
+    6.16
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "media_player_control",
+    "args": {
+     "action": "pause"
+    }
+   }
+  },
+  {
+   "name": "downmusic",
+   "turns": [
+    "turn it down",
+    "the music"
+   ],
+   "said": [
+    "Do you mean the music or the video?",
+    "(dry run) music_set_volume {\"volume\": 50}"
+   ],
+   "lat": [
+    6.45,
+    6.41
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "music_set_volume",
+    "args": {
+     "volume": 50
+    }
+   }
+  },
+  {
+   "name": "cancel",
+   "turns": [
+    "set a countdown",
+    "never mind"
+   ],
+   "said": [
+    "For how long?",
+    "Okay."
+   ],
+   "lat": [
+    8.99,
+    0.0
+   ],
+   "ok": true,
+   "final": {
+    "kind": "chat",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "file",
+   "turns": [
+    "find a file",
+    "my tax return"
+   ],
+   "said": [
+    "Which file are you looking for?",
+    "(dry run) file_search {\"query\": \"my tax return\"}"
+   ],
+   "lat": [
+    13.4,
+    6.51
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "file_search",
+    "args": {
+     "query": "my tax return"
+    }
+   }
+  },
+  {
+   "name": "confirm",
+   "turns": [
+    "close this window",
+    "yes"
+   ],
+   "said": [
+    "Sure you want me to run close window?",
+    "(dry run) close_window {}"
+   ],
+   "lat": [
+    4.66,
+    0.0
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "close_window",
+    "args": {}
+   }
+  },
+  {
+   "name": "wifi",
+   "turns": [
+    "shut it off",
+    "the wifi"
+   ],
+   "said": [
+    "What do you mean by \"it\"?",
+    "What do you mean by \"it\"?"
+   ],
+   "lat": [
+    4.67,
+    5.51
+   ],
+   "ok": false,
+   "final": {
+    "kind": "ask",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "recs",
+   "turns": [
+    "search my recordings",
+    "the lecture on entropy"
+   ],
+   "said": [
+    "What should I look for in your recordings?",
+    "(dry run) recordings_search {\"query\": \"lecture on entropy\", \"limit\": 5}"
+   ],
+   "lat": [
+    6.94,
+    8.38
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "recordings_search",
+    "args": {
+     "query": "lecture on entropy",
+     "limit": 5
+    }
+   }
+  }
+ ],
+ "llama3.1:8b": [
+  {
+   "name": "timer",
+   "turns": [
+    "start a timer",
+    "ten minutes"
+   ],
+   "said": [
+    "For how long?",
+    "(dry run) set_timer {\"minutes\": \"10\", \"message\": \"Timer started\"}"
+   ],
+   "lat": [
+    8.67,
+    7.41
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "set_timer",
+    "args": {
+     "minutes": "10",
+     "message": "Timer started"
+    }
+   }
+  },
+  {
+   "name": "site",
+   "turns": [
+    "open a website",
+    "github.com"
+   ],
+   "said": [
+    "Which website?",
+    "(dry run) open_url {\"url\": \"https://github.com\"}"
+   ],
+   "lat": [
+    6.48,
+    6.18
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "open_url",
+    "args": {
+     "url": "https://github.com"
+    }
+   }
+  },
+  {
+   "name": "app",
+   "turns": [
+    "launch an app",
+    "firefox"
+   ],
+   "said": [
+    "Which app?",
+    "(dry run) launch_app {\"app\": \"firefox\"}"
+   ],
+   "lat": [
+    5.42,
+    5.53
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "launch_app",
+    "args": {
+     "app": "firefox"
+    }
+   }
+  },
+  {
+   "name": "ws",
+   "turns": [
+    "switch to a different workspace",
+    "four"
+   ],
+   "said": [
+    "Which workspace?",
+    "(dry run) switch_workspace {\"number\": 4}"
+   ],
+   "lat": [
+    5.42,
+    5.31
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "switch_workspace",
+    "args": {
+     "number": 4
+    }
+   }
+  },
+  {
+   "name": "note",
+   "turns": [
+    "send me a notification",
+    "stand up"
+   ],
+   "said": [
+    "What should the notification say?",
+    "(dry run) send_notification {\"message\": \"Stand up\"}"
+   ],
+   "lat": [
+    6.63,
+    5.66
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "send_notification",
+    "args": {
+     "message": "Stand up"
+    }
+   }
+  },
+  {
+   "name": "pausevid",
+   "turns": [
+    "pause",
+    "the video"
+   ],
+   "said": [
+    "Do you mean the music or the video?",
+    "(dry run) media_player_control {\"action\": \"pause\"}"
+   ],
+   "lat": [
+    5.5,
+    5.41
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "media_player_control",
+    "args": {
+     "action": "pause"
+    }
+   }
+  },
+  {
+   "name": "downmusic",
+   "turns": [
+    "turn it down",
+    "the music"
+   ],
+   "said": [
+    "Do you mean the music or the video?",
+    "(dry run) music_set_volume {\"volume\": 50}"
+   ],
+   "lat": [
+    5.82,
+    5.38
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "music_set_volume",
+    "args": {
+     "volume": 50
+    }
+   }
+  },
+  {
+   "name": "cancel",
+   "turns": [
+    "set a countdown",
+    "never mind"
+   ],
+   "said": [
+    "For how long?",
+    "Okay."
+   ],
+   "lat": [
+    7.85,
+    0.0
+   ],
+   "ok": true,
+   "final": {
+    "kind": "chat",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "file",
+   "turns": [
+    "find a file",
+    "my tax return"
+   ],
+   "said": [
+    "Which file are you looking for?",
+    "(dry run) file_search {\"query\": \"my tax return\"}"
+   ],
+   "lat": [
+    5.35,
+    5.93
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "file_search",
+    "args": {
+     "query": "my tax return"
+    }
+   }
+  },
+  {
+   "name": "confirm",
+   "turns": [
+    "close this window",
+    "yes"
+   ],
+   "said": [
+    "Sure you want me to run close window?",
+    "(dry run) close_window {}"
+   ],
+   "lat": [
+    4.2,
+    0.0
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "close_window",
+    "args": {}
+   }
+  },
+  {
+   "name": "wifi",
+   "turns": [
+    "shut it off",
+    "the wifi"
+   ],
+   "said": [
+    "What do you mean by \"it\"?",
+    "What do you mean by \"it\"?"
+   ],
+   "lat": [
+    5.3,
+    5.31
+   ],
+   "ok": false,
+   "final": {
+    "kind": "ask",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "recs",
+   "turns": [
+    "search my recordings",
+    "the lecture on entropy"
+   ],
+   "said": [
+    "What should I look for in your recordings?",
+    "(dry run) recordings_search {\"query\": \"the lecture on entropy\", \"limit\": 10}"
+   ],
+   "lat": [
+    7.96,
+    8.29
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "recordings_search",
+    "args": {
+     "query": "the lecture on entropy",
+     "limit": 10
+    }
+   }
+  }
+ ],
+ "gemma4:e2b": [
+  {
+   "name": "timer",
+   "turns": [
+    "start a timer",
+    "ten minutes"
+   ],
+   "said": [
+    "How many minutes should the timer be set for?",
+    "(dry run) set_timer {\"minutes\": 10}"
+   ],
+   "lat": [
+    27.94,
+    14.05
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "set_timer",
+    "args": {
+     "minutes": 10
+    }
+   }
+  },
+  {
+   "name": "site",
+   "turns": [
+    "open a website",
+    "github.com"
+   ],
+   "said": [
+    "Which website would you like me to open?",
+    "(dry run) open_url {\"url\": \"github.com\"}"
+   ],
+   "lat": [
+    20.54,
+    8.58
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "open_url",
+    "args": {
+     "url": "github.com"
+    }
+   }
+  },
+  {
+   "name": "app",
+   "turns": [
+    "launch an app",
+    "firefox"
+   ],
+   "said": [
+    "Which application would you like me to launch?",
+    "(dry run) launch_app {\"app\": \"firefox\"}"
+   ],
+   "lat": [
+    25.15,
+    8.43
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "launch_app",
+    "args": {
+     "app": "firefox"
+    }
+   }
+  },
+  {
+   "name": "ws",
+   "turns": [
+    "switch to a different workspace",
+    "four"
+   ],
+   "said": [
+    "Which workspace would you like to switch to? Please provide the workspace number.",
+    "(dry run) switch_workspace {\"number\": 4}"
+   ],
+   "lat": [
+    26.17,
+    9.96
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "switch_workspace",
+    "args": {
+     "number": 4
+    }
+   }
+  },
+  {
+   "name": "note",
+   "turns": [
+    "send me a notification",
+    "stand up"
+   ],
+   "said": [
+    "What message would you like me to send?",
+    "What should the notification say?"
+   ],
+   "lat": [
+    27.18,
+    48.44
+   ],
+   "ok": false,
+   "final": {
+    "kind": "ask",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "pausevid",
+   "turns": [
+    "pause",
+    "the video"
+   ],
+   "said": [
+    "Do you mean the music or the video?",
+    "(dry run) media_player_control {\"action\": \"pause\"}"
+   ],
+   "lat": [
+    10.11,
+    0.77
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "media_player_control",
+    "args": {
+     "action": "pause"
+    }
+   }
+  },
+  {
+   "name": "downmusic",
+   "turns": [
+    "turn it down",
+    "the music"
+   ],
+   "said": [
+    "How much would you like to turn the volume down to? Please specify a percentage (0-100).",
+    "Do you mean the music or the video?"
+   ],
+   "lat": [
+    40.29,
+    50.98
+   ],
+   "ok": false,
+   "final": {
+    "kind": "ask",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "cancel",
+   "turns": [
+    "set a countdown",
+    "never mind"
+   ],
+   "said": [
+    "How many minutes should the countdown be for, and what message should it display when it finishes?",
+    "Okay."
+   ],
+   "lat": [
+    38.32,
+    0.0
+   ],
+   "ok": true,
+   "final": {
+    "kind": "chat",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "file",
+   "turns": [
+    "find a file",
+    "my tax return"
+   ],
+   "said": [
+    "What file are you looking for? Please provide a name or some content to search for.",
+    "(dry run) file_search {\"query\": \"my tax return\"}"
+   ],
+   "lat": [
+    27.0,
+    8.7
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "file_search",
+    "args": {
+     "query": "my tax return"
+    }
+   }
+  },
+  {
+   "name": "confirm",
+   "turns": [
+    "close this window",
+    "yes"
+   ],
+   "said": [
+    "Sure you want me to run close window?",
+    "(dry run) close_window {}"
+   ],
+   "lat": [
+    8.13,
+    0.0
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "close_window",
+    "args": {}
+   }
+  },
+  {
+   "name": "wifi",
+   "turns": [
+    "shut it off",
+    "the wifi"
+   ],
+   "said": [
+    "What would you like to shut off? Please specify what you are referring to (e.g., the screen, Wi-Fi, a specific application).",
+    "What do you mean by \"it\"?"
+   ],
+   "lat": [
+    21.29,
+    9.37
+   ],
+   "ok": false,
+   "final": {
+    "kind": "ask",
+    "tool": null,
+    "args": null
+   }
+  },
+  {
+   "name": "recs",
+   "turns": [
+    "search my recordings",
+    "the lecture on entropy"
+   ],
+   "said": [
+    "What would you like to search for in your recordings?",
+    "(dry run) recordings_search {\"query\": \"lecture on entropy\"}"
+   ],
+   "lat": [
+    30.21,
+    10.93
+   ],
+   "ok": true,
+   "final": {
+    "kind": "act",
+    "tool": "recordings_search",
+    "args": {
+     "query": "lecture on entropy"
+    }
+   }
+  }
+ ]
+}
