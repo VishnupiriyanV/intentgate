@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from intentgate.voice import rms, spoken  # noqa: E402
+from examples.demo.voice import rms, spoken  # noqa: E402
 
 
 class TestVoice(unittest.TestCase):

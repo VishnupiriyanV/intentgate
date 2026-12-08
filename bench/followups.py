@@ -14,7 +14,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
 from cases import PLAY_BOTH, FIREFOX, eq, has, num  # noqa: E402
 from run import check_arg  # noqa: E402
-from intentgate.assistant import DEFAULT_CONFIG, Assistant  # noqa: E402
+from examples.demo.assistant import DEFAULT_CONFIG, Assistant  # noqa: E402
 
 NONE = ("none", None, None)  # nothing acted on: chat or cancelled
 

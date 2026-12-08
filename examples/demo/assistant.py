@@ -10,8 +10,10 @@ import re
 import sys
 import time
 
-from . import builtin, desktop, egate, missing, ollama, resolve
-from .layer import ACT_SYSTEM, Layer
+from intentgate import egate, missing, ollama, resolve
+from intentgate.layer import ACT_SYSTEM, Layer
+
+from . import builtin, desktop
 from .mcp import MCPError, Server, to_ollama
 
 CONFIG_PATH = os.path.expanduser("~/.config/intentgate/config.json")
@@ -191,7 +193,7 @@ class Assistant:
 
 def main(argv=None):
     import argparse
-    ap = argparse.ArgumentParser(prog="intentgate", description="Decision layer for a local voice assistant.")
+    ap = argparse.ArgumentParser(prog="python3 -m examples.demo", description="Decision layer for a local voice assistant.")
     ap.add_argument("-c", "--command", help="handle one utterance and exit (otherwise read lines from stdin)")
     ap.add_argument("--config", help=f"config JSON (default {CONFIG_PATH}, or built-in defaults)")
     ap.add_argument("--model", help="Ollama model, e.g. qwen2.5:7b")

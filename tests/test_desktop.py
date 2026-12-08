@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from intentgate.desktop import status_from_text  # noqa: E402
+from examples.demo.desktop import status_from_text  # noqa: E402
 
 
 class TestStatus(unittest.TestCase):

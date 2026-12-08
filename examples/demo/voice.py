@@ -2,9 +2,9 @@
 
 Runs in its own environment (the speech libraries need Python <= 3.12):
     uv venv -p 3.12 .venv-voice && uv pip install -p .venv-voice/bin/python faster-whisper piper-tts
-    .venv-voice/bin/python -m intentgate.voice            # press Enter to talk
-    .venv-voice/bin/python -m intentgate.voice --signal   # talk when sent SIGUSR1 (bind a key to:
-                                                          #   pkill -USR1 -f intentgate.voice)
+    .venv-voice/bin/python -m examples.demo.voice       # press Enter to talk
+    .venv-voice/bin/python -m examples.demo.voice --signal # talk when sent SIGUSR1 (bind a key to:
+                                                          #   pkill -USR1 -f demo.voice)
 Audio goes through PipeWire's pw-record / pw-play. Nothing is recorded to disk.
 After the assistant asks something ("For how long?") it listens again without a trigger.
 """
@@ -125,7 +125,7 @@ def spoken(r):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="intentgate.voice")
+    ap = argparse.ArgumentParser(prog="examples.demo.voice")
     ap.add_argument("--config")
     ap.add_argument("--model", help="Ollama model")
     ap.add_argument("--execute", action="store_true", help="really run tools (default: dry run)")

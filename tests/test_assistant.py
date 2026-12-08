@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from intentgate import assistant  # noqa: E402
+from examples.demo import assistant  # noqa: E402
 
 
 class FakeLayer:
