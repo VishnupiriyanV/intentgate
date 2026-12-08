@@ -10,7 +10,7 @@ import re
 import sys
 import time
 
-from . import builtin, desktop, egate, resolve
+from . import builtin, desktop, egate, missing, ollama, resolve
 from .layer import ACT_SYSTEM, Layer
 from .mcp import MCPError, Server, to_ollama
 
@@ -21,6 +21,7 @@ MUSIC_REQUIRES = ["now_playing", "playback", "seek", "set_volume", "set_repeat",
 
 DEFAULT_CONFIG = {
     "model": "qwen2.5:7b",
+    "num_ctx": 4096,
     "builtin": True,
     "confirm": ["music_queue_clear", "close_window", "lock_screen", "toggle_wifi"],
     "servers": {
@@ -59,6 +60,7 @@ class Assistant:
     def __init__(self, config, log=print):
         self.config, self.log = config, log
         self.model = config.get("model", DEFAULT_CONFIG["model"])
+        ollama.DEFAULT_CTX = config.get("num_ctx", 4096)  # 8192 spills a 7B model onto the CPU on a 6 GB GPU
         self.servers, self.route = {}, {}  # route: tool name -> ("builtin", name) | (server key, mcp name)
         tools, scopes, requires, ask_for = [], {}, {}, {}
         if config.get("builtin", True):
@@ -127,7 +129,11 @@ class Assistant:
         if d.get("kind") == "confirm":
             if YES.match(answer):
                 return dict(d["act"], confirmed=True)
-            return {"kind": "chat", "text": "Okay, I won't."}
+            if re.match(r"^(no|nope|don'?t)\b", answer, re.I) or len(answer.split()) > 5:
+                return {"kind": "chat", "text": "Okay, I won't."}
+            # neither yes nor no: a correction ("close it?" -> "the wifi"), so re-read the request with it
+            pron = next((w for w in re.findall(r"[a-z]+", p["utterance"].lower()) if w in missing.PRONOUNS), None)
+            d = {"pronoun": pron} if pron else {}
         if d.get("options"):  # "Do you mean the music or the video?"
             words = set(re.findall(r"[a-z]+", answer.lower()))
             for src, tool in d["options"].items():
@@ -135,7 +141,10 @@ class Assistant:
                     args = resolve.refill_args(self.model, p["utterance"], self.by_name[tool], ACT_SYSTEM)
                     return {"kind": "act", "tool": tool, "args": args, "via": f"answer: {src}"}
         if len(answer.split()) <= 5:  # a short answer fills in the question; a long one is a new request
-            combined = f"{p['utterance']}, {answer}"
+            if d.get("pronoun"):  # "shut it off" + "the wifi" -> "shut the wifi off"
+                combined = re.sub(rf"\b{d['pronoun']}\b", answer.strip().rstrip(".?!"), p["utterance"], count=1)
+            else:
+                combined = f"{p['utterance']}, {answer}"
             d2 = self.layer.decide(self.model, combined, ctx)
             d2["utterance"] = combined
             return d2

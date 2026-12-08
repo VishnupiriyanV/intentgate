@@ -33,6 +33,19 @@ class TestFollowUp(unittest.TestCase):
         self.assertEqual(r["decision"]["tool"], "set_timer")
         self.assertIsNone(b.pending)
 
+    def test_pronoun_answer_replaces_it(self):
+        b = bot({"shut it off": {"kind": "ask", "text": 'What do you mean by "it"?', "pronoun": "it"},
+                 "shut the wifi off": {"kind": "act", "tool": "toggle_wifi", "args": {"enabled": False}}})
+        b.handle("shut it off", ctx={})
+        self.assertEqual(b.handle("the wifi", ctx={})["decision"]["tool"], "toggle_wifi")
+
+    def test_correction_to_confirm(self):
+        b = bot({"shut it off": {"kind": "act", "tool": "close_window", "args": {}},
+                 "shut the wifi off": {"kind": "act", "tool": "toggle_wifi", "args": {"enabled": False}}},
+                confirm=["close_window"])
+        b.handle("shut it off", ctx={})
+        self.assertEqual(b.handle("the wifi", ctx={})["decision"]["tool"], "toggle_wifi")
+
     def test_cancel(self):
         b = bot({"launch an app": {"kind": "ask", "text": "Which app?"}})
         b.handle("launch an app", ctx={})

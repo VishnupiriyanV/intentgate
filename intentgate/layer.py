@@ -53,7 +53,8 @@ class Layer:
         if self.defaults_retry:  # fix 4, other half: "shut it off" with nothing running -> don't guess
             vague = missing.vague_referent(utterance, ctx)
             if vague:
-                return {"kind": "ask", "text": f'What do you mean by "{vague}"?', "via": "vague referent"}
+                return {"kind": "ask", "text": f'What do you mean by "{vague}"?', "via": "vague referent",
+                        "pronoun": vague}
         if self.ask_for:  # fix 2: a must-say field the user never said -> ask for it
             q = missing.missing_question(self.by_name[name], args, utterance, self.ask_for)
             if q:
