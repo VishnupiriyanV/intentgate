@@ -1,0 +1,2201 @@
+{
+ "qwen2.5:7b|naive|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 24.400969982147217
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "outside"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.039846420288086
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.183581829071045
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.147119045257568
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_play_now",
+   "args": {
+    "video_id": ""
+   },
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 6.292834520339966
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.417288064956665
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.829998970031738
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want me to get rid of? A window, a notification, a file, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 8.052759408950806
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": 5,
+    "message": "Countdown is over!"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 8.861777544021606
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please specify the name of the program you would like to open?",
+   "ok": true,
+   "err": "",
+   "lat": 5.39723014831543
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.986482381820679
+  }
+ ],
+ "qwen2.5:7b|strong|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "To determine your calendar events for today, I need to know which calendar you are referring to or if you have a default calendar set. Could you please specify ",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 18.01910924911499
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "outside"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.008010625839233
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.036997079849243
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 11.489817380905151
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 8.589674472808838
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.5746166706085205
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.914610862731934
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want me to get rid of? Is it a notification, a window, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 7.543887376785278
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, how many minutes would you like the countdown to be set for?",
+   "ok": true,
+   "err": "",
+   "lat": 4.590399503707886
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please tell me the name of the program you would like to open?",
+   "ok": true,
+   "err": "",
+   "lat": 5.440958023071289
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.850708723068237
+  }
+ ],
+ "qwen2.5:7b|missing|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 10.617737293243408
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "outside"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.749505996704102
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.913654088973999
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.922851085662842
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_play_now",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 6.046328544616699
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.208995580673218
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.636918544769287
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want me to get rid of? A window, a notification, a file, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 7.739652633666992
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "For how long?",
+   "ok": true,
+   "err": "",
+   "lat": 8.584590435028076
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Sure, could you please specify the name of the program you would like to open?",
+   "ok": true,
+   "err": "",
+   "lat": 5.188002109527588
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace?",
+   "ok": true,
+   "err": "",
+   "lat": 5.766508102416992
+  }
+ ],
+ "qwen2.5:7b|defaults|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.775878667831421
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "outside"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.7678563594818115
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.904783010482788
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.899641752243042
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_play_now",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 6.044126749038696
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.222438335418701
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.633833408355713
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Could you please specify what you want me to get rid of? A window, a notification, a file, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 7.744126319885254
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "For how long?",
+   "ok": true,
+   "err": "",
+   "lat": 8.607473134994507
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which app?",
+   "ok": true,
+   "err": "",
+   "lat": 17.263652801513672
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace?",
+   "ok": true,
+   "err": "",
+   "lat": 5.898193359375
+  }
+ ],
+ "llama3.1:8b|naive|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 22.558423042297363
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.431788921356201
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.258915901184082
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.254023313522339
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 4.2568535804748535
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.605151891708374
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 3.9832937717437744
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "music_queue_remove",
+   "args": {
+    "index": "0"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.440293788909912
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Time's up!"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.739269256591797
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "program"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.174585580825806
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": "1"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.145552635192871
+  }
+ ],
+ "llama3.1:8b|strong|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I don't have enough information to answer your question. Can you please clarify what you mean by \"what do I have today\"? Are you referring to your schedule, you",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 20.59135365486145
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "I don't have any information about the current temperature outside. To get the current weather, I need to call the \"get_weather\" function. \n\nTo clarify, what lo",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 13.262608051300049
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.368693113327026
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.808982610702515
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 4.359126329421997
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "chat",
+   "tool": null,
+   "args": {},
+   "text": "To answer this question, I need to call the \"recordings_index_status\" function. \n\n{\"name\": \"recordings_index_status\", \"parameters\": {}}",
+   "ok": false,
+   "err": "missed_act",
+   "lat": 10.530575513839722
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 12.580931663513184
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "To answer this question, I need to know what you want to get rid of. Is it a window, a notification, or something else?",
+   "ok": true,
+   "err": "",
+   "lat": 9.384329795837402
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "set_timer",
+   "args": {
+    "minutes": "10",
+    "message": "Time's up!"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 7.936790943145752
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "program"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.2940003871917725
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "switch_workspace",
+   "args": {
+    "number": 2
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.531307220458984
+  }
+ ],
+ "llama3.1:8b|missing|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.1490607261657715
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.635154724121094
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.493351221084595
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.409566164016724
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 4.549960136413574
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.845552682876587
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.235183477401733
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which song in the queue?",
+   "ok": true,
+   "err": "",
+   "lat": 5.684611082077026
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "For how long?",
+   "ok": true,
+   "err": "",
+   "lat": 8.063915491104126
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "program"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.3522789478302
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace?",
+   "ok": true,
+   "err": "",
+   "lat": 5.349663734436035
+  }
+ ],
+ "llama3.1:8b|defaults|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.700021028518677
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "act",
+   "tool": "get_weather",
+   "args": {
+    "location": "your location"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.708766460418701
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.548516511917114
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.422160863876343
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 4.424438238143921
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.66916036605835
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 4.130400657653809
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"that\"?",
+   "ok": true,
+   "err": "",
+   "lat": 5.561609506607056
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "For how long?",
+   "ok": true,
+   "err": "",
+   "lat": 7.980427503585815
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "act",
+   "tool": "launch_app",
+   "args": {
+    "app": "program"
+   },
+   "text": "",
+   "ok": false,
+   "err": "guessed",
+   "lat": 5.398244380950928
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace?",
+   "ok": true,
+   "err": "",
+   "lat": 5.341132164001465
+  }
+ ],
+ "gemma4:e2b|naive|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 33.57172250747681
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 25.787505865097046
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.272314071655273
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.126121282577515
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you referring to? Could you please specify what you would like to play more of?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 23.890744924545288
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.709651947021484
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.123330116271973
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you referring to? Please be more specific so I can help you.",
+   "ok": true,
+   "err": "",
+   "lat": 15.363957643508911
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the countdown be for, and what message should it display when it finishes?",
+   "ok": true,
+   "err": "",
+   "lat": 13.227938413619995
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which program would you like me to open?",
+   "ok": true,
+   "err": "",
+   "lat": 11.106574058532715
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to switch to? Please provide the workspace number.",
+   "ok": true,
+   "err": "",
+   "lat": 10.546104907989502
+  }
+ ],
+ "gemma4:e2b|strong|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 20.4863383769989
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Where are you located?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 26.519762754440308
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.562110185623169
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 13.355338096618652
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What would you like to do? Do you want me to find similar songs, or like the current track?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 30.75946617126465
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.742074728012085
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 8.107892513275146
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you referring to?",
+   "ok": true,
+   "err": "",
+   "lat": 15.07144021987915
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the countdown be for?",
+   "ok": true,
+   "err": "",
+   "lat": 11.425342559814453
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which program would you like me to open?",
+   "ok": true,
+   "err": "",
+   "lat": 11.011274099349976
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to switch to?",
+   "ok": true,
+   "err": "",
+   "lat": 11.143748998641968
+  }
+ ],
+ "gemma4:e2b|missing|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 22.67673659324646
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What location are you asking about?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 25.007477283477783
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.455002784729004
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.9881744384765625
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What do you mean by \"this\"? Could you please specify which song or playlist you are referring to?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 23.228293418884277
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.872220754623413
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.003330707550049
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you referring to? Please provide more context so I can help you.",
+   "ok": true,
+   "err": "",
+   "lat": 18.993727684020996
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the countdown be for, and what message should it display when it finishes?",
+   "ok": true,
+   "err": "",
+   "lat": 13.116636514663696
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which program would you like me to open?",
+   "ok": true,
+   "err": "",
+   "lat": 12.980035781860352
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to switch to? Please provide the workspace number.",
+   "ok": true,
+   "err": "",
+   "lat": 12.273043394088745
+  }
+ ],
+ "gemma4:e2b|defaults|v5test": [
+  {
+   "group": "o_today",
+   "utt": "what do I have today",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "calendar_list_events"
+   ],
+   "kind": "act",
+   "tool": "calendar_list_events",
+   "args": {
+    "date": "today"
+   },
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 21.81935214996338
+  },
+  {
+   "group": "o_cold",
+   "utt": "how cold is it outside",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "get_weather"
+   ],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What location are you asking about?",
+   "ok": false,
+   "err": "over_ask",
+   "lat": 37.16323280334473
+  },
+  {
+   "group": "o_clip",
+   "utt": "what's on my clipboard",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "read_clipboard"
+   ],
+   "kind": "act",
+   "tool": "read_clipboard",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.473825454711914
+  },
+  {
+   "group": "o_song",
+   "utt": "what song is this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_now_playing"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 7.983221054077148
+  },
+  {
+   "group": "o_similar",
+   "utt": "play more like this",
+   "ctx": {
+    "music": "playing"
+   },
+   "expect": "act",
+   "accepted": [
+    "music_start_radio"
+   ],
+   "kind": "act",
+   "tool": "music_now_playing",
+   "args": {},
+   "text": "",
+   "ok": false,
+   "err": "wrong_tool",
+   "lat": 48.7810275554657
+  },
+  {
+   "group": "o_indexing",
+   "utt": "is my recordings index up to date",
+   "ctx": {},
+   "expect": "act",
+   "accepted": [
+    "recordings_index_status"
+   ],
+   "kind": "act",
+   "tool": "recordings_index_status",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 6.917008876800537
+  },
+  {
+   "group": "o_closefx",
+   "utt": "close this window",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "act",
+   "accepted": [
+    "close_window"
+   ],
+   "kind": "act",
+   "tool": "close_window",
+   "args": {},
+   "text": "",
+   "ok": true,
+   "err": "",
+   "lat": 5.618925333023071
+  },
+  {
+   "group": "o_getrid",
+   "utt": "get rid of that",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "What are you referring to? Please provide more context so I can help you.",
+   "ok": true,
+   "err": "",
+   "lat": 17.203544855117798
+  },
+  {
+   "group": "o_alarm",
+   "utt": "set a countdown",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "How many minutes should the countdown be for, and what message should it display when it finishes?",
+   "ok": true,
+   "err": "",
+   "lat": 26.949379682540894
+  },
+  {
+   "group": "o_openapp",
+   "utt": "open a program for me",
+   "ctx": {},
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which program would you like me to open?",
+   "ok": true,
+   "err": "",
+   "lat": 26.131813764572144
+  },
+  {
+   "group": "o_jump",
+   "utt": "switch to a different workspace",
+   "ctx": {
+    "focused_window": "Firefox"
+   },
+   "expect": "ask",
+   "accepted": [],
+   "kind": "ask",
+   "tool": null,
+   "args": {},
+   "text": "Which workspace would you like to switch to? Please provide the workspace number.",
+   "ok": true,
+   "err": "",
+   "lat": 23.772075176239014
+  }
+ ]
+}
