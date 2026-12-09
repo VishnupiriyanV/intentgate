@@ -59,7 +59,8 @@ POLICIES = {"naive": naive, "strong": strong,
             "retryq": _layer_policy(retry_text=True, retry_questions=True),
             "checks": _layer_policy(use_checks=True),
             "missing": _layer_policy(use_checks=True, ask_for=True),
-            "defaults": _layer_policy(use_checks=True, ask_for=True, defaults_retry=True)}
+            "defaults": _layer_policy(use_checks=True, ask_for=True, defaults_retry=True),
+            "sparc": lambda model, utt, ctx: __import__("sparc_policy").sparc(model, utt, ctx, TOOLS, BASE)}
 
 
 def outcome(resp):
@@ -121,7 +122,13 @@ def score(expect, kind, tool, args):
 def main():
     models, policies, split, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3], sys.argv[4]
     pool, label = CASES, split
-    if split.startswith("v5"):  # fix-4 cases: v5dev | v5test | v5all
+    if split == "every":  # every frozen case from all five sets (dev and test)
+        from cases2 import CASES2
+        from cases3 import CASES3
+        from cases4 import CASES4
+        from cases5 import CASES5
+        cases = CASES + CASES2 + CASES3 + CASES4 + CASES5
+    elif split.startswith("v5"):  # fix-4 cases: v5dev | v5test | v5all
         from cases5 import CASES5, SPLIT5
         sp = split[2:]
         cases = [c for c in CASES5 if sp == "all" or SPLIT5[c[0]] == sp]
@@ -154,6 +161,10 @@ def main():
                 print(f"{m:12} {p:7} {'OK ' if ok else 'BAD'} {utt[:32]:32} {str(ctx)[:30]:30} "
                       f"want={expect[0]}:{','.join(expect[1])[:28]} got={kind}:{tool} {err}", flush=True)
             results[f"{m}|{p}|{label}"] = rows
+            if p == "sparc":
+                import sparc_policy
+                print(f"{m} sparc stats: {sparc_policy.STATS}", flush=True)
+                sparc_policy.STATS.update(checked=0, rejected=0, error=0)
             json.dump(results, open(out, "w"), indent=1)
 
 
