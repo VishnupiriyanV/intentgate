@@ -122,7 +122,10 @@ def score(expect, kind, tool, args):
 def main():
     models, policies, split, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3], sys.argv[4]
     pool, label = CASES, split
-    if split == "every":  # every frozen case from all five sets (dev and test)
+    if split == "fresh":  # cases6: written after all tuning, run once
+        from cases6 import CASES6
+        cases = CASES6
+    elif split == "every":  # every frozen case from all five sets (dev and test)
         from cases2 import CASES2
         from cases3 import CASES3
         from cases4 import CASES4
