@@ -16,9 +16,11 @@ def _post(path, body, timeout=600):
 DEFAULT_CTX = 8192  # the runtime lowers this to keep a 7B model fully on a 6 GB GPU
 
 
-def chat(model, messages, tools=None, num_ctx=None, **options):
+def chat(model, messages, tools=None, num_ctx=None, think=None, **options):
     body = {"model": model, "messages": messages, "stream": False,
             "options": {"temperature": 0, "seed": 1, "num_ctx": num_ctx or DEFAULT_CTX, **options}}
+    if think is not None:  # thinking models (gemma4, qwen3): False answers straight away
+        body["think"] = think
     if tools:
         body["tools"] = tools
     return _post("/api/chat", body)
