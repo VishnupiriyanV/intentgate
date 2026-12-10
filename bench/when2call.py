@@ -11,7 +11,7 @@ Harness fixed 2026-12-09 before the first run. Rules decided in advance:
 - No desktop context exists here: ctx is {} for every case.
 - An "ask" from a baseline is a reply with no tool call and a "?", as in bench/run.py.
 
-usage: python bench/when2call.py MODELS POLICIES OUT.json [LIMIT | dev]
+usage: python bench/when2call.py MODELS POLICIES OUT.json [LIMIT | dev | holdout]
   POLICIES from: naive, layer, sparc (sparc needs .venv-sparc)
 data: external/when2call/when2call_test_llm_judge.jsonl
 """
@@ -113,6 +113,30 @@ def _dev_label(text):
     return "request_for_info"
 
 
+def load_holdout():
+    """150 more train-split cases (50 per type), disjoint from dev, frozen 2026-12-10 before any fix was
+    scored on it. Scored once, after tuning on dev is finished."""
+    import random
+    taken = {r["uuid"] for r in load_dev()}
+    pool = {}
+    for r in _dev_pool():
+        if r["uuid"] not in taken:
+            pool.setdefault(r["correct_answer"], []).append(r)
+    rng = random.Random(1)
+    return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
+
+
+def _dev_pool():
+    for i, line in enumerate(open(DEV)):
+        x = json.loads(line)
+        text = x["chosen_response"]["content"]
+        row = {"uuid": f"dev{i}", "question": x["messages"][0]["content"], "correct_answer": _dev_label(text),
+               "otools": [convert(t, dev=True) for t in x["tools"]], "target": None}
+        if row["correct_answer"] == "tool_call":
+            row["target"] = safe(json.loads(text.split("<TOOLCALL>")[1].split("</TOOLCALL>")[0])[0]["name"])
+        yield row
+
+
 def load_dev():
     import random
     pool = {"tool_call": [], "request_for_info": [], "cannot_answer": []}
@@ -165,8 +189,9 @@ def run_policy(policy, model, row):
 
 def main():
     models, policies, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3]
-    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] != "dev" else None
-    rows = load_dev() if "dev" in sys.argv[4:] else load()[:limit]
+    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout") else None
+    rows = (load_dev() if "dev" in sys.argv[4:] else load_holdout() if "holdout" in sys.argv[4:]
+            else load()[:limit])
     results = json.load(open(out)) if os.path.exists(out) else {}
     for m in models:
         for p in policies:
