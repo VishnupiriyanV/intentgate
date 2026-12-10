@@ -46,6 +46,17 @@ class TestMissing(unittest.TestCase):
         self.assertTrue(vague_referent("turn it off", {}))
         self.assertTrue(vague_referent("search for it", {}))
 
+    def test_exact_numbers(self):
+        self.assertFalse(grounded(1, "fetch the news articles for Diablo 4"))
+        self.assertTrue(grounded(25, "set the volume to twenty five"))
+        self.assertTrue(grounded(100.0, "send $100 to Mary"))
+        self.assertTrue(grounded(2.5, "zoom to 2.5"))
+        self.assertTrue(grounded(30, "rewind thirty seconds"))
+        self.assertTrue(grounded(3, "play the third one"))
+        self.assertFalse(grounded("2022-03-15", "check out on March 16, 2022"))
+        self.assertTrue(grounded("2023-03-14", "a flight on March 14th"))
+        self.assertTrue(grounded("09:00", "leave around 09:00 in the morning"))
+
     def test_codes(self):
         self.assertTrue(grounded("TSLA,GOOGL", "stock price for Tesla and Google"))
         self.assertTrue(grounded("fr", "the news in French"))

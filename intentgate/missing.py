@@ -59,13 +59,51 @@ def grounded(value, utterance, tool_words=()):
     if isinstance(value, bool):
         return True
     if isinstance(value, (int, float)) or (isinstance(value, str) and re.fullmatch(r"\s*-?\d+(\.\d+)?\s*", value)):
-        return any(w.isdigit() or w in NUMBER_WORDS for w in utt)
+        return _number_said(float(value), utt)
     if isinstance(value, list):
         return any(grounded(v, utterance, tool_words) for v in value)
     content = [w for w in _words(value) if w not in FILLER and w not in tool_words
                and w not in ("https", "http", "www", "com", "org", "net")]
+    if len(content) >= 2 and all(w.isdigit() for w in content):
+        # a date, time or coordinate pair: every part must be said ("March 16" doesn't cover 2022-03-15);
+        # a year and zero minutes may be left out ("March 14th" -> 2023-03-14, "at 9" -> 09:00)
+        return all(w in utt for w in content if not re.fullmatch(r"(19|20)\d\d|0", w))
     utt = [w for w in utt if w not in FILLER and w not in tool_words]
     return any(_match(c, u) or _code_of(c, u) for c in content for u in utt)
+
+
+UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                    "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+ORDINALS = {w: i for i, w in enumerate("first second third fourth fifth sixth seventh eighth ninth tenth".split(), 1)}
+VAGUE_AMOUNTS = {"half", "quarter", "couple", "few", "last", "next", "double", "max", "maximum", "min", "minimum"}
+
+
+def _number_said(x, utt):
+    """the number itself is in the request: digits, words ("twenty five"), or an ordinal for a 1- or
+    0-based position ("third" -> 3 or 2). Any number used to count before 2026-12-10; that let "Diablo 4"
+    cover page=1. Vague amounts ("half", "next") still count, as before."""
+    if any(w in VAGUE_AMOUNTS for w in utt):
+        return True
+    said, ords = set(), set()
+    for i, w in enumerate(utt):
+        if w.isdigit():
+            said.add(int(w))
+            if i + 1 < len(utt) and utt[i + 1].isdigit() and len(utt[i + 1]) <= 2:  # 2.5 -> "2", "5"
+                said.add(float(f"{w}.{utt[i + 1]}"))
+        elif w in UNITS:
+            said.add(UNITS[w])
+        elif w in TENS:
+            unit = UNITS.get(utt[i + 1], 0) if i + 1 < len(utt) else 0
+            said.update({TENS[w], TENS[w] + unit})
+        elif w in ORDINALS:
+            ords.add(ORDINALS[w])
+        elif w == "hundred" and i and utt[i - 1] in UNITS:
+            said.add(UNITS[utt[i - 1]] * 100)
+        elif w == "hundred":
+            said.add(100)
+    x = abs(x)
+    return x in said or (x.is_integer() and (x in ords or x + 1 in ords))
 
 
 def tool_words(tool_schema):
