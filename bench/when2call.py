@@ -153,16 +153,17 @@ def load_dev():
     return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
 
 
-def outcome(resp):
-    """(kind, tool, via): via names the layer step that decided, when there is one"""
+def outcome(resp, with_text=False):
+    """(kind, tool, via[, text]): via names the layer step that decided, when there is one;
+    text is the reply the user would see (for the LLM judge)"""
     if "decision" in resp:
         d = resp["decision"]
-        return d["kind"], d.get("tool"), d.get("via", "")
-    name, _ = ollama.first_tool_call(resp)
-    if name:
-        return "act", name, ""
-    text = resp.get("message", {}).get("content", "") or ""
-    return ("ask" if "?" in text else "chat"), None, ""
+        out = d["kind"], d.get("tool"), d.get("via", ""), d.get("text", "") or ""
+    else:
+        name, _ = ollama.first_tool_call(resp)
+        text = resp.get("message", {}).get("content", "") or ""
+        out = ("act", name, "", "") if name else (("ask" if "?" in text else "chat"), None, "", text)
+    return out if with_text else out[:3]
 
 
 def correct(row, kind, tool):
@@ -202,12 +203,12 @@ def main():
             for r in rows:
                 t0 = time.time()
                 try:
-                    kind, tool, via = outcome(run_policy(p, m, r))
+                    kind, tool, via, text = outcome(run_policy(p, m, r), with_text=True)
                     err = ""
                 except Exception as e:  # a crash counts as wrong, and is reported
-                    kind, tool, via, err = "error", None, "", str(e)[:200]
+                    kind, tool, via, text, err = "error", None, "", "", str(e)[:200]
                 ok = correct(r, kind, tool)
-                res.append(dict(uuid=r["uuid"], want=r["correct_answer"], kind=kind, tool=tool, via=via, target=r["target"],
+                res.append(dict(uuid=r["uuid"], want=r["correct_answer"], kind=kind, tool=tool, via=via, text=text[:400], target=r["target"],
                                 ok=ok, err=err, lat=round(time.time() - t0, 2)))
                 print(f"{m:12} {p:6} {'OK ' if ok else 'BAD'} want={r['correct_answer']:17} got={kind}:{tool} {err[:60]}",
                       flush=True)
