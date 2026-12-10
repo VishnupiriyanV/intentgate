@@ -20,7 +20,7 @@ class Layer:
     def __init__(self, tools, scopes=None, namespace=confusables.default_namespace,
                  threshold=0.75, use_gate=True, use_resolve=True, retry_text=False, retry_questions=False,
                  requires=None, use_checks=False, ask_for=None,
-                 defaults_retry=False):
+                 defaults_retry=False, tool_aware_gate=False):
         self.tools = tools
         self.by_name = {t["function"]["name"]: t for t in tools}
         self.scopes = scopes or {}
@@ -29,10 +29,11 @@ class Layer:
         self.requires, self.use_checks = requires or {}, use_checks
         self.ask_for = ask_for or {}
         self.defaults_retry = defaults_retry
+        self.tool_aware_gate = tool_aware_gate
         self.neighbors = confusables.neighbors(confusables.pairs(tools, threshold, namespace=namespace)) if use_resolve else {}
 
     def decide(self, model, utterance, ctx):
-        if self.use_gate and egate.route(utterance) == "chat":
+        if self.use_gate and egate.route(utterance, tools=self.tools if self.tool_aware_gate else None) == "chat":
             r = ollama.chat(model, [{"role": "system", "content": CHAT_SYSTEM},
                                     {"role": "user", "content": utterance}], num_predict=60)
             return {"kind": "chat", "text": r["message"].get("content", ""), "via": "gate"}

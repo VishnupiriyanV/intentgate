@@ -56,8 +56,30 @@ def _index():
     return _EMB
 
 
-def route(utterance, k=7, chat_votes_needed=6):
+_TOOL_EMB = {}
+
+
+def _tool_vecs(tools):
+    texts = ["classification: " + t["function"]["name"].replace("_", " ") + ": " + t["function"].get("description", "")
+             for t in tools]
+    new = [t for t in texts if t not in _TOOL_EMB]
+    if new:
+        for t, v in zip(new, ollama.embed(new)):
+            _TOOL_EMB[t] = _norm(v)
+    return [_TOOL_EMB[t] for t in texts]
+
+
+def route(utterance, k=7, chat_votes_needed=6, tools=None):
+    """tools: if given, a line the exemplars call chat still goes to the tool step when it is at least as
+    close to one of these tools' descriptions as to the nearest chat exemplar ("send $100 to Mary" with a
+    payment tool). The exemplars only know desktop phrasing; the integrator's tools know their own domain."""
     q = _norm(ollama.embed(["classification: " + utterance])[0])
-    sims = sorted(((sum(a * b for a, b in zip(q, v)), lab) for v, lab in _index()), reverse=True)[:k]
-    chat_votes = sum(1 for _, lab in sims if lab == "chat")
-    return "chat" if chat_votes >= chat_votes_needed else "command"
+    sims = sorted(((sum(a * b for a, b in zip(q, v)), lab) for v, lab in _index()), reverse=True)
+    chat_votes = sum(1 for _, lab in sims[:k] if lab == "chat")
+    if chat_votes < chat_votes_needed:
+        return "command"
+    if tools:
+        best_chat = max(s for s, lab in sims if lab == "chat")
+        if max((sum(a * b for a, b in zip(q, v)) for v in _tool_vecs(tools)), default=-1) >= best_chat:
+            return "command"
+    return "chat"

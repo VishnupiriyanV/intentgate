@@ -181,6 +181,9 @@ def run_policy(policy, model, row):
     if policy == "layer":
         layer = Layer(tools, use_checks=True, ask_for=derived_ask_for(tools), defaults_retry=True)
         return {"decision": layer.decide(model, q, {})}
+    if policy == "layer_tg":  # + tool-aware gate (opt-in, added 2026-12-10)
+        layer = Layer(tools, use_checks=True, ask_for=derived_ask_for(tools), defaults_retry=True, tool_aware_gate=True)
+        return {"decision": layer.decide(model, q, {})}
     if policy == "sparc":
         import sparc_policy
         return sparc_policy.sparc(model, q, {}, tools, ACT_SYSTEM)
