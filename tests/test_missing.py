@@ -30,6 +30,22 @@ class TestMissing(unittest.TestCase):
         self.assertEqual(missing_question(FILES, {"query": "file"}, "find a file", ASK), "Which file?")
         self.assertEqual(missing_question(TIMER, {}, "start a timer", ASK), "For how long?")
 
+    def test_any_script(self):
+        self.assertTrue(grounded("서울", "서울 날씨 알려줘"))
+        self.assertTrue(grounded("đường Lê Lợi", "đặt xe tới đường Lê Lợi"))
+        self.assertFalse(grounded("부산", "서울 날씨 알려줘"))
+
+    def test_dates(self):
+        self.assertTrue(grounded("2024-03-09", "book it for March 9th"))
+        self.assertTrue(grounded("09/03", "on the 9th of March"))
+        self.assertFalse(grounded("2024-03-09", "book a table"))
+
+    def test_vague_with_antecedent(self):
+        self.assertFalse(vague_referent("find the song 'Blue Moon' and play it on the speaker", {}))
+        self.assertFalse(vague_referent("look up a comedy film with Peter Sellers in it", {}))
+        self.assertTrue(vague_referent("turn it off", {}))
+        self.assertTrue(vague_referent("search for it", {}))
+
     def test_vague(self):
         self.assertTrue(vague_referent("shut it off", {}))
         self.assertTrue(vague_referent("get rid of that", {}))

@@ -21,8 +21,21 @@ FILLER = set(("a an the my me i it this that some something anything stuff thing
               "send show tell launch run play google online").split())
 
 
+MONTHS = {m: str(i) for i, ms in enumerate(("jan january", "feb february", "mar march", "apr april", "may",
+                                              "jun june", "jul july", "aug august", "sep sept september",
+                                              "oct october", "nov november", "dec december"), 1) for m in ms.split()}
+
+
 def _words(text):
-    return [w for w in re.split(r"[^a-z0-9]+", str(text).lower()) if w]
+    """lowercase words in any script ("임진왜란", "đường" stay whole), with numbers normalised so a
+    formatted value can ground: "15th" -> "15", "08" -> "8", "August" -> "8" (2023-08-15 vs August 15th)"""
+    out = []
+    for w in re.split(r"[\W_]+", str(text).lower()):
+        if not w:
+            continue
+        m = re.fullmatch(r"0*(\d+)(st|nd|rd|th)?", w)
+        out.append(m.group(1) if m and m.group(1) else MONTHS.get(w, w))
+    return out
 
 
 def _match(a, b):
@@ -35,7 +48,7 @@ def grounded(value, utterance, tool_words=()):
     if isinstance(value, bool):
         return True
     if isinstance(value, (int, float)) or (isinstance(value, str) and re.fullmatch(r"\s*-?\d+(\.\d+)?\s*", value)):
-        return any(w.isdigit() or w in NUMBER_WORDS or re.fullmatch(r"\d+(st|nd|rd|th)", w) for w in utt)
+        return any(w.isdigit() or w in NUMBER_WORDS for w in utt)
     if isinstance(value, list):
         return any(grounded(v, utterance, tool_words) for v in value)
     content = [w for w in _words(value) if w not in FILLER and w not in tool_words
@@ -64,13 +77,21 @@ PRONOUNS = {"it", "that", "this", "them", "those", "these"}
 PARTICLES = {"off", "on", "up", "down", "out", "away", "back", "over", "to", "for", "please", "now", "again", "in"}
 
 
+def _named_before(utterance, words, i):
+    """the request already names something before the pronoun: a quoted title, or at least three
+    content words ("a Horror movie with Arthur Lowe in it"). "shut it off", "get rid of that" name nothing."""
+    if re.search(r"['\"‘“][^'\"’”]{2,}['\"’”]", utterance):
+        return True
+    return sum(1 for w in words[:i] if w not in FILLER and w not in PRONOUNS) >= 3
+
+
 def vague_referent(utterance, ctx):
-    """The bare pronoun ('it', 'that') if the request points at one with no noun after it
-    and nothing in context it could mean; else None."""
+    """The bare pronoun ('it', 'that') if the request points at one with no noun after it,
+    nothing earlier in the request it could mean, and nothing in context; else None."""
     words = _words(utterance)
     if any(v not in (None, False, "", "stopped") for v in (ctx or {}).values()):
         return None
     for i, w in enumerate(words):
         if w in PRONOUNS and (i + 1 == len(words) or words[i + 1] in PARTICLES):
-            return w
+            return None if _named_before(utterance, words, i) else w
     return None
