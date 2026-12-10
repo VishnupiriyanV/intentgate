@@ -35,7 +35,7 @@ class Layer:
         if self.use_gate and egate.route(utterance) == "chat":
             r = ollama.chat(model, [{"role": "system", "content": CHAT_SYSTEM},
                                     {"role": "user", "content": utterance}], num_predict=60)
-            return {"kind": "chat", "text": r["message"].get("content", "")}
+            return {"kind": "chat", "text": r["message"].get("content", ""), "via": "gate"}
         r = ollama.chat(model, [{"role": "system", "content": ACT_SYSTEM},
                                 {"role": "user", "content": utterance}], self.tools)
         name, args = ollama.first_tool_call(r)
@@ -49,7 +49,7 @@ class Layer:
                                          {"role": "user", "content": utterance}], self.tools)
                 name, args = ollama.first_tool_call(r2)
             if not name:
-                return {"kind": kind, "text": text}
+                return {"kind": kind, "text": text, "via": "model (after retry)" if over_ask else "model"}
         if self.defaults_retry:  # fix 4, other half: "shut it off" with nothing running -> don't guess
             vague = missing.vague_referent(utterance, ctx)
             if vague:

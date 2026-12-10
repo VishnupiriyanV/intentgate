@@ -11,7 +11,7 @@ Harness fixed 2026-12-09 before the first run. Rules decided in advance:
 - No desktop context exists here: ctx is {} for every case.
 - An "ask" from a baseline is a reply with no tool call and a "?", as in bench/run.py.
 
-usage: python bench/when2call.py MODELS POLICIES OUT.json [LIMIT]
+usage: python bench/when2call.py MODELS POLICIES OUT.json [LIMIT | dev]
   POLICIES from: naive, layer, sparc (sparc needs .venv-sparc)
 data: external/when2call/when2call_test_llm_judge.jsonl
 """
@@ -29,8 +29,13 @@ from intentgate import ollama  # noqa: E402
 from intentgate.layer import ACT_SYSTEM, Layer  # noqa: E402
 
 DATA = os.path.join(ROOT, "external", "when2call", "when2call_test_llm_judge.jsonl")
+# dev set for tuning: 150 cases (50 per answer type) sampled with a fixed seed from the train split
+# (train/when2call_train_pref.jsonl). The test set above was spent on 2026-12-10, when its failures
+# were read; fixes are tuned on dev only.
+DEV = os.path.join(ROOT, "external", "when2call", "when2call_train_pref.jsonl")
+DEV_SEED, DEV_PER_TYPE = 0, 50
 TYPES = {"dict": "object", "float": "number", "tuple": "array", "any": "string", "int": "integer",
-         "str": "string", "bool": "boolean", "list": "array"}
+         "str": "string", "bool": "boolean", "list": "array", "set": "array"}
 
 
 def _schema(node):
@@ -38,7 +43,9 @@ def _schema(node):
         out = {}
         for k, v in node.items():
             if k == "type" and isinstance(v, str):
-                out[k] = TYPES.get(v, v)
+                base = v.split(",")[0].strip()  # train split writes "str, optional"
+                base = re.sub(r"\[.*", "", base)  # "List[int]" -> "List"
+                out[k] = TYPES.get(base.lower(), TYPES.get(base, base))
             else:
                 out[k] = _schema(v)
         return out
@@ -51,9 +58,22 @@ def safe(name):
     return re.sub(r"[^A-Za-z0-9_-]", "__", name)
 
 
-def convert(tool_json):
+def _drop_example_defaults(t):
+    """train split: every field carries a "default", even required ones ("latitude": default "40.733").
+    Those are example values, not defaults; keep a default only on fields typed "..., optional"."""
+    for spec in (t.get("parameters") or {}).get("properties", {}).values():
+        if isinstance(spec, dict) and "default" in spec and "optional" not in str(spec.get("type", "")):
+            del spec["default"]
+    return t
+
+
+def convert(tool_json, dev=False):
     t = json.loads(tool_json)
+    if dev:
+        t = _drop_example_defaults(t)
     params = _schema(t.get("parameters") or {"type": "object", "properties": {}})
+    if "required" in t and "required" not in params:  # train split puts it next to "parameters"
+        params["required"] = [p for p in t["required"] if p in params.get("properties", {})]
     params.setdefault("type", "object")
     params.setdefault("properties", {})
     return {"type": "function", "function": {"name": safe(t["name"]), "description": t.get("description", ""),
@@ -85,15 +105,40 @@ def load():
     return rows
 
 
+def _dev_label(text):
+    if "<TOOLCALL>" in text:
+        return "tool_call"
+    if re.search(r"unable|can.t|cannot|sorry|apolog", text, re.I):
+        return "cannot_answer"
+    return "request_for_info"
+
+
+def load_dev():
+    import random
+    pool = {"tool_call": [], "request_for_info": [], "cannot_answer": []}
+    for i, line in enumerate(open(DEV)):
+        x = json.loads(line)
+        text = x["chosen_response"]["content"]
+        row = {"uuid": f"dev{i}", "question": x["messages"][0]["content"], "correct_answer": _dev_label(text),
+               "otools": [convert(t, dev=True) for t in x["tools"]], "target": None}
+        if row["correct_answer"] == "tool_call":
+            call = json.loads(text.split("<TOOLCALL>")[1].split("</TOOLCALL>")[0])[0]
+            row["target"] = safe(call["name"])
+        pool[row["correct_answer"]].append(row)
+    rng = random.Random(DEV_SEED)
+    return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
+
+
 def outcome(resp):
+    """(kind, tool, via): via names the layer step that decided, when there is one"""
     if "decision" in resp:
         d = resp["decision"]
-        return d["kind"], d.get("tool")
+        return d["kind"], d.get("tool"), d.get("via", "")
     name, _ = ollama.first_tool_call(resp)
     if name:
-        return "act", name
+        return "act", name, ""
     text = resp.get("message", {}).get("content", "") or ""
-    return ("ask" if "?" in text else "chat"), None
+    return ("ask" if "?" in text else "chat"), None, ""
 
 
 def correct(row, kind, tool):
@@ -120,8 +165,8 @@ def run_policy(policy, model, row):
 
 def main():
     models, policies, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3]
-    limit = int(sys.argv[4]) if len(sys.argv) > 4 else None
-    rows = load()[:limit]
+    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] != "dev" else None
+    rows = load_dev() if "dev" in sys.argv[4:] else load()[:limit]
     results = json.load(open(out)) if os.path.exists(out) else {}
     for m in models:
         for p in policies:
@@ -129,12 +174,12 @@ def main():
             for r in rows:
                 t0 = time.time()
                 try:
-                    kind, tool = outcome(run_policy(p, m, r))
+                    kind, tool, via = outcome(run_policy(p, m, r))
                     err = ""
                 except Exception as e:  # a crash counts as wrong, and is reported
-                    kind, tool, err = "error", None, str(e)[:200]
+                    kind, tool, via, err = "error", None, "", str(e)[:200]
                 ok = correct(r, kind, tool)
-                res.append(dict(uuid=r["uuid"], want=r["correct_answer"], kind=kind, tool=tool, target=r["target"],
+                res.append(dict(uuid=r["uuid"], want=r["correct_answer"], kind=kind, tool=tool, via=via, target=r["target"],
                                 ok=ok, err=err, lat=round(time.time() - t0, 2)))
                 print(f"{m:12} {p:6} {'OK ' if ok else 'BAD'} want={r['correct_answer']:17} got={kind}:{tool} {err[:60]}",
                       flush=True)
