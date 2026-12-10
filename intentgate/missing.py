@@ -43,6 +43,17 @@ def _match(a, b):
     return a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)))
 
 
+def _code_of(code, word):
+    """a value written as a code of the user's word: TSLA <- tesla, GOOGL <- google, BTC <- bitcoin,
+    fr <- french. Letters in order inside the word, same first letter; two-letter codes must start a word of 5+ letters."""
+    if not code.isalpha() or len(code) < 2 or len(word) < len(code) or code[0] != word[0]:
+        return False
+    if len(code) == 2:  # "fr" <- french, not <- from
+        return len(word) >= 5 and word.startswith(code)
+    it = iter(word)
+    return all(ch in it for ch in code)
+
+
 def grounded(value, utterance, tool_words=()):
     utt = _words(utterance)
     if isinstance(value, bool):
@@ -54,7 +65,7 @@ def grounded(value, utterance, tool_words=()):
     content = [w for w in _words(value) if w not in FILLER and w not in tool_words
                and w not in ("https", "http", "www", "com", "org", "net")]
     utt = [w for w in utt if w not in FILLER and w not in tool_words]
-    return any(_match(c, u) for c in content for u in utt)
+    return any(_match(c, u) or _code_of(c, u) for c in content for u in utt)
 
 
 def tool_words(tool_schema):

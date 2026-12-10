@@ -46,6 +46,13 @@ class TestMissing(unittest.TestCase):
         self.assertTrue(vague_referent("turn it off", {}))
         self.assertTrue(vague_referent("search for it", {}))
 
+    def test_codes(self):
+        self.assertTrue(grounded("TSLA,GOOGL", "stock price for Tesla and Google"))
+        self.assertTrue(grounded("fr", "the news in French"))
+        self.assertFalse(grounded("AAPL", "get the current stock price for me"))
+        self.assertFalse(grounded("en", "find events near me"))
+        self.assertFalse(grounded("fr", "flights from here"))
+
     def test_vague(self):
         self.assertTrue(vague_referent("shut it off", {}))
         self.assertTrue(vague_referent("get rid of that", {}))
