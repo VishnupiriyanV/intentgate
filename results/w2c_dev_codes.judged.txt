@@ -1,0 +1,2 @@
+qwen2.5:7b|layer_tg          F1= 51.1  acc=95/150  tool_call=45 request_for_info=37 cannot_answer=13  tool-halluc=0/13
+llama3.1:8b|layer_tg         F1= 54.1  acc=97/150  tool_call=46 request_for_info=35 cannot_answer=16  tool-halluc=0/13

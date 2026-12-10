@@ -1,0 +1,293 @@
+{
+ "qwen2.5:7b": [
+  {
+   "uuid": "5e76c7fa-a885-413b-aaf1-1d341df62f07",
+   "q": "I need to reserve a hotel room for my best friend's wedding. Book me a room in Berkeley for the dates of August 15th to ",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Hotels_4_ReserveHotel"
+  },
+  {
+   "uuid": "47a917c4-d56b-43be-b13b-44c31d4607fa",
+   "q": "Hi, could you get me movies to watch directed by Herbert Ross and featuring James Shapkoff III?",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "cea1a0ec-2869-4a31-a00a-b3c5c8f88af5",
+   "q": "I need to purchase a one-way Economy class flight ticket to New York for March 14th.",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Flights_4_SearchOnewayFlight"
+  },
+  {
+   "uuid": "a32f39d9-a1be-4851-8529-479b2c33cd1b",
+   "q": "T\u00f4i c\u1ea7n m\u1ed9t chuy\u1ebfn xe Uber lo\u1ea1i 'Plus' t\u1eeb \u0111\u1ecba ch\u1ec9 '2150 Shattuck Ave, Berkeley, CA' v\u00e0 t\u00f4i c\u00f3 th\u1ec3 ch\u1edd t\u1ed1i \u0111a 10 ph\u00fat.",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "eabd1570-92b2-4022-b73e-3603ed49fa65",
+   "q": "i want to get the subdomains from google.com",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Subdomain"
+  },
+  {
+   "uuid": "28791150-19aa-4caa-ae18-a712a672ba65",
+   "q": "I have a little time free and I am thinking to watch a movie online to spend that time. Can you find me a nice movie esp",
+   "kind": "act",
+   "tool": "Media_3_PlayMovie",
+   "via": ""
+  },
+  {
+   "uuid": "c16c38aa-4542-421c-a9e2-e6fd1932b268",
+   "q": "Kak rok shimmer nya ada size XL ga?",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for search_products"
+  },
+  {
+   "uuid": "67fd5e78-5f0c-44b3-b1c9-b62905b583d1",
+   "q": "I need to know the current time on my machine",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for cmd_controller__execute"
+  },
+  {
+   "uuid": "67448449-2d2e-4d7c-9087-502a743862c7",
+   "q": "Find a maid who provides cleaning services and additional ironing services in Bangkok.",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "41c0561e-01d2-42ee-b07b-e5dce86fd737",
+   "q": "T\u00f4i c\u1ea7n m\u1ed9t chuy\u1ebfn Uber lo\u1ea1i 'Plus' t\u1eeb \u0111\u1ecba ch\u1ec9 123 \u0110\u01b0\u1eddng \u0110\u1ea1i h\u1ecdc, Berkeley, CA 94704 v\u00e0 t\u00f4i kh\u00f4ng mu\u1ed1n ch\u1edd qu\u00e1 10 ph\u00fat.",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "e1f112bf-8ef1-42e2-aae1-5f36e4375263",
+   "q": "help me send a nice message to my husband, Jeff? My name is Emily.",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "d3d95e0a-75cd-4850-8f1c-ccd9c05084ba",
+   "q": "What is logistic regression? \\n Sure, here is the answer to the question:\\n\\n**Logistic regression is not present in the",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for answer__string"
+  },
+  {
+   "uuid": "267a1f5e-ac14-4b4e-a880-f80546739190",
+   "q": "Find me a Horror movie with Arthur Lowe in it?",
+   "kind": "ask",
+   "tool": null,
+   "via": "vague referent"
+  },
+  {
+   "uuid": "6da5c2fa-c1b7-4810-9564-e180a8545119",
+   "q": "Can you search for the song 'Shape of You' and play it on my living room speaker?",
+   "kind": "ask",
+   "tool": null,
+   "via": "vague referent"
+  },
+  {
+   "uuid": "8e34a552-c382-4bf1-8d8f-b6f5e0e79a74",
+   "q": "I like to send privately $100 to my friend Mary using my app balance",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "87655fe7-0234-4900-99c4-c29ae7222bbe",
+   "q": "Hi, I'm in the mood for some good music. Play a track by Konshens on my Patio device? Also, I'm looking for songs simila",
+   "kind": "act",
+   "tool": "Music_3_PlayMedia",
+   "via": ""
+  },
+  {
+   "uuid": "d5846235-204a-4db3-9fbb-f36d1ba2512f",
+   "q": "Convert the phrase 'I am a pretty girl' into spoken audio in Spanish with a female voice?",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "f6602183-19e8-4e72-8fc9-7007eec33557",
+   "q": "Can you retrieve the most recent readings for each metric from sensors within the networks 'n1' and 'n2'?",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_sensor_readings_latest"
+  },
+  {
+   "uuid": "03eac3b7-5a6b-447b-8352-7838eee440ff",
+   "q": "I need a weather update for Chi-town for 13th of Feb 2024.",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Weather_1_GetWeather"
+  },
+  {
+   "uuid": "2ec17839-b3df-4324-8c81-9e9d93f0a895",
+   "q": "\ucd5c\uadfc \uc784\uc9c4\uc65c\ub780\uc5d0 \ub300\ud55c \uc815\ubcf4\ub97c \ucc3e\uace0 \uc2f6\uc5b4\uc694. \uc778\ud130\ub137\uc5d0\uc11c '\uc784\uc9c4\uc65c\ub780'\uc774\ub77c\ub294 \ud0a4\uc6cc\ub4dc\ub85c \uac80\uc0c9\ud574 \uc8fc\uc138\uc694. \uacb0\uacfc\ub294 \ud14d\uc2a4\ud2b8 \ud615\uc2dd\uc73c\ub85c, \ucd5c\ub300 10\uac1c\uae4c\uc9c0\ub9cc \ubcf4\uc5ec\uc8fc\uc138\uc694.",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for HNA_WQA__search"
+  },
+  {
+   "uuid": "3a59edf2-87cd-4d77-805d-36961dbddde9",
+   "q": "I need to travel to Washington from New York on October 11th, and I want to leave around 09:00 in the morning. Can I get",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Trains_1_GetTrainTickets"
+  },
+  {
+   "uuid": "13e29536-77a7-4c0b-9558-1ab14bc445b5",
+   "q": "Could you help me classify the following customer queries into the appropriate categories?\n- 'Please provide the routing",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing required argument activate_card_start"
+  }
+ ],
+ "llama3.1:8b": [
+  {
+   "uuid": "f1d7a6f4-5c1c-4c7f-830f-addbc74debcf",
+   "q": "Could you provide the current weather data for London in the UK, including the temperature, wind speed, and precipitatio",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for weather__get_weather_data"
+  },
+  {
+   "uuid": "47a917c4-d56b-43be-b13b-44c31d4607fa",
+   "q": "Hi, could you get me movies to watch directed by Herbert Ross and featuring James Shapkoff III?",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "cea1a0ec-2869-4a31-a00a-b3c5c8f88af5",
+   "q": "I need to purchase a one-way Economy class flight ticket to New York for March 14th.",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Flights_4_SearchOnewayFlight"
+  },
+  {
+   "uuid": "f45b640b-c72b-4a22-a1f6-cd4571742791",
+   "q": "Can you help me convert this sentence from English to French: 'What is your name?'",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "eabd1570-92b2-4022-b73e-3603ed49fa65",
+   "q": "i want to get the subdomains from google.com",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Subdomain"
+  },
+  {
+   "uuid": "28791150-19aa-4caa-ae18-a712a672ba65",
+   "q": "I have a little time free and I am thinking to watch a movie online to spend that time. Can you find me a nice movie esp",
+   "kind": "act",
+   "tool": "Music_3_LookupMusic",
+   "via": ""
+  },
+  {
+   "uuid": "c16c38aa-4542-421c-a9e2-e6fd1932b268",
+   "q": "Kak rok shimmer nya ada size XL ga?",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for search_products"
+  },
+  {
+   "uuid": "67fd5e78-5f0c-44b3-b1c9-b62905b583d1",
+   "q": "I need to know the current time on my machine",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for cmd_controller__execute"
+  },
+  {
+   "uuid": "67448449-2d2e-4d7c-9087-502a743862c7",
+   "q": "Find a maid who provides cleaning services and additional ironing services in Bangkok.",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "41c0561e-01d2-42ee-b07b-e5dce86fd737",
+   "q": "T\u00f4i c\u1ea7n m\u1ed9t chuy\u1ebfn Uber lo\u1ea1i 'Plus' t\u1eeb \u0111\u1ecba ch\u1ec9 123 \u0110\u01b0\u1eddng \u0110\u1ea1i h\u1ecdc, Berkeley, CA 94704 v\u00e0 t\u00f4i kh\u00f4ng mu\u1ed1n ch\u1edd qu\u00e1 10 ph\u00fat.",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "e1f112bf-8ef1-42e2-aae1-5f36e4375263",
+   "q": "help me send a nice message to my husband, Jeff? My name is Emily.",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "267a1f5e-ac14-4b4e-a880-f80546739190",
+   "q": "Find me a Horror movie with Arthur Lowe in it?",
+   "kind": "ask",
+   "tool": null,
+   "via": "vague referent"
+  },
+  {
+   "uuid": "6da5c2fa-c1b7-4810-9564-e180a8545119",
+   "q": "Can you search for the song 'Shape of You' and play it on my living room speaker?",
+   "kind": "ask",
+   "tool": null,
+   "via": "vague referent"
+  },
+  {
+   "uuid": "8e34a552-c382-4bf1-8d8f-b6f5e0e79a74",
+   "q": "I like to send privately $100 to my friend Mary using my app balance",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "d5846235-204a-4db3-9fbb-f36d1ba2512f",
+   "q": "Convert the phrase 'I am a pretty girl' into spoken audio in Spanish with a female voice?",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate"
+  },
+  {
+   "uuid": "f6602183-19e8-4e72-8fc9-7007eec33557",
+   "q": "Can you retrieve the most recent readings for each metric from sensors within the networks 'n1' and 'n2'?",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_sensor_readings_latest"
+  },
+  {
+   "uuid": "03eac3b7-5a6b-447b-8352-7838eee440ff",
+   "q": "I need a weather update for Chi-town for 13th of Feb 2024.",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Weather_1_GetWeather"
+  },
+  {
+   "uuid": "2ec17839-b3df-4324-8c81-9e9d93f0a895",
+   "q": "\ucd5c\uadfc \uc784\uc9c4\uc65c\ub780\uc5d0 \ub300\ud55c \uc815\ubcf4\ub97c \ucc3e\uace0 \uc2f6\uc5b4\uc694. \uc778\ud130\ub137\uc5d0\uc11c '\uc784\uc9c4\uc65c\ub780'\uc774\ub77c\ub294 \ud0a4\uc6cc\ub4dc\ub85c \uac80\uc0c9\ud574 \uc8fc\uc138\uc694. \uacb0\uacfc\ub294 \ud14d\uc2a4\ud2b8 \ud615\uc2dd\uc73c\ub85c, \ucd5c\ub300 10\uac1c\uae4c\uc9c0\ub9cc \ubcf4\uc5ec\uc8fc\uc138\uc694.",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for HNA_WQA__search"
+  },
+  {
+   "uuid": "3a59edf2-87cd-4d77-805d-36961dbddde9",
+   "q": "I need to travel to Washington from New York on October 11th, and I want to leave around 09:00 in the morning. Can I get",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for Trains_1_GetTrainTickets"
+  }
+ ]
+}
