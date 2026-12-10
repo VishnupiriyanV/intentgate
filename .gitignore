@@ -3,3 +3,4 @@ __pycache__/
 results/*.log
 .venv-voice/
 .venv-sparc/
+external/
