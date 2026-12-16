@@ -193,14 +193,17 @@ def run_policy(policy, model, row):
 
 def main():
     models, policies, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3]
-    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout") else None
+    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50") else None
     rows = (load_dev() if "dev" in sys.argv[4:] else load_holdout() if "holdout" in sys.argv[4:]
-            else load()[:limit])
+            else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load()[:limit])
     results = json.load(open(out)) if os.path.exists(out) else {}
     for m in models:
         for p in policies:
-            res = []
+            res = [x for x in results.get(f"{m}|{p}", []) if x["kind"] != "error"]  # resume; redo errors
+            done = {x["uuid"] for x in res}
             for r in rows:
+                if r["uuid"] in done:
+                    continue
                 t0 = time.time()
                 try:
                     kind, tool, via, text = outcome(run_policy(p, m, r), with_text=True)
@@ -212,8 +215,9 @@ def main():
                                 ok=ok, err=err, lat=round(time.time() - t0, 2)))
                 print(f"{m:12} {p:6} {'OK ' if ok else 'BAD'} want={r['correct_answer']:17} got={kind}:{tool} {err[:60]}",
                       flush=True)
-            results[f"{m}|{p}"] = res
-            json.dump(results, open(out, "w"), indent=1)
+                results[f"{m}|{p}"] = res
+                json.dump(results, open(out + ".tmp", "w"), indent=1)
+                os.replace(out + ".tmp", out)
             by = {}
             for x in res:
                 by.setdefault(x["want"], []).append(x["ok"])

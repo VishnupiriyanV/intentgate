@@ -17,6 +17,9 @@ DEFAULT_CTX = 8192  # the runtime lowers this to keep a 7B model fully on a 6 GB
 
 
 def chat(model, messages, tools=None, num_ctx=None, think=None, **options):
+    if model.startswith("cc:"):  # Claude via Claude Code headless mode, for reference runs
+        from . import claude_cc
+        return claude_cc.chat(model[3:], messages, tools)
     body = {"model": model, "messages": messages, "stream": False,
             "options": {"temperature": 0, "seed": 1, "num_ctx": num_ctx or DEFAULT_CTX, **options}}
     if think is not None:  # thinking models (gemma4, qwen3): False answers straight away
