@@ -26,6 +26,12 @@ def _component(model):
         from altk.pre_tool.core import SPARCReflectionConfig
         from altk.pre_tool.core.consts import METRIC_GENERAL_HALLUCINATION_CHECK
         from altk.pre_tool.sparc import SPARCReflectionComponent
+        import litellm
+        if not getattr(litellm, "_ig_ctx", False):  # same context as the tool pick, or Ollama reloads the model per call
+            for fn in ("completion", "acompletion"):
+                orig = getattr(litellm, fn)
+                setattr(litellm, fn, lambda *a, _o=orig, **k: _o(*a, **{"num_ctx": ollama.DEFAULT_CTX, **k}))
+            litellm._ig_ctx = True
         llm = get_llm("litellm.ollama.output_val")(model_name=model)
         cfg = SPARCReflectionConfig(general_metrics=[METRIC_GENERAL_HALLUCINATION_CHECK],
                                     function_metrics=None, parameter_metrics=None)
