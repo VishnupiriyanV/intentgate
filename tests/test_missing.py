@@ -80,15 +80,13 @@ def _tool(name, props, required):
 
 
 class DeriveAskFor(unittest.TestCase):
-    """2026-12-21: fields whose description gives a default or lists options are not must-say"""
-
-    def test_default_or_options_in_description(self):
-        t = _tool("t", {"unit": {"type": "string", "description": "Valid options are 'km' (default), 'mi'."},
-                        "uid": {"type": "string", "description": "The user. Default is '@tiktok'."},
-                        "kind": {"type": "string", "description": 'Possible values are "carros", "motos".'},
-                        "user_id": {"type": "string", "description": "The user's ID."}},
-                  ["unit", "uid", "kind", "user_id"])
-        self.assertEqual(list(missing.derive_ask_for([t])["t"]), ["user_id"])
+    def test_description_defaults_are_not_trusted(self):
+        """When2Call writes example values as "Default is ..."; those fields still must be said"""
+        t = _tool("t", {"uid": {"type": "string", "description": "The user. Defaults to 'kimkardashian'."},
+                        "unit": {"type": "string", "default": "km"},
+                        "kind": {"type": "string", "enum": ["a", "b"]}},
+                  ["uid", "unit", "kind"])
+        self.assertEqual(list(missing.derive_ask_for([t])["t"]), ["uid"])
 
 
 class Derivable(unittest.TestCase):

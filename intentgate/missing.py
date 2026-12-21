@@ -111,15 +111,8 @@ def tool_words(tool_schema):
     return set(_words(f["name"].replace("_", " ") + " " + f.get("description", "")))
 
 
-# a description that states a default or lists the allowed values: the model can fill or map it, don't ask
-HAS_DEFAULT = re.compile(r"\bdefaults?\b", re.I)
-HAS_OPTIONS = re.compile(r"\b(valid|possible|allowed|available|accepted|supported|specifiable)\s+(values|options)\b"
-                         r"|\boptions are\b|\bone of\b", re.I)
-
-
 def derive_ask_for(tools):
-    """must-say fields when the integrator gives none: required text/number fields with no enum, no
-    default and no listed options, in the schema or its description (added 2026-12-21)."""
+    """must-say fields when the integrator gives none: required text/number fields with no enum and no default."""
     out = {}
     for t in tools:
         f = t["function"]
@@ -127,9 +120,9 @@ def derive_ask_for(tools):
         fields = {}
         for p in f["parameters"].get("required", []):
             spec = props.get(p, {})
-            desc = str(spec.get("description", ""))
-            if (spec.get("type") in ("string", "number", "integer") and "enum" not in spec and "default" not in spec
-                    and not HAS_DEFAULT.search(desc) and not HAS_OPTIONS.search(desc)):
+            # a default or option list written only in the description is NOT trusted: tried 2026-12-21, on dev
+            # it removed 9-10 correct asks per model (When2Call puts example values there: "Defaults to 'kimkardashian'")
+            if spec.get("type") in ("string", "number", "integer") and "enum" not in spec and "default" not in spec:
                 fields[p] = f"What {p.replace('_', ' ')} should I use?"
         if fields:
             out[f["name"]] = fields
