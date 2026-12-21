@@ -36,6 +36,7 @@ def main():
     path = sys.argv[1]
     split = sys.argv[2] if len(sys.argv) > 2 else "test"
     rows = {r["uuid"]: r for r in (w.load_dev() if split == "dev" else w.load_holdout() if split == "holdout"
+                                   else w.load_fresh() if split == "fresh"
                                    else w.load())}
     results = json.load(open(path))
     cache_path = path.replace(".json", ".judged.json")

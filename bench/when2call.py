@@ -81,18 +81,8 @@ def convert(tool_json, dev=False):
 
 
 def derived_ask_for(tools):
-    out = {}
-    for t in tools:
-        f = t["function"]
-        props = f["parameters"].get("properties", {})
-        fields = {}
-        for p in f["parameters"].get("required", []):
-            spec = props.get(p, {})
-            if spec.get("type") in ("string", "number", "integer") and "enum" not in spec and "default" not in spec:
-                fields[p] = f"What {p.replace('_', ' ')} should I use?"
-        if fields:
-            out[f["name"]] = fields
-    return out
+    from intentgate.missing import derive_ask_for
+    return derive_ask_for(tools)
 
 
 def load():
@@ -123,6 +113,20 @@ def load_holdout():
         if r["uuid"] not in taken:
             pool.setdefault(r["correct_answer"], []).append(r)
     rng = random.Random(1)
+    return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
+
+
+def load_fresh():
+    """150 more train-split cases (50 per type), disjoint from dev and holdout. Drawn 2026-12-21 after the
+    missing-detail fixes were taken from holdout failures, so the holdout no longer counts as unseen.
+    Nobody has read these; score once, with the final code."""
+    import random
+    taken = {r["uuid"] for r in load_dev()} | {r["uuid"] for r in load_holdout()}
+    pool = {}
+    for r in _dev_pool():
+        if r["uuid"] not in taken:
+            pool.setdefault(r["correct_answer"], []).append(r)
+    rng = random.Random(2)
     return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
 
 
@@ -193,9 +197,10 @@ def run_policy(policy, model, row):
 
 def main():
     models, policies, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3]
-    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50") else None
+    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50", "fresh") else None
     rows = (load_dev() if "dev" in sys.argv[4:] else load_holdout() if "holdout" in sys.argv[4:]
-            else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load()[:limit])
+            else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load_fresh() if "fresh" in sys.argv[4:]
+            else load()[:limit])
     results = json.load(open(out)) if os.path.exists(out) else {}
     for m in models:
         for p in policies:

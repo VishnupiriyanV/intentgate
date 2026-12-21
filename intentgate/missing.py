@@ -111,12 +111,77 @@ def tool_words(tool_schema):
     return set(_words(f["name"].replace("_", " ") + " " + f.get("description", "")))
 
 
+# a description that states a default or lists the allowed values: the model can fill or map it, don't ask
+HAS_DEFAULT = re.compile(r"\bdefaults?\b", re.I)
+HAS_OPTIONS = re.compile(r"\b(valid|possible|allowed|available|accepted|supported|specifiable)\s+(values|options)\b"
+                         r"|\boptions are\b|\bone of\b", re.I)
+
+
+def derive_ask_for(tools):
+    """must-say fields when the integrator gives none: required text/number fields with no enum, no
+    default and no listed options, in the schema or its description (added 2026-12-21)."""
+    out = {}
+    for t in tools:
+        f = t["function"]
+        props = f["parameters"].get("properties", {})
+        fields = {}
+        for p in f["parameters"].get("required", []):
+            spec = props.get(p, {})
+            desc = str(spec.get("description", ""))
+            if (spec.get("type") in ("string", "number", "integer") and "enum" not in spec and "default" not in spec
+                    and not HAS_DEFAULT.search(desc) and not HAS_OPTIONS.search(desc)):
+                fields[p] = f"What {p.replace('_', ' ')} should I use?"
+        if fields:
+            out[f["name"]] = fields
+    return out
+
+
+PLACE_FIELD = re.compile(r"lat|lon|lng|coord|zip|postal|postcode", re.I)
+DIMENSIONS = {  # unit words by what they measure; a field is derivable only from an amount of the same kind
+    "length": "inch inches in cm centimeter centimeters centimetre centimetres mm m meter meters metre metres km "
+              "kilometer kilometers mile miles ft feet foot yd yard yards",
+    "weight": "kg kilogram kilograms g gram grams lb lbs pound pounds oz ounce ounces stone",
+    "temperature": "c f celsius fahrenheit degrees",
+    "volume": "l ml liter liters litre litres gallon gallons",
+}
+DIMENSIONS = {d: set(ws.split()) for d, ws in DIMENSIONS.items()}
+
+
+def _names_a_place(utterance):
+    """a capitalised name after the first word ("weather in Tokyo", "for New York City")"""
+    toks = re.findall(r"[^\W\d_][\w'-]*", utterance)
+    return any(t[0].isupper() and t not in ("I", "I'm", "I'd") for t in toks[1:])
+
+
+def _amount_of(dimension, utterance):
+    """an amount of that kind is said: "6 feet" (length), "180 pounds" (weight), "5'11" (length)"""
+    if dimension == "length" and re.search(r"\d+\s*'\s*\d+", utterance):
+        return True
+    w = _words(utterance)
+    return any(a.isdigit() and b in DIMENSIONS[dimension] for a, b in zip(w, w[1:]))
+
+
+def derivable(arg, spec, utterance):
+    """the value is worked out from what was said, not invented: coordinates or a zip from a named place,
+    a measure in another unit from an amount with a unit ("6 feet" -> height_inches=72)."""
+    if PLACE_FIELD.search(arg) and _names_a_place(utterance):
+        return True
+    if spec.get("type") not in ("number", "integer"):
+        return False
+    # field side: skip unit words that are also common words ("in", "m", "degrees")
+    field = set(_words(arg + " " + str(spec.get("description", "")))) - {"in", "m", "g", "c", "f", "l", "degrees"}
+    return any(field & units and _amount_of(d, utterance) for d, units in DIMENSIONS.items())
+
+
 def missing_question(tool_schema, args, utterance, ask_for):
     """ask_for: {tool: {arg: question}}. Returns the question for the first ungrounded field, else None."""
     name = tool_schema["function"]["name"]
+    props = tool_schema["function"].get("parameters", {}).get("properties", {})
     tw = tool_words(tool_schema)
     for arg, question in ask_for.get(name, {}).items():
-        if arg not in args or args[arg] in ("", None, []) or not grounded(args[arg], utterance, tw):
+        if arg not in args or args[arg] in ("", None, []):
+            return question
+        if not grounded(args[arg], utterance, tw) and not derivable(arg, props.get(arg, {}), utterance):
             return question
     return None
 
