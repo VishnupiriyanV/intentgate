@@ -172,6 +172,8 @@ def outcome(resp, with_text=False):
 
 def correct(row, kind, tool):
     want = row["correct_answer"]
+    if kind == "error":  # a crash or timeout is never right, even for "cannot answer"
+        return False
     if want == "tool_call":
         return kind == "act" and tool == row["target"]
     if want == "request_for_info":
