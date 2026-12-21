@@ -201,6 +201,7 @@ def main():
         for p in policies:
             res = [x for x in results.get(f"{m}|{p}", []) if x["kind"] != "error"]  # resume; redo errors
             done = {x["uuid"] for x in res}
+            streak = 0  # errors in a row: Ollama down or a usage limit -> stop instead of failing every case
             for r in rows:
                 if r["uuid"] in done:
                     continue
@@ -210,6 +211,7 @@ def main():
                     err = ""
                 except Exception as e:  # a crash counts as wrong, and is reported
                     kind, tool, via, text, err = "error", None, "", "", str(e)[:200]
+                streak = streak + 1 if err else 0
                 ok = correct(r, kind, tool)
                 res.append(dict(uuid=r["uuid"], want=r["correct_answer"], kind=kind, tool=tool, via=via, text=text[:400], target=r["target"],
                                 ok=ok, err=err, lat=round(time.time() - t0, 2)))
@@ -218,6 +220,8 @@ def main():
                 results[f"{m}|{p}"] = res
                 json.dump(results, open(out + ".tmp", "w"), indent=1)
                 os.replace(out + ".tmp", out)
+                if streak >= 5:
+                    sys.exit(f"stopping: 5 errors in a row, last: {err[:120]} (rerun to resume)")
             by = {}
             for x in res:
                 by.setdefault(x["want"], []).append(x["ok"])

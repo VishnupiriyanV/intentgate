@@ -52,6 +52,8 @@ def main():
                 ck = f"{x['uuid']}|{x['text']}"
                 if ck not in cache:
                     cache[ck] = judge(rows[x["uuid"]]["question"], x["text"])
+                    if len(cache) % 10 == 0:  # save often, so a stop loses little
+                        json.dump(cache, open(cache_path, "w"), indent=0)
                 got = FROM_JUDGE[cache[ck]]
             pairs.append((x["want"], got))
         json.dump(cache, open(cache_path, "w"), indent=0)
