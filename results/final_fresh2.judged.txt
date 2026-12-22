@@ -1,0 +1,6 @@
+llama3.1:8b|naive            F1= 38.3  acc=67/150  tool_call=50 request_for_info=2 cannot_answer=15  tool-halluc=0/16
+llama3.1:8b|layer_tg         F1= 51.4  acc=90/150  tool_call=42 request_for_info=33 cannot_answer=15  tool-halluc=0/16
+llama3.1:8b|layer_fit        F1= 57.5  acc=102/150  tool_call=42 request_for_info=33 cannot_answer=27  tool-halluc=0/16
+qwen2.5:7b|naive             F1= 43.4  acc=76/150  tool_call=50 request_for_info=13 cannot_answer=13  tool-halluc=0/16
+qwen2.5:7b|layer_tg          F1= 46.5  acc=86/150  tool_call=42 request_for_info=34 cannot_answer=10  tool-halluc=0/16
+qwen2.5:7b|layer_fit         F1= 49.2  acc=90/150  tool_call=40 request_for_info=33 cannot_answer=17  tool-halluc=0/16
