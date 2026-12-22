@@ -4,6 +4,7 @@
   {"kind": "ask", "text": question}
 """
 from . import checks, confusables, egate, fit, missing, ollama, resolve
+from .tools import normalize_all
 
 # Same prompt as the naive baseline, so the layer's steps are the only difference measured.
 ACT_SYSTEM = ("You are a voice assistant running on the user's Linux desktop. "
@@ -21,6 +22,7 @@ class Layer:
                  threshold=0.75, use_gate=True, use_resolve=True, retry_text=False, retry_questions=False,
                  requires=None, use_checks=False, ask_for=None,
                  defaults_retry=False, tool_aware_gate=False, fit_check=False):
+        tools = normalize_all(tools)
         self.tools = tools
         self.by_name = {t["function"]["name"]: t for t in tools}
         self.scopes = scopes or {}
@@ -33,7 +35,18 @@ class Layer:
         self.fit_check = fit_check
         self.neighbors = confusables.neighbors(confusables.pairs(tools, threshold, namespace=namespace)) if use_resolve else {}
 
-    def decide(self, model, utterance, ctx):
+    @classmethod
+    def recommended(cls, tools, fit_check=False, **overrides):
+        """The settings the benchmarks call layer_tg (layer_fit with fit_check=True): checks on, must-say
+        fields derived from the schemas, defaults retry, tool-aware chat gate. Tools in any common format."""
+        tools = normalize_all(tools)
+        kw = dict(use_checks=True, ask_for=missing.derive_ask_for(tools), defaults_retry=True,
+                  tool_aware_gate=True, fit_check=fit_check)
+        kw.update(overrides)
+        return cls(tools, **kw)
+
+    def decide(self, model, utterance, ctx=None):
+        ctx = ctx or {}
         if self.use_gate and egate.route(utterance, tools=self.tools if self.tool_aware_gate else None) == "chat":
             r = ollama.chat(model, [{"role": "system", "content": CHAT_SYSTEM},
                                     {"role": "user", "content": utterance}], num_predict=60)

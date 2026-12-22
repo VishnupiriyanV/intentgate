@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intentgate"
+version = "0.1.0"
+description = "Training-free act / ask / chat decision layer for small local tool-calling models (Ollama)"
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ollama", "tool-calling", "function-calling", "llm", "agents", "voice-assistant"]
+
+[project.scripts]
+intentgate = "intentgate.__main__:main"
+
+[tool.setuptools]
+packages = ["intentgate"]

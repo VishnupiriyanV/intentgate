@@ -29,8 +29,11 @@ def chat(model, messages, tools=None, num_ctx=None, think=None, **options):
     return _post("/api/chat", body)
 
 
-def embed(texts, model="nomic-embed-text"):
-    return _post("/api/embed", {"model": model, "input": texts})["embeddings"]
+EMBED_MODEL = os.environ.get("INTENTGATE_EMBED_MODEL", "nomic-embed-text")
+
+
+def embed(texts, model=None):
+    return _post("/api/embed", {"model": model or EMBED_MODEL, "input": texts})["embeddings"]
 
 
 def first_tool_call(resp):

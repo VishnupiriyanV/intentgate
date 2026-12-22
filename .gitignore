@@ -4,3 +4,5 @@ results/*.log
 .venv-voice/
 .venv-sparc/
 external/
+build/
+*.egg-info/

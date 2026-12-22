@@ -1,15 +1,19 @@
-"""intentgate: a decision layer for local voice assistants.
+"""intentgate: a decision layer for small local tool-calling models (Ollama).
 
-Before a small local model calls a tool, decide: act, chat, or ask; pick between look-alike tools
-using desktop context; ask for details the user never said instead of guessing them.
+Before the model's tool call runs, decide: act, chat, or ask. It asks for details the user never said
+instead of guessing them, and picks between look-alike tools using desktop context.
 
     from intentgate import Layer
-    layer = Layer(tools, scopes=..., requires=..., ask_for=..., use_checks=True)
-    decision = layer.decide("qwen2.5:7b", "turn it down", {"music": "playing"})
-    # {"kind": "act", "tool": "music_set_volume", "args": {...}}  |  {"kind": "ask", "text": ...}  |  {"kind": "chat", ...}
+    layer = Layer.recommended(tools)            # OpenAI, Ollama, Anthropic or MCP tool definitions
+    d = layer.decide("qwen2.5:7b", "turn it down", {"music": "playing"})
+    if d["kind"] == "act":   run(d["tool"], d["args"])
+    else:                    say(d["text"])     # "ask": a question for the user; "chat": a reply
 
-Talks to Ollama over HTTP. Standard library only.
+Needs Ollama with the chat model and nomic-embed-text (OLLAMA_HOST, INTENTGATE_EMBED_MODEL to change).
+Standard library only.
 """
 from .layer import Layer
+from .tools import normalize
 
-__all__ = ["Layer"]
+__all__ = ["Layer", "normalize"]
+__version__ = "0.1.0"
