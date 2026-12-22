@@ -1,0 +1,5 @@
+qwen2.5:7b|naive             F1= 44.3  acc=76/150  tool_call=49 request_for_info=15 cannot_answer=12  tool-halluc=0/17
+qwen2.5:7b|layer_tg          F1= 49.2  acc=90/150  tool_call=45 request_for_info=35 cannot_answer=10  tool-halluc=0/17
+qwen2.5:7b|sparc             F1= 46.4  acc=82/150  tool_call=43 request_for_info=27 cannot_answer=12  tool-halluc=0/17
+llama3.1:8b|naive            F1= 36.0  acc=63/150  tool_call=49 request_for_info=1 cannot_answer=13  tool-halluc=0/17
+llama3.1:8b|layer_tg         F1= 51.0  acc=90/150  tool_call=45 request_for_info=32 cannot_answer=13  tool-halluc=0/17
