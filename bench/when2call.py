@@ -144,6 +144,20 @@ def load_fresh2():
     return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
 
 
+def load_fresh3():
+    """150 more train-split cases (50 per type, seed 4), disjoint from dev, holdout, fresh and fresh2. Drawn
+    2026-12-23 after the grounding fix (intervals, glued numbers, language codes) was taken from fresh2 and
+    holdout losses; nobody has read these. Scored once, with naive, layer_tg and layer_fit."""
+    import random
+    taken = {r["uuid"] for f in (load_dev, load_holdout, load_fresh, load_fresh2) for r in f()}
+    pool = {}
+    for r in _dev_pool():
+        if r["uuid"] not in taken:
+            pool.setdefault(r["correct_answer"], []).append(r)
+    rng = random.Random(4)
+    return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
+
+
 def _dev_pool():
     for i, line in enumerate(open(DEV)):
         x = json.loads(line)
@@ -217,9 +231,10 @@ def run_policy(policy, model, row):
 
 def main():
     models, policies, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3]
-    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50", "fresh", "fresh2") else None
+    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50", "fresh", "fresh2", "fresh3") else None
     rows = (load_dev() if "dev" in sys.argv[4:] else load_holdout() if "holdout" in sys.argv[4:]
-            else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load_fresh2() if "fresh2" in sys.argv[4:]
+            else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load_fresh3() if "fresh3" in sys.argv[4:]
+            else load_fresh2() if "fresh2" in sys.argv[4:]
             else load_fresh() if "fresh" in sys.argv[4:]
             else load()[:limit])
     results = json.load(open(out)) if os.path.exists(out) else {}

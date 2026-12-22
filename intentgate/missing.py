@@ -54,12 +54,40 @@ def _code_of(code, word):
     return all(ch in it for ch in code)
 
 
+INTERVAL_UNITS = {"min": "minute", "m": "minute", "h": "hour", "hour": "hour", "d": "day", "day": "day",
+                  "w": "week", "week": "week", "wk": "week", "mo": "month", "month": "month", "y": "year", "year": "year"}
+ADVERBS = {"minutely": "minute", "hourly": "hour", "daily": "day", "weekly": "week", "monthly": "month",
+           "yearly": "year", "annually": "year"}
+
+
+def _interval_said(value, utterance):
+    """a time step written as a code ("15min", "1day", "1week", "1m") is said in words:
+    "15-minute", "15 minutes", "daily", "weekly". Added 2026-12-23 from held-out losses."""
+    m = re.fullmatch(r"\s*(\d+)\s*([a-z]+)\s*", str(value).lower())
+    unit = m and INTERVAL_UNITS.get(m.group(2))
+    if not unit:
+        return False
+    n, text = int(m.group(1)), utterance.lower()
+    if n == 1 and (any(u == unit for a, u in ADVERBS.items() if re.search(rf"\b{a}\b", text))
+                   or re.search(rf"\b(an?|one|per|each|every)\s*-?\s*{unit}s?\b", text)):
+        return True
+    return any(int(k) == n for k in re.findall(rf"(\d+)\s*-?\s*{unit}s?\b", text))
+
+
+def _numbers_in(utterance):
+    """every number written in digits, also glued to a unit or with a long decimal part ("5km", "-0.1278")"""
+    return {float(x) for x in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", utterance.replace(",", ""))}
+
+
 def grounded(value, utterance, tool_words=()):
     utt = _words(utterance)
     if isinstance(value, bool):
         return True
     if isinstance(value, (int, float)) or (isinstance(value, str) and re.fullmatch(r"\s*-?\d+(\.\d+)?\s*", value)):
-        return _number_said(float(value), utt)
+        x = float(value)
+        return _number_said(x, utt) or x in _numbers_in(utterance)
+    if isinstance(value, str) and _interval_said(value, utterance):
+        return True
     if isinstance(value, list):
         return any(grounded(v, utterance, tool_words) for v in value)
     content = [w for w in _words(value) if w not in FILLER and w not in tool_words
@@ -69,7 +97,17 @@ def grounded(value, utterance, tool_words=()):
         # a year and zero minutes may be left out ("March 14th" -> 2023-03-14, "at 9" -> 09:00)
         return all(w in utt for w in content if not re.fullmatch(r"(19|20)\d\d|0", w))
     utt = [w for w in utt if w not in FILLER and w not in tool_words]
-    return any(_match(c, u) or _code_of(c, u) for c in content for u in utt)
+    if not content and isinstance(value, str):
+        # the whole value is a filler-looking code ("it" for Italian): only a code of a said word counts
+        return any(_code_of(c, u) for c in _words(value) if c.isalpha() for u in utt)
+    return any(_match(c, u) or _code_of(c, u) or _stem(c, u) for c in content for u in utt)
+
+
+def _stem(a, b):
+    """same stem in another language or form: motos <- motorcycle (first 4 letters, 80% of the shorter word)"""
+    k = min(len(a), len(b))
+    return k >= 5 and a[:4] == b[:4] and a.isalpha() and b.isalpha() and \
+        len(next((a[:i] for i in range(k, 0, -1) if a[:i] == b[:i]), "")) >= 0.8 * k
 
 
 UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -166,6 +204,10 @@ def derivable(arg, spec, utterance):
     return any(field & units and _amount_of(d, utterance) for d, units in DIMENSIONS.items())
 
 
+DATE_FIELD = re.compile(r"date|day|month|year|time|hour|minute|start|end|from|to$|since|until|period|week", re.I)
+DATE_TIME = re.compile(r"\b\d{4}-\d{1,2}-\d{1,2}(?:[ T]\d{1,2}:\d{2}(?::\d{2})?)?\b|\b\d{1,2}:\d{2}(?::\d{2})?\b")
+
+
 def missing_question(tool_schema, args, utterance, ask_for):
     """ask_for: {tool: {arg: question}}. Returns the question for the first ungrounded field, else None."""
     name = tool_schema["function"]["name"]
@@ -174,7 +216,9 @@ def missing_question(tool_schema, args, utterance, ask_for):
     for arg, question in ask_for.get(name, {}).items():
         if arg not in args or args[arg] in ("", None, []):
             return question
-        if not grounded(args[arg], utterance, tw) and not derivable(arg, props.get(arg, {}), utterance):
+        # a date or time in the request grounds only date and time fields: "2021-01-01" is no pair_id=1
+        said = utterance if DATE_FIELD.search(arg) else DATE_TIME.sub(" ", utterance)
+        if not grounded(args[arg], said, tw) and not derivable(arg, props.get(arg, {}), utterance):
             return question
     return None
 
