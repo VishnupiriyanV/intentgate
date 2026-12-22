@@ -3,7 +3,7 @@
   {"kind": "chat", "text": reply}
   {"kind": "ask", "text": question}
 """
-from . import checks, confusables, egate, missing, ollama, resolve
+from . import checks, confusables, egate, fit, missing, ollama, resolve
 
 # Same prompt as the naive baseline, so the layer's steps are the only difference measured.
 ACT_SYSTEM = ("You are a voice assistant running on the user's Linux desktop. "
@@ -20,7 +20,7 @@ class Layer:
     def __init__(self, tools, scopes=None, namespace=confusables.default_namespace,
                  threshold=0.75, use_gate=True, use_resolve=True, retry_text=False, retry_questions=False,
                  requires=None, use_checks=False, ask_for=None,
-                 defaults_retry=False, tool_aware_gate=False):
+                 defaults_retry=False, tool_aware_gate=False, fit_check=False):
         self.tools = tools
         self.by_name = {t["function"]["name"]: t for t in tools}
         self.scopes = scopes or {}
@@ -30,6 +30,7 @@ class Layer:
         self.ask_for = ask_for or {}
         self.defaults_retry = defaults_retry
         self.tool_aware_gate = tool_aware_gate
+        self.fit_check = fit_check
         self.neighbors = confusables.neighbors(confusables.pairs(tools, threshold, namespace=namespace)) if use_resolve else {}
 
     def decide(self, model, utterance, ctx):
@@ -83,5 +84,14 @@ class Layer:
                         "options": resolve.options(name, ctx, candidates, self.scopes)}
             if verdict == "switch":
                 args = resolve.refill_args(model, utterance, self.by_name[value], ACT_SYSTEM)
-                return {"kind": "act", "tool": value, "args": args, "via": f"switched from {name}"}
-        return {"kind": "act", "tool": name, "args": args}
+                return self._act(model, utterance, value, args, f"switched from {name}")
+        return self._act(model, utterance, name, args, "")
+
+    def _act(self, model, utterance, name, args, via):
+        # fix 5 (opt-in): the picked tool does a different task -> decline instead of calling it
+        if self.fit_check and not fit.fits(model, utterance, self.by_name[name]):
+            return {"kind": "chat", "text": fit.DECLINE, "via": f"fit check rejected {name}"}
+        d = {"kind": "act", "tool": name, "args": args}
+        if via:
+            d["via"] = via
+        return d

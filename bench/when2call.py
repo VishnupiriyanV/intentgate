@@ -130,6 +130,20 @@ def load_fresh():
     return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
 
 
+def load_fresh2():
+    """150 more train-split cases (50 per type, seed 3), disjoint from dev, holdout and fresh. Drawn
+    2026-12-23 after the fit check was tuned on dev and holdout replays; nobody has read these. Scored once,
+    with naive, layer_tg (unchanged) and layer_fit on the same cases."""
+    import random
+    taken = {r["uuid"] for f in (load_dev, load_holdout, load_fresh) for r in f()}
+    pool = {}
+    for r in _dev_pool():
+        if r["uuid"] not in taken:
+            pool.setdefault(r["correct_answer"], []).append(r)
+    rng = random.Random(3)
+    return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
+
+
 def _dev_pool():
     for i, line in enumerate(open(DEV)):
         x = json.loads(line)
@@ -191,6 +205,10 @@ def run_policy(policy, model, row):
     if policy == "layer_tg":  # + tool-aware gate (opt-in, added 2026-12-10)
         layer = Layer(tools, use_checks=True, ask_for=derived_ask_for(tools), defaults_retry=True, tool_aware_gate=True)
         return {"decision": layer.decide(model, q, {})}
+    if policy == "layer_fit":  # + fit check (opt-in, added 2026-12-23): decline when the picked tool does another task
+        layer = Layer(tools, use_checks=True, ask_for=derived_ask_for(tools), defaults_retry=True, tool_aware_gate=True,
+                      fit_check=True)
+        return {"decision": layer.decide(model, q, {})}
     if policy == "sparc":
         import sparc_policy
         return sparc_policy.sparc(model, q, {}, tools, ACT_SYSTEM)
@@ -199,9 +217,10 @@ def run_policy(policy, model, row):
 
 def main():
     models, policies, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3]
-    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50", "fresh") else None
+    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50", "fresh", "fresh2") else None
     rows = (load_dev() if "dev" in sys.argv[4:] else load_holdout() if "holdout" in sys.argv[4:]
-            else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load_fresh() if "fresh" in sys.argv[4:]
+            else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load_fresh2() if "fresh2" in sys.argv[4:]
+            else load_fresh() if "fresh" in sys.argv[4:]
             else load()[:limit])
     results = json.load(open(out)) if os.path.exists(out) else {}
     for m in models:
