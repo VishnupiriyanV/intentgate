@@ -26,15 +26,22 @@ def _post(path, body, timeout=600):
         raise OllamaError(f"cannot reach Ollama at {HOST}: {e.reason} (is `ollama serve` running?)") from e
 
 
-DEFAULT_CTX = 8192  # the runtime lowers this to keep a 7B model fully on a 6 GB GPU
+# The runtime lowers this to keep a 7B model fully on a 6 GB GPU. None: whatever Ollama is set to.
+# Every call must use the same size: Ollama reloads the model when it changes.
+DEFAULT_CTX = 8192
 
 
-def chat(model, messages, tools=None, num_ctx=None, think=None, **options):
+def options(num_ctx=None, **more):
+    ctx = num_ctx or DEFAULT_CTX
+    return {"temperature": 0, "seed": 1, **({"num_ctx": ctx} if ctx else {}), **more}
+
+
+def chat(model, messages, tools=None, num_ctx=None, think=None, **more):
     if model.startswith("cc:"):  # Claude via Claude Code headless mode, for reference runs
         from . import claude_cc
         return claude_cc.chat(model[3:], messages, tools)
     body = {"model": model, "messages": messages, "stream": False,
-            "options": {"temperature": 0, "seed": 1, "num_ctx": num_ctx or DEFAULT_CTX, **options}}
+            "options": options(num_ctx, **more)}
     if think is not None:  # thinking models (gemma4, qwen3): False answers straight away
         body["think"] = think
     if tools:

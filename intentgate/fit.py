@@ -31,7 +31,7 @@ def fits(model, utterance, tool_schema):
     resp = ollama._post("/api/chat", {
         "model": model, "stream": False, "format": SCHEMA,
         "messages": [{"role": "system", "content": FIT_SYSTEM}, {"role": "user", "content": user}],
-        "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 20},
+        "options": ollama.options(num_predict=20),
     })
     try:
         return json.loads(resp["message"]["content"])["fits"] != "no"
