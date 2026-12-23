@@ -1,7 +1,7 @@
 """An Ollama-compatible proxy: point an app at it instead of Ollama and its tool calls go through intentgate.
 
-    python3 -m examples.proxy                     # listens on http://127.0.0.1:11435, talks to $OLLAMA_HOST
-    python3 -m examples.proxy --never-ask lang,page --fit-check
+    intentgate-proxy                     # listens on http://127.0.0.1:11435, talks to $OLLAMA_HOST
+    intentgate-proxy --never-ask lang,page --fit-check
 
 Then set the app's Ollama URL to http://127.0.0.1:11435 (or its OpenAI base URL to http://127.0.0.1:11435/v1).
 
@@ -24,7 +24,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from intentgate import Layer, egate, ollama
+from . import egate, ollama
+from .layer import Layer
 
 CANCEL = re.compile(r"^\W*(never ?mind|cancel|forget it|stop|no(pe)?|nothing)\b", re.I)
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
@@ -241,7 +242,7 @@ def serve(listen="127.0.0.1", port=11435, **options):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="python3 -m examples.proxy", description="Ollama-compatible proxy with the intentgate layer")
+    p = argparse.ArgumentParser(prog="intentgate-proxy", description="Ollama-compatible proxy with the intentgate layer")
     p.add_argument("--port", type=int, default=11435)
     p.add_argument("--listen", default="127.0.0.1", help="address to listen on (default: this computer only)")
     p.add_argument("--ollama", help="Ollama URL (default $OLLAMA_HOST or http://localhost:11434)")

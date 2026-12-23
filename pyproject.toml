@@ -1,18 +1,32 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "intentgate"
+name = "intentgate-ollama"  # "intentgate" on PyPI is an unrelated project
 version = "0.1.0"
-description = "Training-free act / ask / chat decision layer for small local tool-calling models (Ollama)"
-license = { file = "LICENSE" }
+description = "Stops small local LLMs from guessing: decides whether to act, reply or ask before a tool call runs. Works with Ollama."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "VishnupiriyanV" }]
 requires-python = ">=3.9"
 dependencies = []
 keywords = ["ollama", "tool-calling", "function-calling", "llm", "agents", "voice-assistant"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/VishnupiriyanV/intentgate"
+Issues = "https://github.com/VishnupiriyanV/intentgate/issues"
 
 [project.scripts]
 intentgate = "intentgate.__main__:main"
+intentgate-proxy = "intentgate.proxy:main"
 
 [tool.setuptools]
 packages = ["intentgate"]

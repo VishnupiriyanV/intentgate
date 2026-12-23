@@ -9,8 +9,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from examples.proxy import __main__ as proxy  # noqa: E402
-from intentgate import egate, ollama  # noqa: E402
+from intentgate import egate, ollama, proxy  # noqa: E402
 
 TIMER = {"type": "function", "function": {"name": "set_timer", "description": "Start a timer.", "parameters": {
     "type": "object", "properties": {"minutes": {"type": "integer"}}, "required": ["minutes"]}}}

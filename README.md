@@ -1,5 +1,7 @@
 # intentgate
 
+[![tests](https://github.com/VishnupiriyanV/intentgate/actions/workflows/tests.yml/badge.svg)](https://github.com/VishnupiriyanV/intentgate/actions/workflows/tests.yml)
+
 A decision layer for local tool-calling models. Before a tool call runs, intentgate decides whether to act on it, reply in
 text, or ask the user for a missing detail.
 
@@ -39,7 +41,7 @@ intentgate --tools examples/quickstart/tools.json "start a timer"
 ### As a proxy, without code
 
 ```sh
-python3 -m examples.proxy        # http://127.0.0.1:11435 -> your Ollama
+intentgate-proxy                 # http://127.0.0.1:11435 -> your Ollama
 ```
 
 In your app, change the Ollama URL from port 11434 to 11435. For OpenAI-style apps use `http://127.0.0.1:11435/v1`.
@@ -216,7 +218,7 @@ Right action, out of 50 each (tool call / ask / decline):
 for t in tests/test_*.py; do python3 $t; done      # no Ollama needed
 ```
 
-- `intentgate/`: the layer. `examples/`: quickstart, proxy and a [demo desktop assistant](examples/demo/README.md) with voice. `bench/`: benchmarks. `results/`: saved runs.
+- `intentgate/`: the layer and the proxy. `examples/`: quickstart and a [demo desktop assistant](examples/demo/README.md) with voice. `bench/`: benchmarks. `results/`: saved runs.
 - To rerun the benchmark, put When2Call's data files in `external/when2call/`, then
   `python bench/when2call.py qwen2.5:7b naive,layer_rec OUT.json fresh4` and `python bench/score_judged.py OUT.json fresh4`.
 - Earlier experiments, including ideas that did not work, are in the [development notes](docs/development-notes.md).
