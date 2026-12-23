@@ -12,6 +12,10 @@ Small models tend to fill in details nobody gave them. With qwen2.5:7b and the r
 | Model alone | `set_timer(minutes=5)`, a value the user never said |
 | With intentgate | asks "What minutes should I use?", then "ten" gives `set_timer(minutes=10)` |
 
+![The same request in Open WebUI. Plain Ollama starts a 10-minute timer nobody asked for. Through intentgate-proxy the model asks for the length first.](https://raw.githubusercontent.com/VishnupiriyanV/intentgate/main/docs/demo.gif)
+
+*Open WebUI with llama3.1:8b, first without and then with intentgate. Real screenshots, waiting time cut.*
+
 It works with tool-calling [Ollama](https://ollama.com) models, needs no training, and has no Python dependencies.
 
 [Install](#install) · [Usage](#usage) · [Reference](#reference) · [How it works](#how-it-works) · [Results](#results) · [Limits](#limits)
@@ -51,7 +55,17 @@ In your app, change the Ollama URL from port 11434 to 11435. For OpenAI-style ap
 - Decided replies arrive in one piece, not word by word. The proxy adds about 0.1 s per warm request.
 - Options: `--port`, `--ollama URL`, `--fit-check`, `--never-ask lang,page`.
 - It listens on this computer only. `--listen 0.0.0.0` opens it to the network **without a password**.
-- Tested with direct requests in both API formats. It has not yet been tested with specific applications.
+- Tested with Open WebUI 0.14.3 (below) and with direct requests in both API formats.
+
+#### Open WebUI
+
+1. Start `intentgate-proxy`.
+2. In Admin Settings, under Connections, set the Ollama URL to `http://127.0.0.1:11435`. If Open WebUI runs in Docker, start
+   it with `--network host`, or `127.0.0.1` will mean the container.
+3. In the model's settings, set function calling to **native** and turn off **built-in tools**. Open WebUI otherwise adds
+   about 30 tools of its own (43,000 characters), more than fits in Ollama's default 4,096-token context. In our test
+   llama3.1:8b then failed to call any tool correctly.
+4. In the chat, choose your tools from the **+** menu.
 
 ### In Python
 
@@ -218,10 +232,10 @@ Right action, out of 50 each (tool call / ask / decline):
 for t in tests/test_*.py; do python3 $t; done      # no Ollama needed
 ```
 
-- `intentgate/`: the layer and the proxy. `examples/`: quickstart and a [demo desktop assistant](examples/demo/README.md) with voice. `bench/`: benchmarks. `results/`: saved runs.
+- `intentgate/`: the layer and the proxy. `examples/`: quickstart and a [demo desktop assistant](https://github.com/VishnupiriyanV/intentgate/blob/main/examples/demo/README.md) with voice. `bench/`: benchmarks. `results/`: saved runs.
 - To rerun the benchmark, put When2Call's data files in `external/when2call/`, then
   `python bench/when2call.py qwen2.5:7b naive,layer_rec OUT.json fresh4` and `python bench/score_judged.py OUT.json fresh4`.
-- Earlier experiments, including ideas that did not work, are in the [development notes](docs/development-notes.md).
+- Earlier experiments, including ideas that did not work, are in the [development notes](https://github.com/VishnupiriyanV/intentgate/blob/main/docs/development-notes.md).
 
 ## Related work
 
@@ -230,4 +244,4 @@ does not ask the user; Home Assistant uses area context; some agent frameworks h
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/VishnupiriyanV/intentgate/blob/main/LICENSE)
