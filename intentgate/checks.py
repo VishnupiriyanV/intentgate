@@ -10,19 +10,38 @@ import math
 import re
 
 from . import ollama
+from .missing import TENS, UNITS
 
 
 def clean_args(tool_schema, args):
-    """Drop optional arguments that are empty or break the schema (models invent video_id: "next").
+    """Turn "5" and "ten" into numbers where the schema wants one.
+    Drop optional arguments that are empty or break the schema (models invent video_id: "next").
     An optional argument has a default, so dropping it beats rejecting the whole tool."""
     params = tool_schema["function"].get("parameters", {})
     required = set(params.get("required", []))
     out = {}
     for k, v in args.items():
+        v = _to_number(params.get("properties", {}).get(k) or {}, v)
         if k not in required and (v == "" or _arg_problem(params.get("properties", {}).get(k), k, v)):
             continue
         out[k] = v
     return out
+
+
+def _to_number(spec, v):
+    if spec.get("type") not in ("integer", "number") or not isinstance(v, str):
+        return v
+    word = v.strip().lower()
+    for words in (UNITS, TENS):
+        if word in words:
+            return words[word]
+    try:
+        x = float(word)
+    except ValueError:
+        return v
+    if x != x or x in (float("inf"), float("-inf")):
+        return v
+    return int(x) if x.is_integer() else v if spec["type"] == "integer" else x
 
 
 def _arg_problem(spec, k, v):

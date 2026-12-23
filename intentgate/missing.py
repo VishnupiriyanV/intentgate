@@ -9,6 +9,7 @@ Grounding:
   text fields:   a content word of the value appears in the utterance, ignoring filler words
                  and words that only name the tool itself ("find a file" -> query "file").
 """
+import datetime
 import re
 
 NUMBER_WORDS = set(("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
@@ -199,6 +200,17 @@ def tool_words(tool_schema):
     return set(_words(f["name"].replace("_", " ") + " " + f.get("description", "")))
 
 
+def _field_label(name, spec):
+    """what to call a field in a question: the start of its description when that is a short noun phrase
+    ("symb": "The stock symbol representing the..." -> "stock symbol"), else the name in words"""
+    first = re.split(r"[.,;:()\n]|(?<!-)\b(?:e\.g|that|which|who|whose|where|when|representing|for|to|in|used|from|by|with|at|on|as|"
+                     r"is|are|must|should|you|being)\b", str(spec.get("description", "")), maxsplit=1)[0]
+    m = re.fullmatch(r"\s*(?:the|an?)\s+([\w'/ -]+?)\s*", first, re.I)
+    if m and len(m.group(1).split()) <= 4:
+        return m.group(1)
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).replace("_", " ").replace("-", " ").strip()
+
+
 def derive_ask_for(tools):
     """must-say fields when the integrator gives none: required text/number fields with no enum and no default."""
     out = {}
@@ -211,7 +223,7 @@ def derive_ask_for(tools):
             # a default or option list written only in the description is NOT trusted: tried 2026-12-21, on dev
             # it removed 9-10 correct asks per model (When2Call puts example values there: "Defaults to 'kimkardashian'")
             if spec.get("type") in ("string", "number", "integer") and "enum" not in spec and "default" not in spec:
-                fields[p] = f"What {p.replace('_', ' ')} should I use?"
+                fields[p] = f"What {_field_label(p, spec)} should I use?"
         if fields:
             out[f["name"]] = fields
     return out
@@ -266,7 +278,30 @@ def _default_requested(arg, spec, value, utterance):
     return str(value).lower() in (str(spec.get("description", "")) + " " + str(spec.get("default", ""))).lower()
 
 
-def missing_fields(tool_schema, args, utterance, ask_for):
+WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
+
+
+def _relative_date(value, utterance, today):
+    """the value is the date the user named relative to today: "tomorrow", "on friday". Only when the model
+    was told the date (today is set); otherwise it made the date up."""
+    if not today:
+        return False
+    day = datetime.date.today() if today is True else today
+    text, days = utterance.lower(), set()
+    for word, n in (("today", 0), ("tonight", 0), ("tomorrow", 1), ("yesterday", -1)):
+        if re.search(rf"\b{word}\b", text):
+            days.add(n)
+    if "day after tomorrow" in text:
+        days = {2}
+    for i, w in enumerate(WEEKDAYS):
+        if re.search(rf"\b{w}\b", text):
+            ahead = (i - day.weekday()) % 7
+            days.update({ahead, ahead + 7, ahead - 7})
+    said = {day + datetime.timedelta(n) for n in days}
+    return any(d.strftime(f) in str(value) for d in said for f in ("%Y-%m-%d", "%d/%m/%Y", "%m/%d/%Y", "%Y%m%d"))
+
+
+def missing_fields(tool_schema, args, utterance, ask_for, today=None):
     """Every must-say field that is empty or holds a value the user never said, in ask_for order."""
     name = tool_schema["function"]["name"]
     props = tool_schema["function"].get("parameters", {}).get("properties", {})
@@ -282,7 +317,7 @@ def missing_fields(tool_schema, args, utterance, ask_for):
         dateish = DATE_TIME.search(str(value)) or DATE_FIELD.search(arg)
         said = utterance if dateish else DATE_TIME.sub(" ", utterance)
         if not (grounded(value, said, tw) or derivable(arg, spec, utterance)
-                or _default_requested(arg, spec, value, utterance)):
+                or _default_requested(arg, spec, value, utterance) or _relative_date(value, utterance, today)):
             out.append(arg)
     return out
 

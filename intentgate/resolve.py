@@ -66,9 +66,9 @@ def resolve(chosen, ctx, group, scopes):
     return "ask", "Do you mean " + " or ".join(labels) + "?"
 
 
-def refill_args(model, utterance, tool_schema, system):
+def refill_args(model, utterance, tool_schema, system, history=()):
     """Re-ask the model with only the target tool so its arguments fit that tool."""
-    r = ollama.chat(model, [{"role": "system", "content": system},
+    r = ollama.chat(model, [{"role": "system", "content": system}, *history,
                             {"role": "user", "content": utterance}], [tool_schema])
     name, args = ollama.first_tool_call(r)
     return args if name == tool_schema["function"]["name"] else {}
