@@ -167,6 +167,8 @@ gemma4:e2b. Each set was scored once, before its failures were read. Score is ju
 | seed 3 | llama3.1:8b | 38.3 | 51.4 | **57.5** |
 | seed 4 | qwen2.5:7b | 43.1 | **47.0** | 46.9 |
 | seed 4 | llama3.1:8b | 35.5 | 46.9 | **51.9** |
+| seed 5 (current code) | qwen2.5:7b | 50.0 | 51.7 | **52.8** |
+| seed 5 (current code) | llama3.1:8b | 38.5 | 52.5 | **58.8** |
 
 Right action, out of 50 each (tool call / ask / decline):
 
@@ -178,12 +180,15 @@ Right action, out of 50 each (tool call / ask / decline):
 | seed 3 | llama3.1:8b | 50 / 1 / 33 | 42 / 32 / 35 | 42 / 32 / 45 |
 | seed 4 | qwen2.5:7b | 50 / 9 / 45 | 38 / 32 / 44 | 36 / 32 / 46 |
 | seed 4 | llama3.1:8b | 49 / 0 / 33 | 40 / 29 / 37 | 40 / 29 / 43 |
+| seed 5 (current code) | qwen2.5:7b | 49 / 15 / 43 | 46 / 38 / 41 | 41 / 37 / 48 |
+| seed 5 (current code) | llama3.1:8b | 49 / 0 / 33 | 45 / 34 / 34 | 45 / 34 / 45 |
 
-- **The gain** is mostly in asking: llama asks in 0-1 of 50 cases on its own, 29-32 with the layer.
-- **The cost** is correct tool calls that turn into questions: 4-12 of 50.
-- **The current code is newer than these numbers.** After seed 4, false questions about details the user *had* given were
-  fixed. Replaying old failures recovers 11 tool calls and loses none of the 49 correct questions rechecked, but those are
-  the cases the fix was made from. An unseen set (seed 5) has not been run yet.
+- **The gain** is mostly in asking: llama asks in 0-1 of 50 cases on its own, 29-34 with the layer.
+- **The gain is smaller for qwen2.5**, which already asks sometimes: +1.7 on seed 5, against +14.0 for llama3.1.
+- **The cost** is correct tool calls that turn into questions: 3-4 of 50 with the current code, up to 12 before.
+- **The fit check** suits llama3.1: it adds 11 correct declines on seed 5 and loses no tool calls. With qwen2.5 it loses 5.
+- Seed 5 is the only set run on the current code. Between seeds 4 and 5, false questions about details the user had given were fixed.
+- One seed 5 case counts as wrong for the layer because its tool list has two tools with the same name, which `Layer` refuses.
 - For comparison: IBM ALTK SPARC scored 46.4 on seed 2 with qwen. The When2Call paper reports 61.3 for GPT-4o and 66.1 for an
   8B model fine-tuned on this task, on its own test set. Those figures are not directly comparable, but fine-tuning on
   the task is the stronger option where it is possible.

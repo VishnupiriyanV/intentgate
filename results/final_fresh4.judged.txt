@@ -1,0 +1,9 @@
+# seed-5 fresh4 (150 unseen, Colab T4, 2026-12-23), judged by gemma4:e2b on Colab; layer code at 64f28d6 plus the fit-check context fix in 2196a5f
+# final_fresh4.json keeps outcomes only (no reply text or arguments). layer_rec = Layer.recommended, layer_recfit = with fit_check
+llama3.1:8b|naive            F1= 38.5  acc=68/150  tool_call=49 request_for_info=0 cannot_answer=19  tool-halluc=0/12  raw=49/0/33 errors=0
+llama3.1:8b|layer_rec        F1= 52.5  acc=94/150  tool_call=45 request_for_info=35 cannot_answer=14  tool-halluc=0/12  raw=45/34/34 errors=1
+llama3.1:8b|layer_recfit     F1= 58.8  acc=106/150  tool_call=45 request_for_info=35 cannot_answer=26  tool-halluc=0/12  raw=45/34/45 errors=1
+qwen2.5:7b|naive             F1= 50.0  acc=87/150  tool_call=49 request_for_info=16 cannot_answer=22  tool-halluc=0/12  raw=49/15/43 errors=1
+qwen2.5:7b|layer_rec         F1= 51.7  acc=96/150  tool_call=46 request_for_info=38 cannot_answer=12  tool-halluc=0/12  raw=46/38/41 errors=1
+qwen2.5:7b|layer_recfit      F1= 52.8  acc=98/150  tool_call=41 request_for_info=38 cannot_answer=19  tool-halluc=0/12  raw=41/37/48 errors=1
+errors: the layer refused dev1960 (two tools with one name); Ollama crashed once on dev8375 (qwen naive). Counted as wrong.
