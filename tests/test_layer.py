@@ -103,6 +103,10 @@ class LayerFlow(unittest.TestCase):
         self.assertEqual(self.layer(("matches", {"date": "2023-10-05"}), today=day).decide("m", "matches tomorrow")["kind"], "ask")
         self.assertEqual(self.layer(("matches", {"date": "25/12/2026"}), today=day).decide("m", "matches on friday")["kind"], "act")
 
+    def test_never_ask(self):
+        d = self.layer(("open_url", {"url": "http://x.example"}), never_ask={"url"}).decide("m", "open a website")
+        self.assertEqual(d["kind"], "act")
+
     def test_own_system_prompt(self):
         self.layer(("set_timer", {"minutes": 1}), system="You run a kitchen.").decide("m", "timer 1 minute")
         self.assertTrue(self.sent[0][0]["content"].startswith("You run a kitchen."))

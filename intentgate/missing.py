@@ -275,7 +275,13 @@ def _default_requested(arg, spec, value, utterance):
     last = _words(arg)[-1:] or [""]
     if not re.search(rf"\bdefault\s+(?:\w+\s+)?(?:{re.escape(last[0])}|settings|values|options|parameters)\b", utterance.lower()):
         return False
-    return str(value).lower() in (str(spec.get("description", "")) + " " + str(spec.get("default", ""))).lower()
+    return "default" in str(value).lower() or str(value).lower() in (str(spec.get("description", "")) + " " + str(spec.get("default", ""))).lower()
+
+
+def _alternatives(spec):
+    """fields that can stand in for this one: "Alternatively, use `lat` and `lon` parameters." -> [lat, lon]"""
+    m = re.search(r"\balternatively,?\s+(?:use|provide|specify)\s+(.*?)(?:\bparam|\.|$)", str(spec.get("description", "")), re.I)
+    return re.findall(r"`(\w+)`", m.group(1)) if m else []
 
 
 WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
@@ -319,7 +325,8 @@ def missing_fields(tool_schema, args, utterance, ask_for, today=None):
         if not (grounded(value, said, tw) or derivable(arg, spec, utterance)
                 or _default_requested(arg, spec, value, utterance) or _relative_date(value, utterance, today)):
             out.append(arg)
-    return out
+    given = {a for a, v in args.items() if v not in ("", None, [])} - set(out)
+    return [a for a in out if not (_alternatives(props.get(a, {})) and set(_alternatives(props[a])) <= given)]
 
 
 def missing_question(tool_schema, args, utterance, ask_for):

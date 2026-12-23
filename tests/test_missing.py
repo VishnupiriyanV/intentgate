@@ -149,6 +149,12 @@ class SaidInAnotherForm(unittest.TestCase):
         self.assertFalse(grounded("5000", "cafes within a radius of 3km"))
         self.assertFalse(grounded(1000, "cafes near me"))
 
+    def test_either_or_fields(self):
+        props = {"place_id": "The place. Alternatively, use `lat` and `lon` parameters.", "lat": "Latitude.", "lon": "Longitude."}
+        args = {"place_id": "None", "lat": "-33.86", "lon": "151.2"}
+        self.assertEqual(self.missing(props, args, "the forecast for Sydney"), [])
+        self.assertEqual(self.missing(props, args, "the forecast please"), ["place_id", "lat", "lon"])
+
     def test_default_on_request(self):
         props = {"model": "The model, options: 'Darwin', 'Lamarck', default is 'Darwin'."}
         self.assertEqual(self.missing(props, {"model": "Darwin"}, "over 15 years. Use the default model."), [])

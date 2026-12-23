@@ -43,12 +43,15 @@ class Layer:
         self.neighbors = confusables.neighbors(confusables.pairs(tools, threshold, namespace=namespace)) if use_resolve else {}
 
     @classmethod
-    def recommended(cls, tools, fit_check=False, **overrides):
+    def recommended(cls, tools, fit_check=False, never_ask=(), **overrides):
         """The settings to start with: checks on, must-say fields derived from the schemas, defaults retry,
         tool-aware chat gate, today's date in the prompt. The benchmarks call this layer_rec; layer_tg is the
-        same without the date. Tools in any common format."""
+        same without the date. Tools in any common format.
+        never_ask: field names the user should not be bothered with ({"lang", "page"}); the model's value is used."""
         tools = normalize_all(tools)
-        kw = dict(use_checks=True, ask_for=missing.derive_ask_for(tools), defaults_retry=True,
+        ask_for = {t: {f: q for f, q in fields.items() if f not in never_ask}
+                   for t, fields in missing.derive_ask_for(tools).items()}
+        kw = dict(use_checks=True, ask_for=ask_for, defaults_retry=True,
                   tool_aware_gate=True, fit_check=fit_check, today=True)
         kw.update(overrides)
         return cls(tools, **kw)

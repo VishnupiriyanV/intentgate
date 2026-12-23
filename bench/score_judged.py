@@ -1,7 +1,7 @@
 """Score When2Call results the way the paper does: tool calls by structure, text replies by an LLM judge
 (bench/judge.py), then 4-class macro F1 (the paper's "direct answer" class is never correct, so its F1 is 0).
 
-usage: python bench/score_judged.py RESULTS.json [ROWS: test|dev|holdout|fresh|fresh2|fresh3]
+usage: python bench/score_judged.py RESULTS.json [ROWS: test|dev|holdout|fresh|fresh2|fresh3|fresh4]
 Judged labels are cached next to the results (RESULTS.judged.json) so re-scoring costs nothing.
 Rows saved before 2026-12-10 have no reply text and are skipped with a note.
 """
@@ -36,7 +36,7 @@ def main():
     path = sys.argv[1]
     split = sys.argv[2] if len(sys.argv) > 2 else "test"
     rows = {r["uuid"]: r for r in (w.load_dev() if split == "dev" else w.load_holdout() if split == "holdout"
-                                   else w.load_fresh() if split == "fresh" else w.load_fresh3() if split == "fresh3" else w.load_fresh2() if split == "fresh2"
+                                   else w.load_fresh() if split == "fresh" else w.load_fresh3() if split == "fresh3" else w.load_fresh4() if split == "fresh4" else w.load_fresh2() if split == "fresh2"
                                    else w.load())}
     results = json.load(open(path))
     cache_path = path.replace(".json", ".judged.json")

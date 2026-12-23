@@ -28,6 +28,8 @@ sys.path[:0] = [HERE, ROOT]
 from intentgate import ollama  # noqa: E402
 from intentgate.layer import ACT_SYSTEM, Layer  # noqa: E402
 
+ollama.DEFAULT_CTX = int(os.environ.get("NUM_CTX", ollama.DEFAULT_CTX))  # 4096 keeps a 7B model on a 6 GB GPU
+
 DATA = os.path.join(ROOT, "external", "when2call", "when2call_test_llm_judge.jsonl")
 # dev set for tuning: 150 cases (50 per answer type) sampled with a fixed seed from the train split
 # (train/when2call_train_pref.jsonl). The test set above was spent on 2026-12-10, when its failures
@@ -158,6 +160,19 @@ def load_fresh3():
     return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
 
 
+def load_fresh4():
+    """150 more train-split cases (50 per type, seed 5), disjoint from the five sets above. Drawn 2026-12-23
+    after fresh3's failures were read and fixed. Scored once, with naive, layer_rec and layer_recfit."""
+    import random
+    taken = {r["uuid"] for f in (load_dev, load_holdout, load_fresh, load_fresh2, load_fresh3) for r in f()}
+    pool = {}
+    for r in _dev_pool():
+        if r["uuid"] not in taken:
+            pool.setdefault(r["correct_answer"], []).append(r)
+    rng = random.Random(5)
+    return [r for k in ("tool_call", "request_for_info", "cannot_answer") for r in rng.sample(pool[k], DEV_PER_TYPE)]
+
+
 def _dev_pool():
     for i, line in enumerate(open(DEV)):
         x = json.loads(line)
@@ -223,6 +238,8 @@ def run_policy(policy, model, row):
         layer = Layer(tools, use_checks=True, ask_for=derived_ask_for(tools), defaults_retry=True, tool_aware_gate=True,
                       fit_check=True)
         return {"decision": layer.decide(model, q, {})}
+    if policy in ("layer_rec", "layer_recfit"):  # exactly what the package ships (2026-12-23)
+        return {"decision": Layer.recommended(tools, fit_check=policy == "layer_recfit").decide(model, q, {})}
     if policy == "sparc":
         import sparc_policy
         return sparc_policy.sparc(model, q, {}, tools, ACT_SYSTEM)
@@ -231,9 +248,10 @@ def run_policy(policy, model, row):
 
 def main():
     models, policies, out = sys.argv[1].split(","), sys.argv[2].split(","), sys.argv[3]
-    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50", "fresh", "fresh2", "fresh3") else None
+    limit = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] not in ("dev", "holdout", "holdout50", "fresh", "fresh2", "fresh3", "fresh4") else None
     rows = (load_dev() if "dev" in sys.argv[4:] else load_holdout() if "holdout" in sys.argv[4:]
             else load_holdout()[::3] if "holdout50" in sys.argv[4:] else load_fresh3() if "fresh3" in sys.argv[4:]
+            else load_fresh4() if "fresh4" in sys.argv[4:]
             else load_fresh2() if "fresh2" in sys.argv[4:]
             else load_fresh() if "fresh" in sys.argv[4:]
             else load()[:limit])
@@ -248,13 +266,17 @@ def main():
                     continue
                 t0 = time.time()
                 try:
-                    kind, tool, via, text = outcome(run_policy(p, m, r), with_text=True)
+                    resp = run_policy(p, m, r)
+                    kind, tool, via, text = outcome(resp, with_text=True)
+                    args = resp["decision"].get("args") if "decision" in resp else ollama.first_tool_call(resp)[1]
+                    asked = resp["decision"].get("missing") if "decision" in resp else None
                     err = ""
                 except Exception as e:  # a crash counts as wrong, and is reported
-                    kind, tool, via, text, err = "error", None, "", "", str(e)[:200]
+                    kind, tool, via, text, err, args, asked = "error", None, "", "", str(e)[:200], None, None
                 streak = streak + 1 if err else 0
                 ok = correct(r, kind, tool)
-                res.append(dict(uuid=r["uuid"], want=r["correct_answer"], kind=kind, tool=tool, via=via, text=text[:400], target=r["target"],
+                res.append(dict(uuid=r["uuid"], want=r["correct_answer"], kind=kind, tool=tool, via=via, text=text[:400], args=args, asked=asked,
+                                target=r["target"],
                                 ok=ok, err=err, lat=round(time.time() - t0, 2)))
                 print(f"{m:12} {p:6} {'OK ' if ok else 'BAD'} want={r['correct_answer']:17} got={kind}:{tool} {err[:60]}",
                       flush=True)

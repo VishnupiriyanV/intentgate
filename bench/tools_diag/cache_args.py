@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path[:0] = [os.path.join(ROOT, "bench"), ROOT]
 import when2call as w  # noqa: E402
 from intentgate import ollama  # noqa: E402
+ollama.DEFAULT_CTX = int(os.environ.get("NUM_CTX", ollama.DEFAULT_CTX))  # smaller fits a 7B model on a 6 GB GPU
 from intentgate.layer import ACT_SYSTEM  # noqa: E402
 
 cases, out = json.load(open(sys.argv[1])), sys.argv[2]
