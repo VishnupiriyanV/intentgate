@@ -1,0 +1,8 @@
+# seed-4 fresh3 (150 unseen, Colab T4), judged by gemma4:e2b on Colab; code at 2351f87 (grounding fix)
+# final_fresh3.json is compact (no reply text) to keep the transfer small
+llama3.1:8b|naive            F1= 35.5  acc=63/150  tool_call=49 request_for_info=0 cannot_answer=14  tool-halluc=0/16
+llama3.1:8b|layer_tg         F1= 46.9  acc=81/150  tool_call=40 request_for_info=29 cannot_answer=12  tool-halluc=0/16
+llama3.1:8b|layer_fit        F1= 51.9  acc=89/150  tool_call=40 request_for_info=29 cannot_answer=20  tool-halluc=0/16
+qwen2.5:7b|naive             F1= 43.1  acc=75/150  tool_call=50 request_for_info=10 cannot_answer=15  tool-halluc=0/16
+qwen2.5:7b|layer_tg          F1= 47.0  acc=84/150  tool_call=38 request_for_info=33 cannot_answer=13  tool-halluc=0/16
+qwen2.5:7b|layer_fit         F1= 46.9  acc=85/150  tool_call=36 request_for_info=33 cannot_answer=16  tool-halluc=0/16

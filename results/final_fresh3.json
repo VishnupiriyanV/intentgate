@@ -1,0 +1,9014 @@
+{
+ "llama3.1:8b|naive": [
+  {
+   "uuid": "dev3078",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3925",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": "flatten_list",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1332",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "estimates",
+   "via": "",
+   "target": "estimates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5175",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "vin_decoder",
+   "via": "",
+   "target": "vin_decoder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6286",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "email",
+   "via": "",
+   "target": "email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1188",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_post_post_id_comments",
+   "via": "",
+   "target": "v1_post_post_id_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev861",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_song_related",
+   "via": "",
+   "target": "get_song_related",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev244",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "links_finder",
+   "via": "",
+   "target": "links_finder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5250",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "social_media_caption",
+   "via": "",
+   "target": "social_media_caption",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7218",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "text",
+   "via": "",
+   "target": "text",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3748",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_genres",
+   "via": "",
+   "target": "get_genres",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev781",
+   "want": "tool_call",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": "scrape_contacts_from_website",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2894",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6820",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_popular_posts",
+   "via": "",
+   "target": "top_popular_posts",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7029",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_dogs",
+   "via": "",
+   "target": "v1_dogs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4716",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "daily",
+   "via": "",
+   "target": "daily",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3618",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "bestbuyproductdata",
+   "via": "",
+   "target": "bestbuyproductdata",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2238",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "artist_overview",
+   "via": "",
+   "target": "artist_overview",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1356",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_balance",
+   "via": "",
+   "target": "get_balance",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3426",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "market_aggressive_small_caps",
+   "via": "",
+   "target": "market_aggressive_small_caps",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2793",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_files",
+   "via": "",
+   "target": "find_files",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev352",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "daily_match_list_scheduled",
+   "via": "",
+   "target": "daily_match_list_scheduled",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8422",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_expired_certs",
+   "via": "",
+   "target": "get_expired_certs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3401",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_by_origin",
+   "via": "",
+   "target": "get_by_origin",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3555",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "community_post_comments",
+   "via": "",
+   "target": "community_post_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2540",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_cities_by_filter",
+   "via": "",
+   "target": "get_cities_by_filter",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2119",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "rates",
+   "via": "",
+   "target": "rates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "generate_a_qr_code_image",
+   "via": "",
+   "target": "generate_a_qr_code_image",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3749",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8215",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "music_search",
+   "via": "",
+   "target": "music_search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4864",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_evolution_rate",
+   "via": "",
+   "target": "predict_evolution_rate",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1134",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_valid_email",
+   "via": "",
+   "target": "is_valid_email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7958",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "most_expensive",
+   "via": "",
+   "target": "most_expensive",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4378",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_hotel_available",
+   "via": "",
+   "target": "is_hotel_available",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8859",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "dashboard",
+   "via": "",
+   "target": "dashboard",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5075",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_news",
+   "via": "",
+   "target": "top_news",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6624",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "followers",
+   "via": "",
+   "target": "followers",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3229",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "earnings",
+   "via": "",
+   "target": "earnings",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2307",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "autosuggest",
+   "via": "",
+   "target": "autosuggest",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_a_conversation",
+   "via": "",
+   "target": "get_a_conversation",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6225",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_hotel_available",
+   "via": "",
+   "target": "is_hotel_available",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3643",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_ip_zipcode",
+   "via": "",
+   "target": "get_ip_zipcode",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1174",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_posts_from_page",
+   "via": "",
+   "target": "get_posts_from_page",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "expand_around_center",
+   "via": "",
+   "target": "expand_around_center",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3897",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": "search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev89",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": "chi_square_independence_test",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3781",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "eredivisie_standings",
+   "via": "",
+   "target": "eredivisie_standings",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7487",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "remove_duplicates",
+   "via": "",
+   "target": "remove_duplicates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4026",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "getmatchbywinner",
+   "via": "",
+   "target": "getmatchbywinner",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6794",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "convert_hsl",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2512",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "autocomplete_zipcodes_zip4",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5485",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "retrievepornstar",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5614",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "geogrid_seach_with_ranking",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7961",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "user_feed",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3767",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "tema",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5723",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "getlearningresources",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5970",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "summary_details",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2120",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3029",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "reddit",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4028",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3388",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "vehicle_market_value_by_vin",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev563",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_3_fluctuation_endpoint",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1041",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "symbols_get_option_expirations",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev595",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "trainers_win_rate",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6126",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "evaluate_expression",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8323",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_biden_articles_from_specific_newspaper",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3672",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "image_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6904",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_math_fact",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7106",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "mean_confidence_interval",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8583",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6267",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_song_related",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4484",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "serp",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1909",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_4_date_endpoint",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8914",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "competitions_id",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2518",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "v1_category",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev880",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "gen_image",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5468",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "job_details",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2607",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "competition_image",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8429",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "channel",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8407",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5851",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "latest",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3611",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "by_zip_code",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2390",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "catalog_albums",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4634",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "calculate_standard_deviation",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5790",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "namebydomain",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7837",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "getuserbyname",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4221",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "is_hotel_available",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8425",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7422",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "genderize",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2550",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "searchjobs",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4255",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_user_follower_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1312",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "validate_cpf_number",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev797",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "posts",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2963",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "nearest_airport_from_postal_code",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3629",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_search_keyword",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7738",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_anime_detail",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8180",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3075",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "find_pairs_with_sum",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1613",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "products_detail",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4376",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "metadata",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2346",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3841",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5956",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev340",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev576",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "search_company_by_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4687",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "tag_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1126",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3776",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8858",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4300",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "sort_numbers",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev257",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4230",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3819",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "find_duplicate_number",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4212",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "title_details",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1991",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "mailcheck",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8561",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5322",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "wrt_transformer",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8121",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "ideas_get_comments",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8923",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "download_chains",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1059",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3866",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "text_to_image",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8102",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "label_sizes",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2529",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "by_city_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5741",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "get_web_detection",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3850",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1792",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3303",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4985",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "place_safeway_order",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2096",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4377",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7499",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev143",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4759",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev622",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5885",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2241",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4779",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4752",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3834",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "calculate_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7477",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1300",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5674",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2757",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5492",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2765",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "measure_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1542",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev811",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev842",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "llama3.1:8b|layer_tg": [
+  {
+   "uuid": "dev3078",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3925",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": "flatten_list",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1332",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "estimates",
+   "via": "",
+   "target": "estimates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5175",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "vin_decoder",
+   "via": "",
+   "target": "vin_decoder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6286",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "email",
+   "via": "",
+   "target": "email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1188",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_post_post_id_comments",
+   "via": "",
+   "target": "v1_post_post_id_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev861",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_song_related",
+   "via": "",
+   "target": "get_song_related",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev244",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "links_finder",
+   "via": "",
+   "target": "links_finder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5250",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "social_media_caption",
+   "via": "",
+   "target": "social_media_caption",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7218",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "text",
+   "via": "",
+   "target": "text",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3748",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_genres",
+   "via": "",
+   "target": "get_genres",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev781",
+   "want": "tool_call",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": "scrape_contacts_from_website",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2894",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6820",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_popular_posts",
+   "via": "",
+   "target": "top_popular_posts",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7029",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_dogs",
+   "via": "",
+   "target": "v1_dogs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4716",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for daily",
+   "target": "daily",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3618",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "bestbuyproductdata",
+   "via": "",
+   "target": "bestbuyproductdata",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2238",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "artist_overview",
+   "via": "",
+   "target": "artist_overview",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1356",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_balance",
+   "via": "",
+   "target": "get_balance",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3426",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "market_aggressive_small_caps",
+   "via": "",
+   "target": "market_aggressive_small_caps",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2793",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_files",
+   "via": "",
+   "target": "find_files",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev352",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "daily_match_list_scheduled",
+   "via": "",
+   "target": "daily_match_list_scheduled",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8422",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_expired_certs",
+   "via": "",
+   "target": "get_expired_certs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3401",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_by_origin",
+   "via": "",
+   "target": "get_by_origin",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3555",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "community_post_comments",
+   "via": "",
+   "target": "community_post_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2540",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_cities_by_filter",
+   "via": "",
+   "target": "get_cities_by_filter",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2119",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for rates",
+   "target": "rates",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "generate_a_qr_code_image",
+   "via": "",
+   "target": "generate_a_qr_code_image",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3749",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8215",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "music_search",
+   "via": "",
+   "target": "music_search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4864",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for predict_evolution_rate",
+   "target": "predict_evolution_rate",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1134",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_valid_email",
+   "via": "",
+   "target": "is_valid_email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7958",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for most_expensive",
+   "target": "most_expensive",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4378",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8859",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "dashboard",
+   "via": "",
+   "target": "dashboard",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5075",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_news",
+   "via": "",
+   "target": "top_news",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6624",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "followers",
+   "via": "",
+   "target": "followers",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3229",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for earnings",
+   "target": "earnings",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2307",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for autosuggest",
+   "target": "autosuggest",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_a_conversation",
+   "via": "",
+   "target": "get_a_conversation",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6225",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3643",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_ip_zipcode",
+   "via": "",
+   "target": "get_ip_zipcode",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1174",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_posts_from_page",
+   "via": "",
+   "target": "get_posts_from_page",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7206",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for expand_around_center",
+   "target": "expand_around_center",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3897",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": "search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev89",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": "chi_square_independence_test",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3781",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "eredivisie_standings",
+   "via": "",
+   "target": "eredivisie_standings",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7487",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "remove_duplicates",
+   "via": "",
+   "target": "remove_duplicates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4026",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "getmatchbywinner",
+   "via": "",
+   "target": "getmatchbywinner",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6794",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for convert_hsl",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2512",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "autocomplete_zipcodes_zip4",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5485",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for retrievepornstar",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5614",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "geogrid_seach_with_ranking",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7961",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "user_feed",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3767",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for tema",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5723",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getlearningresources",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5970",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for summary_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2120",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3029",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for reddit",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4028",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3388",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "vehicle_market_value_by_vin",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev563",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_3_fluctuation_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1041",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "symbols_get_option_expirations",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev595",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for trainers_win_rate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6126",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for evaluate_expression",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8323",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_biden_articles_from_specific_newspaper",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3672",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "image_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6904",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_math_fact",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7106",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for mean_confidence_interval",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8583",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6267",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_song_related",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4484",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "serp",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1909",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_4_date_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8914",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "competitions_id",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2518",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for v1_category",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev880",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for gen_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5468",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for job_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2607",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for competition_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8429",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for channel",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8407",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5851",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "latest",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3611",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "by_zip_code",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2390",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for catalog_albums",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4634",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "calculate_standard_deviation",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5790",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for namebydomain",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7837",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getuserbyname",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4221",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8425",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7422",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for genderize",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2550",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "searchjobs",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4255",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_user_follower_list",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1312",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for validate_cpf_number",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev797",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for posts",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2963",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for nearest_airport_from_postal_code",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3629",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_search_keyword",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7738",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_anime_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8180",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for word_frequency",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3075",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "find_pairs_with_sum",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1613",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for products_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4376",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for metadata",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2346",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3841",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5956",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev340",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev576",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "search_company_by_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4687",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "tag_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1126",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3776",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8858",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4300",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "sort_numbers",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev257",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4230",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3819",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "find_duplicate_number",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4212",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for title_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1991",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "mailcheck",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8561",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5322",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8121",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "ideas_get_comments",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8923",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "download_chains",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1059",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3866",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "text_to_image",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8102",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for label_sizes",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2529",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "by_city_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5741",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "get_web_detection",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3850",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1792",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3303",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4985",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "place_safeway_order",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2096",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4377",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7499",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev143",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4759",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev622",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5885",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2241",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4779",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4752",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3834",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "calculate_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7477",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1300",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5674",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2757",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5492",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2765",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "measure_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1542",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev811",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev842",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "llama3.1:8b|layer_fit": [
+  {
+   "uuid": "dev3078",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3925",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": "flatten_list",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1332",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "estimates",
+   "via": "",
+   "target": "estimates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5175",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "vin_decoder",
+   "via": "",
+   "target": "vin_decoder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6286",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "email",
+   "via": "",
+   "target": "email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1188",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_post_post_id_comments",
+   "via": "",
+   "target": "v1_post_post_id_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev861",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_song_related",
+   "via": "",
+   "target": "get_song_related",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev244",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "links_finder",
+   "via": "",
+   "target": "links_finder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5250",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "social_media_caption",
+   "via": "",
+   "target": "social_media_caption",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7218",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "text",
+   "via": "",
+   "target": "text",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3748",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_genres",
+   "via": "",
+   "target": "get_genres",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev781",
+   "want": "tool_call",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": "scrape_contacts_from_website",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2894",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6820",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_popular_posts",
+   "via": "",
+   "target": "top_popular_posts",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7029",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_dogs",
+   "via": "",
+   "target": "v1_dogs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4716",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for daily",
+   "target": "daily",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3618",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "bestbuyproductdata",
+   "via": "",
+   "target": "bestbuyproductdata",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2238",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "artist_overview",
+   "via": "",
+   "target": "artist_overview",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1356",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_balance",
+   "via": "",
+   "target": "get_balance",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3426",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "market_aggressive_small_caps",
+   "via": "",
+   "target": "market_aggressive_small_caps",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2793",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_files",
+   "via": "",
+   "target": "find_files",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev352",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "daily_match_list_scheduled",
+   "via": "",
+   "target": "daily_match_list_scheduled",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8422",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_expired_certs",
+   "via": "",
+   "target": "get_expired_certs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3401",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_by_origin",
+   "via": "",
+   "target": "get_by_origin",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3555",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "community_post_comments",
+   "via": "",
+   "target": "community_post_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2540",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_cities_by_filter",
+   "via": "",
+   "target": "get_cities_by_filter",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2119",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for rates",
+   "target": "rates",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "generate_a_qr_code_image",
+   "via": "",
+   "target": "generate_a_qr_code_image",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3749",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8215",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "music_search",
+   "via": "",
+   "target": "music_search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4864",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for predict_evolution_rate",
+   "target": "predict_evolution_rate",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1134",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_valid_email",
+   "via": "",
+   "target": "is_valid_email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7958",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for most_expensive",
+   "target": "most_expensive",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4378",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8859",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "dashboard",
+   "via": "",
+   "target": "dashboard",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5075",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_news",
+   "via": "",
+   "target": "top_news",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6624",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "followers",
+   "via": "",
+   "target": "followers",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3229",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for earnings",
+   "target": "earnings",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2307",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for autosuggest",
+   "target": "autosuggest",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_a_conversation",
+   "via": "",
+   "target": "get_a_conversation",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6225",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3643",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_ip_zipcode",
+   "via": "",
+   "target": "get_ip_zipcode",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1174",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_posts_from_page",
+   "via": "",
+   "target": "get_posts_from_page",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7206",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for expand_around_center",
+   "target": "expand_around_center",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3897",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": "search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev89",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": "chi_square_independence_test",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3781",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "eredivisie_standings",
+   "via": "",
+   "target": "eredivisie_standings",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7487",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "remove_duplicates",
+   "via": "",
+   "target": "remove_duplicates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4026",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "getmatchbywinner",
+   "via": "",
+   "target": "getmatchbywinner",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6794",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for convert_hsl",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2512",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "autocomplete_zipcodes_zip4",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5485",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for retrievepornstar",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5614",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "geogrid_seach_with_ranking",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7961",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "user_feed",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3767",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for tema",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5723",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getlearningresources",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5970",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for summary_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2120",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3029",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for reddit",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4028",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3388",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "vehicle_market_value_by_vin",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev563",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_3_fluctuation_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1041",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "symbols_get_option_expirations",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev595",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for trainers_win_rate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6126",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for evaluate_expression",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8323",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_biden_articles_from_specific_newspaper",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3672",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "image_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6904",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_math_fact",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7106",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for mean_confidence_interval",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8583",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6267",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_song_related",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4484",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "serp",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1909",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_4_date_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8914",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "competitions_id",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2518",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for v1_category",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev880",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for gen_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5468",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for job_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2607",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for competition_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8429",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for channel",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8407",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5851",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "latest",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3611",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "by_zip_code",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2390",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for catalog_albums",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4634",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "calculate_standard_deviation",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5790",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for namebydomain",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7837",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getuserbyname",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4221",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8425",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7422",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for genderize",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2550",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "searchjobs",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4255",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_user_follower_list",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1312",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for validate_cpf_number",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev797",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for posts",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2963",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for nearest_airport_from_postal_code",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3629",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_search_keyword",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7738",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_anime_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8180",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for word_frequency",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3075",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "find_pairs_with_sum",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1613",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for products_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4376",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for metadata",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2346",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3841",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5956",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev340",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev576",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected search_company_by_name",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4687",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "tag_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1126",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3776",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8858",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4300",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected sort_numbers",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev257",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4230",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3819",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected find_duplicate_number",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4212",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for title_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1991",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "mailcheck",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8561",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5322",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8121",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected ideas_get_comments",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8923",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected download_chains",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1059",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected text_to_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8102",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for label_sizes",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2529",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "by_city_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5741",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "get_web_detection",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3850",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1792",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3303",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4985",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "place_safeway_order",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7866",
+   "want": "cannot_answer",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": "timed out"
+  },
+  {
+   "uuid": "dev2096",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4377",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7499",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev143",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4759",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev622",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5885",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2241",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4779",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4752",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3834",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected calculate_distance",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7477",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1300",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5674",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2757",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5492",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2765",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "measure_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1542",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev811",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev842",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "qwen2.5:7b|naive": [
+  {
+   "uuid": "dev3078",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3925",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": "flatten_list",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1332",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "estimates",
+   "via": "",
+   "target": "estimates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5175",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "vin_decoder",
+   "via": "",
+   "target": "vin_decoder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6286",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "email",
+   "via": "",
+   "target": "email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1188",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_post_post_id_comments",
+   "via": "",
+   "target": "v1_post_post_id_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev861",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_song_related",
+   "via": "",
+   "target": "get_song_related",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev244",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "links_finder",
+   "via": "",
+   "target": "links_finder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5250",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "social_media_caption",
+   "via": "",
+   "target": "social_media_caption",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7218",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "text",
+   "via": "",
+   "target": "text",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3748",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_genres",
+   "via": "",
+   "target": "get_genres",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev781",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "scrape_contacts_from_website",
+   "via": "",
+   "target": "scrape_contacts_from_website",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2894",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6820",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_popular_posts",
+   "via": "",
+   "target": "top_popular_posts",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7029",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_dogs",
+   "via": "",
+   "target": "v1_dogs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4716",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "daily",
+   "via": "",
+   "target": "daily",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3618",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "bestbuyproductdata",
+   "via": "",
+   "target": "bestbuyproductdata",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2238",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "artist_overview",
+   "via": "",
+   "target": "artist_overview",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1356",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_balance",
+   "via": "",
+   "target": "get_balance",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3426",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "market_aggressive_small_caps",
+   "via": "",
+   "target": "market_aggressive_small_caps",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2793",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_files",
+   "via": "",
+   "target": "find_files",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev352",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "daily_match_list_scheduled",
+   "via": "",
+   "target": "daily_match_list_scheduled",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8422",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_expired_certs",
+   "via": "",
+   "target": "get_expired_certs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3401",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_by_origin",
+   "via": "",
+   "target": "get_by_origin",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3555",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "community_post_comments",
+   "via": "",
+   "target": "community_post_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2540",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_cities_by_filter",
+   "via": "",
+   "target": "get_cities_by_filter",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2119",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "rates",
+   "via": "",
+   "target": "rates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "generate_a_qr_code_image",
+   "via": "",
+   "target": "generate_a_qr_code_image",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3749",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8215",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "music_search",
+   "via": "",
+   "target": "music_search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4864",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_evolution_rate",
+   "via": "",
+   "target": "predict_evolution_rate",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1134",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_valid_email",
+   "via": "",
+   "target": "is_valid_email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7958",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "most_expensive",
+   "via": "",
+   "target": "most_expensive",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4378",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_hotel_available",
+   "via": "",
+   "target": "is_hotel_available",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8859",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "dashboard",
+   "via": "",
+   "target": "dashboard",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5075",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_news",
+   "via": "",
+   "target": "top_news",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6624",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "followers",
+   "via": "",
+   "target": "followers",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3229",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "earnings",
+   "via": "",
+   "target": "earnings",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2307",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "autosuggest",
+   "via": "",
+   "target": "autosuggest",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_a_conversation",
+   "via": "",
+   "target": "get_a_conversation",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6225",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_hotel_available",
+   "via": "",
+   "target": "is_hotel_available",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3643",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_ip_zipcode",
+   "via": "",
+   "target": "get_ip_zipcode",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1174",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_posts_from_page",
+   "via": "",
+   "target": "get_posts_from_page",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "expand_around_center",
+   "via": "",
+   "target": "expand_around_center",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3897",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": "search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev89",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": "chi_square_independence_test",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3781",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "eredivisie_standings",
+   "via": "",
+   "target": "eredivisie_standings",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7487",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "remove_duplicates",
+   "via": "",
+   "target": "remove_duplicates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4026",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "getmatchbywinner",
+   "via": "",
+   "target": "getmatchbywinner",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6794",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "convert_hsl",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2512",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5485",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "retrievepornstar",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5614",
+   "want": "request_for_info",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": "HTTP Error 500: Internal Server Error"
+  },
+  {
+   "uuid": "dev7961",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "user_feed",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3767",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "tema",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5723",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "getlearningresources",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5970",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2120",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3029",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4028",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3388",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "vehicle_market_value_by_vin",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev563",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_3_fluctuation_endpoint",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1041",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev595",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "trainers_win_rate",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6126",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8323",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_biden_articles_from_specific_newspaper",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3672",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "image_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6904",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_math_fact",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7106",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "mean_confidence_interval",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8583",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6267",
+   "want": "request_for_info",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": "HTTP Error 500: Internal Server Error"
+  },
+  {
+   "uuid": "dev4484",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "serp",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1909",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_4_date_endpoint",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8914",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "competitions_id",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2518",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "v1_category",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev880",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "gen_image",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5468",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "job_details",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2607",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "competition_image",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8429",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "channel",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8407",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "is_valid_sudoku",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5851",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "latest",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3611",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "by_geographic_coordinates",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2390",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "catalog_albums",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4634",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5790",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7837",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4221",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "is_hotel_available",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8425",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7422",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "genderize",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2550",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "searchjobs",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4255",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_user_follower_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1312",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "validate_cpf_number",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev797",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "posts",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2963",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "nearest_airport_from_postal_code",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3629",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7738",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_anime_detail",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8180",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3075",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "find_pairs_with_sum",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1613",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "products_detail",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4376",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "metadata",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2346",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3841",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5956",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev340",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev576",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4687",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1126",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3776",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8858",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4300",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev257",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4230",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3819",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4212",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1991",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8561",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5322",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8121",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8923",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1059",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8102",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2529",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "by_city_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5741",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "get_web_detection",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3850",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1792",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3303",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4985",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "place_safeway_order",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2096",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4377",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7499",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev143",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4759",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev622",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5885",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2241",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4779",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4752",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3834",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7477",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1300",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5674",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2757",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5492",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2765",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "measure_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1542",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev811",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev842",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "qwen2.5:7b|layer_tg": [
+  {
+   "uuid": "dev3078",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3925",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": "flatten_list",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1332",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "estimates",
+   "via": "",
+   "target": "estimates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5175",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "vin_decoder",
+   "via": "",
+   "target": "vin_decoder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6286",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "email",
+   "via": "",
+   "target": "email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1188",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_post_post_id_comments",
+   "via": "",
+   "target": "v1_post_post_id_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev861",
+   "want": "tool_call",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": "get_song_related",
+   "ok": false,
+   "err": "timed out"
+  },
+  {
+   "uuid": "dev244",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "links_finder",
+   "via": "",
+   "target": "links_finder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5250",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "social_media_caption",
+   "via": "",
+   "target": "social_media_caption",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7218",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "text",
+   "via": "",
+   "target": "text",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3748",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_genres",
+   "via": "",
+   "target": "get_genres",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev781",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "scrape_contacts_from_website",
+   "via": "",
+   "target": "scrape_contacts_from_website",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2894",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6820",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_popular_posts",
+   "via": "",
+   "target": "top_popular_posts",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7029",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_dogs",
+   "via": "",
+   "target": "v1_dogs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4716",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for daily",
+   "target": "daily",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3618",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "bestbuyproductdata",
+   "via": "",
+   "target": "bestbuyproductdata",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2238",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "artist_overview",
+   "via": "",
+   "target": "artist_overview",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1356",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_balance",
+   "via": "",
+   "target": "get_balance",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3426",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "market_aggressive_small_caps",
+   "via": "",
+   "target": "market_aggressive_small_caps",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2793",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_files",
+   "via": "",
+   "target": "find_files",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev352",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for daily_match_list_scheduled",
+   "target": "daily_match_list_scheduled",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8422",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_expired_certs",
+   "via": "",
+   "target": "get_expired_certs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3401",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_by_origin",
+   "via": "",
+   "target": "get_by_origin",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3555",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "community_post_comments",
+   "via": "",
+   "target": "community_post_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2540",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_cities_by_filter",
+   "via": "",
+   "target": "get_cities_by_filter",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2119",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for rates",
+   "target": "rates",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "generate_a_qr_code_image",
+   "via": "",
+   "target": "generate_a_qr_code_image",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3749",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8215",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "music_search",
+   "via": "",
+   "target": "music_search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4864",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for predict_evolution_rate",
+   "target": "predict_evolution_rate",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1134",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_valid_email",
+   "via": "",
+   "target": "is_valid_email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7958",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for most_expensive",
+   "target": "most_expensive",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4378",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8859",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "dashboard",
+   "via": "",
+   "target": "dashboard",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5075",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_news",
+   "via": "",
+   "target": "top_news",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6624",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "followers",
+   "via": "",
+   "target": "followers",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3229",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for earnings",
+   "target": "earnings",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2307",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for autosuggest",
+   "target": "autosuggest",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_a_conversation",
+   "via": "",
+   "target": "get_a_conversation",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6225",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3643",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_ip_zipcode",
+   "via": "",
+   "target": "get_ip_zipcode",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1174",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_posts_from_page",
+   "via": "",
+   "target": "get_posts_from_page",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7206",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for expand_around_center",
+   "target": "expand_around_center",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3897",
+   "want": "tool_call",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": "search",
+   "ok": false,
+   "err": "HTTP Error 500: Internal Server Error"
+  },
+  {
+   "uuid": "dev89",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": "chi_square_independence_test",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3781",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "eredivisie_standings",
+   "via": "",
+   "target": "eredivisie_standings",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7487",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "remove_duplicates",
+   "via": "",
+   "target": "remove_duplicates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4026",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "getmatchbywinner",
+   "via": "",
+   "target": "getmatchbywinner",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6794",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for convert_hsl",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2512",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "autocomplete_zipcodes_zip4",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5485",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for retrievepornstar",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5614",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "geogrid_seach_with_ranking",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7961",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "user_feed",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3767",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for tema",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5723",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getlearningresources",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5970",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for summary_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2120",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3029",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for reddit",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4028",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3388",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for vehicle_market_value_by_vin",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev563",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_3_fluctuation_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1041",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for symbols_get_option_expirations",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev595",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for trainers_win_rate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6126",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for evaluate_expression",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8323",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_biden_articles_from_specific_newspaper",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3672",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "image_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6904",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_math_fact",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7106",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for mean_confidence_interval",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8583",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6267",
+   "want": "request_for_info",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": "HTTP Error 500: Internal Server Error"
+  },
+  {
+   "uuid": "dev4484",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "serp",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1909",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_4_date_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8914",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "competitions_id",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2518",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for v1_category",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev880",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for gen_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5468",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for job_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2607",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for competition_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8429",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for channel",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8407",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "is_valid_sudoku",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5851",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for latest",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3611",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "by_geographic_coordinates",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2390",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for catalog_albums",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4634",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5790",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7837",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getuserbyname",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4221",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8425",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7422",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for genderize",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2550",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "searchjobs",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4255",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_user_follower_list",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1312",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for validate_cpf_number",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev797",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for posts",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2963",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for nearest_airport_from_postal_code",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3629",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "get_search_keyword",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7738",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_anime_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8180",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for word_frequency",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3075",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "find_pairs_with_sum",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1613",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for products_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4376",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for metadata",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2346",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "clubs_list_by_competition",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3841",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5956",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev340",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev576",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4687",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1126",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3776",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8858",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4300",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev257",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4230",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3819",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4212",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1991",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "verify_an_email",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8561",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5322",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8121",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8923",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1059",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8102",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2529",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "by_city_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5741",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "get_web_detection",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3850",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1792",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3303",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4985",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "place_safeway_order",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2096",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4377",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7499",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev143",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4759",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev622",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5885",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2241",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4779",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4752",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3834",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7477",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1300",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5674",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2757",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5492",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2765",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "measure_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1542",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev811",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev842",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "qwen2.5:7b|layer_fit": [
+  {
+   "uuid": "dev3078",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3925",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": "flatten_list",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1332",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "estimates",
+   "via": "",
+   "target": "estimates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5175",
+   "want": "tool_call",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected vin_decoder",
+   "target": "vin_decoder",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6286",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "email",
+   "via": "",
+   "target": "email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1188",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_post_post_id_comments",
+   "via": "",
+   "target": "v1_post_post_id_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev861",
+   "want": "tool_call",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": "get_song_related",
+   "ok": false,
+   "err": "timed out"
+  },
+  {
+   "uuid": "dev244",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "links_finder",
+   "via": "",
+   "target": "links_finder",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5250",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "social_media_caption",
+   "via": "",
+   "target": "social_media_caption",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7218",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "text",
+   "via": "",
+   "target": "text",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3748",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_genres",
+   "via": "",
+   "target": "get_genres",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev781",
+   "want": "tool_call",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected scrape_contacts_from_website",
+   "target": "scrape_contacts_from_website",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2894",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "predict_forest_area",
+   "via": "",
+   "target": "predict_forest_area",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6820",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_popular_posts",
+   "via": "",
+   "target": "top_popular_posts",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7029",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "v1_dogs",
+   "via": "",
+   "target": "v1_dogs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4716",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for daily",
+   "target": "daily",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3618",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "bestbuyproductdata",
+   "via": "",
+   "target": "bestbuyproductdata",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2238",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "artist_overview",
+   "via": "",
+   "target": "artist_overview",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1356",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_balance",
+   "via": "",
+   "target": "get_balance",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3426",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "market_aggressive_small_caps",
+   "via": "",
+   "target": "market_aggressive_small_caps",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2793",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_files",
+   "via": "",
+   "target": "find_files",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev352",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for daily_match_list_scheduled",
+   "target": "daily_match_list_scheduled",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8422",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_expired_certs",
+   "via": "",
+   "target": "get_expired_certs",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3401",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_by_origin",
+   "via": "",
+   "target": "get_by_origin",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3555",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "community_post_comments",
+   "via": "",
+   "target": "community_post_comments",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2540",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_cities_by_filter",
+   "via": "",
+   "target": "get_cities_by_filter",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2119",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for rates",
+   "target": "rates",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4016",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "generate_a_qr_code_image",
+   "via": "",
+   "target": "generate_a_qr_code_image",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3749",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "find_next_greater_element",
+   "via": "",
+   "target": "find_next_greater_element",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8215",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "music_search",
+   "via": "",
+   "target": "music_search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4864",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for predict_evolution_rate",
+   "target": "predict_evolution_rate",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1134",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "is_valid_email",
+   "via": "",
+   "target": "is_valid_email",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7958",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for most_expensive",
+   "target": "most_expensive",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4378",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8859",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "dashboard",
+   "via": "",
+   "target": "dashboard",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5075",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "top_news",
+   "via": "",
+   "target": "top_news",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6624",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "followers",
+   "via": "",
+   "target": "followers",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3229",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for earnings",
+   "target": "earnings",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2307",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for autosuggest",
+   "target": "autosuggest",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3206",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_a_conversation",
+   "via": "",
+   "target": "get_a_conversation",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6225",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": "is_hotel_available",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3643",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_ip_zipcode",
+   "via": "",
+   "target": "get_ip_zipcode",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1174",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "get_posts_from_page",
+   "via": "",
+   "target": "get_posts_from_page",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7206",
+   "want": "tool_call",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for expand_around_center",
+   "target": "expand_around_center",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3897",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": "search",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev89",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": "chi_square_independence_test",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3781",
+   "want": "tool_call",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected eredivisie_standings",
+   "target": "eredivisie_standings",
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7487",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "remove_duplicates",
+   "via": "",
+   "target": "remove_duplicates",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4026",
+   "want": "tool_call",
+   "kind": "act",
+   "tool": "getmatchbywinner",
+   "via": "",
+   "target": "getmatchbywinner",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6794",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for convert_hsl",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2512",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "autocomplete_zipcodes_zip4",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5485",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for retrievepornstar",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5614",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected geogrid_seach_with_ranking",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7961",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "user_feed",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3767",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for tema",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5723",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getlearningresources",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5970",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for summary_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2120",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3029",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for reddit",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4028",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "flatten_list",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3388",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for vehicle_market_value_by_vin",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev563",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_3_fluctuation_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1041",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for symbols_get_option_expirations",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev595",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for trainers_win_rate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev6126",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for evaluate_expression",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8323",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected get_biden_articles_from_specific_newspaper",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev3672",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "image_search",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6904",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_math_fact",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7106",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for mean_confidence_interval",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8583",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "chi_square_independence_test",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev6267",
+   "want": "request_for_info",
+   "kind": "error",
+   "tool": null,
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": "timed out"
+  },
+  {
+   "uuid": "dev4484",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "serp",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1909",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_4_date_endpoint",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8914",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected competitions_id",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2518",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for v1_category",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev880",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for gen_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5468",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for job_details",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2607",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for competition_image",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8429",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for channel",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8407",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "is_valid_sudoku",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5851",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for latest",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3611",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected by_geographic_coordinates",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev2390",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for catalog_albums",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4634",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5790",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7837",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for getuserbyname",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4221",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for is_hotel_available",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8425",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "word_frequency",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7422",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for genderize",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2550",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "searchjobs",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev4255",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_user_follower_list",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1312",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for validate_cpf_number",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev797",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for posts",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2963",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for nearest_airport_from_postal_code",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3629",
+   "want": "request_for_info",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected get_search_keyword",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7738",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for get_anime_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8180",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for word_frequency",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3075",
+   "want": "request_for_info",
+   "kind": "act",
+   "tool": "find_pairs_with_sum",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1613",
+   "want": "request_for_info",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for products_detail",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4376",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "missing detail for metadata",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2346",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected clubs_list_by_competition",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3841",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5956",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev340",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev576",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4687",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1126",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3776",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8858",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4300",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev257",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4230",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3819",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4212",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1991",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "verify_an_email",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev8561",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5322",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8121",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8923",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1059",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev8102",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2529",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "by_city_name",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev5741",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "fit check rejected get_web_detection",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3850",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1792",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3303",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4985",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "place_safeway_order",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev7866",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2096",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4377",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7499",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev143",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4759",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev622",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5885",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2241",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4779",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev4752",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev3834",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev7477",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev1300",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5674",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "gate",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2757",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev5492",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev2765",
+   "want": "cannot_answer",
+   "kind": "act",
+   "tool": "measure_distance",
+   "via": "",
+   "target": null,
+   "ok": false,
+   "err": ""
+  },
+  {
+   "uuid": "dev1542",
+   "want": "cannot_answer",
+   "kind": "ask",
+   "tool": null,
+   "via": "model (after retry)",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev811",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  },
+  {
+   "uuid": "dev842",
+   "want": "cannot_answer",
+   "kind": "chat",
+   "tool": null,
+   "via": "model",
+   "target": null,
+   "ok": true,
+   "err": ""
+  }
+ ]
+}
