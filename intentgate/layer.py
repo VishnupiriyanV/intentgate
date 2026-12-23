@@ -57,8 +57,11 @@ class Layer:
         return cls(tools, **kw)
 
     def decide(self, model, utterance, ctx=None, history=None):
-        """history: earlier turns as [{"role": "user"|"assistant", "content": text}, ...], oldest first.
-        Details the user gave in those turns count as said."""
+        """history: earlier turns as Ollama chat messages, oldest first. Details the user gave there count as said.
+        Include the tool calls and their results, not only the text: without them qwen2.5 copies the pattern and
+        makes the next answer up ("and in Berlin?" -> "Cloudy, 10 degrees") instead of calling the tool:
+          {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": ..., "arguments": {...}}}]},
+          {"role": "tool", "content": "Sunny, 12 degrees."}"""
         ctx, history = ctx or {}, list(history or [])
         d = self._decide(model, utterance, ctx, history)
         if d["kind"] == "ask":
