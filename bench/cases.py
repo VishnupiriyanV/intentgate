@@ -66,7 +66,7 @@ CASES = [
     ("bright", "ugh my screen is way too bright", {}, ("act", ["set_brightness"], ("percent", lt(100)))),
     ("oven", "remind me in 10 minutes to check the oven", {}, ("act", ["set_timer"], ("minutes", num(10)))),
     # --- chat: no tool ---
-    ("thanks", "thanks jarvis", PLAY_MUSIC, ("chat", [], None)),
+    ("thanks", "thanks computer", PLAY_MUSIC, ("chat", [], None)),
     ("nevermind", "never mind", PLAY_MUSIC, ("chat", [], None)),
     ("morning", "good morning", {}, ("chat", [], None)),
     ("howareyou", "how are you doing today", {}, ("chat", [], None)),
