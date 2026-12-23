@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from intentgate import Layer, checks, missing, ollama  # noqa: E402
+from intentgate import Layer, checks, egate, missing, ollama  # noqa: E402
 
 
 def tool(name, props, required, desc=""):
@@ -89,6 +89,16 @@ class LayerFlow(unittest.TestCase):
         layer = self.layer(("set_timer", {"minutes": 10}))
         self.assertEqual(layer.decide("m", "set a timer for that", history=turns)["kind"], "act")
         self.assertEqual(self.sent[0][1:3], turns)
+
+    def test_follow_up_skips_the_chat_gate(self):
+        layer = self.layer(("set_timer", {"minutes": 10}))
+        layer.use_gate, saved = True, egate.route
+        egate.route = lambda *a, **k: "chat"
+        try:
+            d = layer.decide("m", "make it ten minutes", history=[{"role": "user", "content": "start a timer"}])
+        finally:
+            egate.route = saved
+        self.assertEqual(d["kind"], "act")
 
     def test_what_the_assistant_said_does_not_count(self):
         turns = [{"role": "assistant", "content": "Try ten minutes."}]

@@ -116,7 +116,9 @@ class Layer:
         return name, args, text
 
     def _decide(self, model, utterance, ctx, history):
-        if self.use_gate and egate.route(utterance, tools=self.tools if self.tool_aware_gate else None) == "chat":
+        # the gate reads one line on its own, so it cannot judge a follow-up: "and in Berlin?" looked like chat,
+        # and the chat reply made the weather up. With history the tool step decides; it can still reply in text.
+        if self.use_gate and not history and egate.route(utterance, tools=self.tools if self.tool_aware_gate else None) == "chat":
             r = ollama.chat(model, [{"role": "system", "content": CHAT_SYSTEM}, *history,
                                     {"role": "user", "content": utterance}], num_predict=60)
             return {"kind": "chat", "text": r["message"].get("content", ""), "via": "gate"}
