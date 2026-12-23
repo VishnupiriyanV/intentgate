@@ -121,5 +121,40 @@ class Derivable(unittest.TestCase):
                                       "assess my diabetes risk, I weigh 180 pounds"))
 
 
+class SaidInAnotherForm(unittest.TestCase):
+    """The user gave the detail but not in the tool's format. All from false questions on seed 4 (2026-12-23)."""
+    def missing(self, props, args, utt):
+        t = _tool("t", {k: {"type": "string", "description": d} for k, d in props.items()}, list(props))
+        return missing.missing_fields(t, args, utt, missing.derive_ask_for([t]))
+
+    def test_date_in_a_field_not_named_date(self):
+        props = {"checkin": "The check-in date.", "checkout": "The check-out date."}
+        args = {"checkin": "2022-03-09", "checkout": "2022-03-11"}
+        self.assertEqual(self.missing(props, args, "a room, check-in on 2022-03-09 and check-out on 2022-03-11"), [])
+        self.assertEqual(self.missing(props, args, "check in on 2022-03-09 please"), ["checkout"])
+
+    def test_date_does_not_ground_an_id(self):
+        self.assertEqual(self.missing({"pair_id": "The pair."}, {"pair_id": "1"}, "prices since 2021-01-01"), ["pair_id"])
+
+    def test_currency_and_ticker(self):
+        self.assertTrue(grounded("JPY", "rates with Japanese Yen as the base"))
+        self.assertFalse(grounded("USD", "rates with Japanese Yen as the base"))
+        self.assertTrue(grounded("AAPL", "earnings data for Apple Inc."))
+        self.assertFalse(grounded("AAPL", "earnings data for Amazon"))
+
+    def test_converted_amounts(self):
+        self.assertTrue(grounded("3000", "cafes within a radius of 3km"))
+        self.assertTrue(grounded(120, "a timer for two hours"))
+        self.assertTrue(grounded(60, "wake me in an hour"))
+        self.assertFalse(grounded("5000", "cafes within a radius of 3km"))
+        self.assertFalse(grounded(1000, "cafes near me"))
+
+    def test_default_on_request(self):
+        props = {"model": "The model, options: 'Darwin', 'Lamarck', default is 'Darwin'."}
+        self.assertEqual(self.missing(props, {"model": "Darwin"}, "over 15 years. Use the default model."), [])
+        self.assertEqual(self.missing(props, {"model": "Darwin"}, "over 15 years"), ["model"])
+        self.assertEqual(self.missing(props, {"model": "Newton"}, "use the default model"), ["model"])
+
+
 if __name__ == "__main__":
     unittest.main()

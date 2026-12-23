@@ -50,8 +50,32 @@ def _code_of(code, word):
         return False
     if len(code) == 2:  # "fr" <- french, not <- from
         return len(word) >= 5 and word.startswith(code)
+    return _in_order(code, word) or _in_order(_undouble(code), word)  # AAPL <- apple
+
+
+def _in_order(code, word):
     it = iter(word)
-    return all(ch in it for ch in code)
+    return len(code) >= 3 and all(ch in it for ch in code)
+
+
+def _undouble(w):
+    return re.sub(r"(.)\1", r"\1", w)
+
+
+CURRENCIES = {
+    "usd": r"dollars?|bucks|\$", "eur": r"euros?|€", "gbp": r"pounds?|sterling|£", "jpy": r"yen|¥",
+    "inr": r"rupees?|₹", "cny": r"yuan|renminbi|rmb", "krw": r"won|₩", "chf": r"francs?", "rub": r"rubles?|roubles?",
+    "brl": r"reais|real", "mxn": r"pesos?", "aud": r"australian dollars?", "cad": r"canadian dollars?",
+    "nzd": r"new zealand dollars?", "sgd": r"singapore dollars?", "hkd": r"hong kong dollars?",
+    "sek": r"krona|kronor", "nok": r"kroner?", "dkk": r"kroner?", "pln": r"zloty", "try": r"lira",
+    "zar": r"rand", "thb": r"baht", "ils": r"shekels?", "aed": r"dirhams?", "sar": r"riyals?", "vnd": r"dong",
+}
+
+
+def _currency_said(value, utterance):
+    """a currency code for a currency named in words: JPY <- "Japanese Yen" """
+    names = CURRENCIES.get(str(value).strip().lower())
+    return bool(names and re.search(rf"(?<!\w)(?:{names})(?!\w)", utterance.lower()))
 
 
 INTERVAL_UNITS = {"min": "minute", "m": "minute", "h": "hour", "hour": "hour", "d": "day", "day": "day",
@@ -79,14 +103,40 @@ def _numbers_in(utterance):
     return {float(x) for x in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", utterance.replace(",", ""))}
 
 
+CONVERT = [  # how many base units each unit is, by what it measures
+    ({"mm": .001, "millimeter": .001, "millimetre": .001, "cm": .01, "centimeter": .01, "centimetre": .01, "m": 1,
+      "meter": 1, "metre": 1, "km": 1000, "kilometer": 1000, "kilometre": 1000, "mile": 1609.344, "mi": 1609.344,
+      "ft": .3048, "foot": .3048, "feet": .3048, "inch": .0254, "inche": .0254, "yard": .9144}),
+    ({"mg": .001, "g": 1, "gram": 1, "kg": 1000, "kilo": 1000, "kilogram": 1000, "lb": 453.592, "pound": 453.592,
+      "oz": 28.3495, "ounce": 28.3495}),
+    ({"ms": .001, "millisecond": .001, "s": 1, "sec": 1, "second": 1, "min": 60, "minute": 60, "h": 3600, "hr": 3600,
+      "hour": 3600, "day": 86400, "week": 604800}),
+]
+
+
+def _converted(x, utterance):
+    """the number is a said amount in another unit: "3km" -> 3000, "two hours" -> 120 or 7200.
+    A bare "one" or "a" counts as 1 only for whole-unit times ("an hour" -> 60)."""
+    # the lookahead lets words overlap: "for two hours" must yield (two, hours), not (for, two)
+    for n, unit in re.findall(r"(?<![\w.])(?=(\d+(?:\.\d+)?|[a-z]+)\s*-?\s*([a-z]+))", utterance.lower().replace(",", "")):
+        n = float(n) if n[0].isdigit() else 1.0 if n in ("a", "an") else float(UNITS.get(n, TENS.get(n, 0)))
+        unit = unit if unit in ("s", "ms") else unit.rstrip("s")
+        for table in CONVERT:
+            if n and unit in table:
+                base = n * table[unit]
+                if any(f != table[unit] and abs(x - base / f) <= 0.01 * abs(base / f) for f in table.values()):
+                    return True
+    return False
+
+
 def grounded(value, utterance, tool_words=()):
     utt = _words(utterance)
     if isinstance(value, bool):
         return True
     if isinstance(value, (int, float)) or (isinstance(value, str) and re.fullmatch(r"\s*-?\d+(\.\d+)?\s*", value)):
         x = float(value)
-        return _number_said(x, utt) or x in _numbers_in(utterance)
-    if isinstance(value, str) and _interval_said(value, utterance):
+        return _number_said(x, utt) or x in _numbers_in(utterance) or _converted(x, utterance)
+    if isinstance(value, str) and (_interval_said(value, utterance) or _currency_said(value, utterance)):
         return True
     if isinstance(value, list):
         return any(grounded(v, utterance, tool_words) for v in value)
@@ -208,19 +258,39 @@ DATE_FIELD = re.compile(r"date|day|month|year|time|hour|minute|start|end|from|to
 DATE_TIME = re.compile(r"\b\d{4}-\d{1,2}-\d{1,2}(?:[ T]\d{1,2}:\d{2}(?::\d{2})?)?\b|\b\d{1,2}:\d{2}(?::\d{2})?\b")
 
 
-def missing_question(tool_schema, args, utterance, ask_for):
-    """ask_for: {tool: {arg: question}}. Returns the question for the first ungrounded field, else None."""
+def _default_requested(arg, spec, value, utterance):
+    """the user said to use the default ("use the default model") and the value is one the schema mentions"""
+    last = _words(arg)[-1:] or [""]
+    if not re.search(rf"\bdefault\s+(?:\w+\s+)?(?:{re.escape(last[0])}|settings|values|options|parameters)\b", utterance.lower()):
+        return False
+    return str(value).lower() in (str(spec.get("description", "")) + " " + str(spec.get("default", ""))).lower()
+
+
+def missing_fields(tool_schema, args, utterance, ask_for):
+    """Every must-say field that is empty or holds a value the user never said, in ask_for order."""
     name = tool_schema["function"]["name"]
     props = tool_schema["function"].get("parameters", {}).get("properties", {})
     tw = tool_words(tool_schema)
-    for arg, question in ask_for.get(name, {}).items():
-        if arg not in args or args[arg] in ("", None, []):
-            return question
-        # a date or time in the request grounds only date and time fields: "2021-01-01" is no pair_id=1
-        said = utterance if DATE_FIELD.search(arg) else DATE_TIME.sub(" ", utterance)
-        if not grounded(args[arg], said, tw) and not derivable(arg, props.get(arg, {}), utterance):
-            return question
-    return None
+    out = []
+    for arg in ask_for.get(name, {}):
+        value, spec = args.get(arg), props.get(arg, {})
+        if value in ("", None, []):
+            out.append(arg)
+            continue
+        # a date or time in the request grounds only dates and times: "2021-01-01" is no pair_id=1. The value's own
+        # shape decides first: a field name list missed "checkin" and threw away dates the user had typed.
+        dateish = DATE_TIME.search(str(value)) or DATE_FIELD.search(arg)
+        said = utterance if dateish else DATE_TIME.sub(" ", utterance)
+        if not (grounded(value, said, tw) or derivable(arg, spec, utterance)
+                or _default_requested(arg, spec, value, utterance)):
+            out.append(arg)
+    return out
+
+
+def missing_question(tool_schema, args, utterance, ask_for):
+    """ask_for: {tool: {arg: question}}. Returns the question for the first missing field, else None."""
+    fields = missing_fields(tool_schema, args, utterance, ask_for)
+    return ask_for[tool_schema["function"]["name"]][fields[0]] if fields else None
 
 
 PRONOUNS = {"it", "that", "this", "them", "those", "these"}
