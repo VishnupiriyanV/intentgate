@@ -30,8 +30,14 @@ def main(argv=None):
         tools = json.load(f)
     if isinstance(tools, dict):
         tools = tools.get("tools", [tools])
-    layer = Layer.recommended(tools, fit_check=a.fit_check)
     ctx = json.loads(a.context)
+    try:
+        run(Layer.recommended(tools, fit_check=a.fit_check), a, ctx)
+    except ollama.OllamaError as e:
+        sys.exit(f"intentgate: {e}")
+
+
+def run(layer, a, ctx):
     lines = [a.utterance] if a.utterance else (line.strip() for line in sys.stdin)
     for u in lines:
         if u:

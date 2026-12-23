@@ -1,16 +1,29 @@
 """Minimal stdlib client for the Ollama HTTP API."""
 import json
 import os
+import urllib.error
 import urllib.request
 
-HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+HOST = os.environ.get("OLLAMA_HOST") or "http://localhost:11434"
+if "://" not in HOST:  # Ollama itself accepts "127.0.0.1:11434"
+    HOST = "http://" + HOST
+
+
+class OllamaError(RuntimeError):
+    """Ollama is unreachable or refused the request; the message says what to do."""
 
 
 def _post(path, body, timeout=600):
     req = urllib.request.Request(HOST + path, json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        hint = f" (try: ollama pull {body.get('model')})" if e.code == 404 else ""
+        raise OllamaError(f"Ollama error {e.code}: {e.read().decode(errors='replace')[:200]}{hint}") from e
+    except urllib.error.URLError as e:
+        raise OllamaError(f"cannot reach Ollama at {HOST}: {e.reason} (is `ollama serve` running?)") from e
 
 
 DEFAULT_CTX = 8192  # the runtime lowers this to keep a 7B model fully on a 6 GB GPU
